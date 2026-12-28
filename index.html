@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Aprende jugando</title>
-<meta name="claude:search" content="Juegos infantiles para aprender con voz en español: números (contar, sumar, restar), animales y sus sonidos, colores y mezclas, tipos de cosas, y banderas de los 195 países, con voz en español que pregunta dónde está cada bandera o de qué país es, adivinanzas con datos curiosos, práctica de nombres en inglés, duelo entre jugadores con nombre y un rompecabezas del mapa por continentes. Tiene cuatro niveles, un álbum con mapa que se colorea y fichas con capital, población, idiomas y área. Colores alegres, botones grandes y estrellas como premio; parecido a un quiz de geografía para niños.">
+<meta name="claude:search" content="Juegos infantiles para aprender con voz en español: números (contar, sumar, restar), animales y sus sonidos, colores y mezclas, tipos de cosas, rompecabezas de dibujos, pintar y dibujar libre, y banderas de los 195 países, con voz en español que pregunta dónde está cada bandera o de qué país es, adivinanzas con datos curiosos, práctica de nombres en inglés, duelo entre jugadores con nombre y un rompecabezas del mapa por continentes. Tiene cuatro niveles, un álbum con mapa que se colorea y fichas con capital, población, idiomas y área. Colores alegres, botones grandes y estrellas como premio; parecido a un quiz de geografía para niños.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -198,6 +198,31 @@ dialog::backdrop{background:rgba(10,25,50,.55)}
 button.fact{text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;position:relative;padding-right:36px}
 button.fact::after{content:"";position:absolute;right:10px;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--coral);border-radius:50%;box-shadow:inset 0 0 0 5px light-dark(#fff,#17294a)}
 @media(prefers-reduced-motion:reduce){.word div{animation:none}}
+.pics{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px}
+.picchip{flex:none;width:76px;height:76px;border-radius:16px;overflow:hidden;border:4px solid transparent;box-shadow:0 3px 0 var(--line);background:#fff;padding:0}
+.picchip svg{display:block;width:100%;height:100%}
+.picchip[aria-pressed=true]{border-color:var(--sun)}
+.arthint{color:var(--soft);margin:4px 2px 10px}
+.jig{position:relative;display:grid;width:min(100%,62vh);aspect-ratio:1;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 5px 0 var(--line);touch-action:none}
+.jig .ghost{position:absolute;inset:0;width:100%;height:100%;opacity:.18;filter:grayscale(.4);pointer-events:none}
+.slot{position:relative;border:2px dashed rgba(0,0,0,.25);padding:0;background:none}
+.slot.full{border-color:transparent}
+.slot svg,.pz svg{display:block;width:100%;height:100%}
+.jig.whole .slot{border:0}
+.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;touch-action:none}
+.pz{width:clamp(80px,26vw,130px);padding:0;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 4px 0 var(--line);border:4px solid transparent;touch-action:none}
+.pz.sel{border-color:var(--sun)}
+.pz.dragging{position:relative;z-index:30;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.canvasbox{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 5px 0 var(--line)}
+.canvasbox svg.paint{display:block;width:100%;max-height:62vh;cursor:pointer}
+#cv{display:block;width:100%;touch-action:none;cursor:crosshair}
+.palette{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0}
+.pc{aspect-ratio:1;border-radius:50%;border:4px solid rgba(0,0,0,.15);min-height:44px}
+.pc[aria-pressed=true]{border-color:var(--ink);transform:scale(1.12)}
+.dot2{display:inline-block;border-radius:50%;background:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gimg{padding:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 3px 0 var(--line)}
+.gimg img{display:block;width:100%}
 footer{color:var(--soft);font-size:13px;padding:6px 16px 30px;max-width:1000px;margin:0 auto}
 footer a{color:inherit}
 .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
@@ -214,7 +239,7 @@ footer a{color:inherit}
     <div class="stars" title="Estrellas ganadas"><span id="who"></span><svg viewBox="0 0 24 24"><path fill="#ffc531" stroke="#e5a400" stroke-width="1.2" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></svg><span id="total">0</span></div>
   </div>
   <div id="heroBox">
-    <p class="lead">Países, números, animales, colores y cosas, con voz y premios.</p>
+    <p class="lead">Países, números, animales, colores, cosas y arte, con voz y premios.</p>
     <div class="hero" id="hero"></div>
   </div>
 </div></header>
@@ -296,6 +321,12 @@ footer a{color:inherit}
     <p class="note">Toca en el mapa el lugar donde va el país. Los países que ya armaste quedan de colores.</p>
   </section>
 
+  <section id="art" class="hidden">
+    <div class="section-h"><button class="back" id="artBack">Volver</button><h2 id="artT"></h2></div>
+    <div class="pics" id="artPics"></div>
+    <div id="artBox"></div>
+  </section>
+
   <section id="album" class="hidden">
     <div class="chips" id="aConts"></div>
     <p class="count" id="aCount"></p>
@@ -358,7 +389,7 @@ const store = {
   set(v){ try { localStorage.setItem('banderas-v1', JSON.stringify(v)); } catch(e){} }
 };
 const AVS = ['🦊','🐼','🦁','🐰','🐯','🐨','🦄','🐸','🐵','🐧','🐢','🦋'];
-const PROG_KEYS = ['level','stars','seen','got','puzzle','klevel'];
+const PROG_KEYS = ['level','stars','seen','got','puzzle','klevel','paint','draws','artPic'];
 const saved = store.get();
 let profiles = saved.profiles;
 if (!Array.isArray(profiles) || !profiles.length) {
@@ -367,7 +398,7 @@ if (!Array.isArray(profiles) || !profiles.length) {
   profiles = old.map((p, i) => ({id: 'p' + i, name: String(p.name).slice(0, 18), av: AVS[i % AVS.length], duel: true, prog: i === 0 ? base : {level: p.level || 1}}));
 }
 const S = {cont: saved.cont || 'Todos', voice: saved.voice || 'device', vname: saved.vname || '', pitch: saved.pitch || 1.5, profiles, cur: saved.cur || profiles[0].id};
-function loadProg(p){ const g = p.prog || {}; S.level = g.level || 1; S.stars = g.stars || {}; S.seen = g.seen || {}; S.got = g.got || {}; S.puzzle = g.puzzle || {}; S.klevel = g.klevel || {};
+function loadProg(p){ const g = p.prog || {}; S.level = g.level || 1; S.stars = g.stars || {}; S.seen = g.seen || {}; S.got = g.got || {}; S.puzzle = g.puzzle || {}; S.klevel = g.klevel || {}; S.paint = g.paint || {}; S.draws = g.draws || []; S.artPic = g.artPic || {};
   for (const k of Object.keys(S.seen)) { const id = k.replace(/^[qpe]/, ''); if (BY[id]) S.got[id] = 1; } }
 const me = () => S.profiles.find(p => p.id === S.cur) || S.profiles[0];
 loadProg(me()); S.cur = me().id;
@@ -537,13 +568,13 @@ if (hasWS && 'onvoiceschanged' in speechSynthesis) speechSynthesis.addEventListe
 $('players').addEventListener('click', e => { const b = e.target.closest('[data-du]'); if (!b) return; const p = S.profiles.find(x => x.id === b.dataset.du); p.duel = !p.duel; save(); renderStart(); });
 function heroFlags(){ $('hero').innerHTML = shuffle(DATA.filter(c => c.l === 1)).slice(0, 3).map(c => `<img src="${flag(c)}" alt="Bandera de ${esc(c.n)}">`).join(''); }
 function show(id){
-  for (const s of ['hub','sect','start','game','end','album','puzzle']) $(s).classList.toggle('hidden', s !== id);
+  for (const s of ['hub','sect','start','game','end','album','puzzle','art']) $(s).classList.toggle('hidden', s !== id);
   $('heroBox').classList.toggle('hidden', id !== 'hub');
   $('home').classList.toggle('hidden', id === 'hub');
   window.scrollTo(0, 0);
 }
-function goHome(){ hideWord(); const sec = G && G.mode === 'kids' ? G.sec : null; G = null; PZ = null; hush(); if (sec) return openSection(sec); renderStart(); show('start'); snap(); }
-function goHub(){ hideWord(); newpOpen = false; G = null; PZ = null; curSec = null; hush(); renderHub(); renderVoices(); show('hub'); snap(); }
+function goHome(){ hideWord(); ART = null; const sec = G && G.mode === 'kids' ? G.sec : null; G = null; PZ = null; hush(); if (sec) return openSection(sec); renderStart(); show('start'); snap(); }
+function goHub(){ hideWord(); ART = null; newpOpen = false; G = null; PZ = null; curSec = null; hush(); renderHub(); renderVoices(); show('hub'); snap(); }
 document.querySelectorAll('[data-quit]').forEach(b => b.addEventListener('click', goHome));
 $('home').addEventListener('click', goHub);
 $('toHub').addEventListener('click', goHub); $('toHub2').addEventListener('click', goHub);
@@ -936,6 +967,9 @@ const SECTIONS = {
   colores: {t:'Colores', s:'Nombres de colores y mezclas', color:'var(--coral)', e:'🎨',
     games: [['donde','¿Dónde está el color?','Escucha y toca el color'],['dequé','¿De qué color es?','La manzana es…'],['mezcla','Mezcla colores','Azul y amarillo hacen…']],
     levels: [['fácil','6 colores'],['difícil','11 colores']]},
+  arte: {t:'Arte', s:'Rompecabezas, pintar y dibujar', color:'#e5508f', e:'🖍️',
+    games: [['rompe','Rompecabezas','Arma el dibujo pieza por pieza'],['pintar','Pintar','Elige un color y pinta'],['dibujar','Dibujar','Dibuja lo que quieras']],
+    levels: [['fácil','4 piezas'],['medio','6 piezas'],['difícil','9 piezas']]},
   objetos: {t:'Cosas', s:'Frutas, ropa, juguetes y más', color:'var(--grape)', e:'🧸',
     games: [['donde','¿Dónde está?','Escucha y toca'],['cual','¿Cuál es una fruta?','Encuentra el tipo de cosa'],['nova','¿Cuál no va?','Una no es del grupo'],['conoce','Conoce las cosas','Toca una para oírla']],
     levels: [['fácil','Fácil'],['difícil','Difícil']]}
@@ -1097,6 +1131,7 @@ $('kLevels').addEventListener('click', e => { const b = e.target.closest('[data-
 $('kGames').addEventListener('click', e => {
   const b = e.target.closest('[data-kg]'); if (!b) return; tone([[660,.08]]);
   if (b.dataset.kg === 'conoce') return openKnow(curSec);
+  if (curSec === 'arte') return openArt(b.dataset.kg);
   startKids(curSec, b.dataset.kg);
 });
 function openKnow(sec){
@@ -1149,6 +1184,217 @@ function kidsClick(e){
     speak(q.wrong && o ? q.wrong(o) : 'Ese es ' + (q.labels[id] || '') + '. ¡Intenta otra vez!');
   }
 }
+
+
+/* ===== Arte: rompecabezas de dibujos, pintar y dibujar ===== */
+// Dibujos originales hechos con figuras simples. Cada parte se puede pintar.
+const PICS = [
+  {id:'casa', n:'la casa', parts: [
+    ['rect x="0" y="0" width="300" height="200"', '#bfe6ff'], ['circle cx="245" cy="55" r="30"', '#ffd23f'], ['ellipse cx="80" cy="55" rx="42" ry="20"', '#ffffff'],
+    ['rect x="0" y="200" width="300" height="100"', '#7ccf5b'], ['rect x="70" y="130" width="160" height="120"', '#ffb4a2'], ['polygon points="55,135 150,60 245,135"', '#d64545'],
+    ['rect x="130" y="185" width="40" height="65"', '#8d5524'], ['rect x="85" y="150" width="35" height="35"', '#8fd3ff'], ['rect x="180" y="150" width="35" height="35"', '#8fd3ff']]},
+  {id:'pez', n:'el pez', parts: [
+    ['rect x="0" y="0" width="300" height="300"', '#9fd8ff'], ['rect x="0" y="262" width="300" height="38"', '#f2d49b'], ['polygon points="75,150 22,98 22,202"', '#2f9e95'],
+    ['ellipse cx="150" cy="150" rx="90" ry="60"', '#5ec8c0'], ['polygon points="135,95 168,58 192,102"', '#2f9e95'], ['path d="M128,96 Q116,150 128,204 L148,207 Q136,150 148,93 Z"', '#ffd23f'],
+    ['circle cx="205" cy="135" r="14"', '#ffffff'], ['circle cx="258" cy="82" r="10"', '#e8f7ff'], ['circle cx="272" cy="50" r="7"', '#e8f7ff']],
+    deco: '<circle cx="208" cy="135" r="6" fill="#222"/><path d="M225,168 Q235,172 240,165" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>'},
+  {id:'flor', n:'la flor', parts: [
+    ['rect x="0" y="0" width="300" height="300"', '#fff7d6'], ['polygon points="105,230 195,230 180,290 120,290"', '#c46a3a'], ['rect x="145" y="138" width="10" height="94"', '#3aa655'],
+    ['ellipse cx="118" cy="195" rx="28" ry="12" transform="rotate(-30 118 195)"', '#4cc36a'], ['ellipse cx="182" cy="185" rx="28" ry="12" transform="rotate(30 182 185)"', '#4cc36a'],
+    ...[0,1,2,3,4,5].map(k => [`ellipse cx="150" cy="64" rx="18" ry="30" transform="rotate(${k*60} 150 105)"`, k % 2 ? '#ff7eb6' : '#ff4f9a']),
+    ['circle cx="150" cy="105" r="22"', '#ffd23f']]},
+  {id:'mariposa', n:'la mariposa', parts: [
+    ['rect x="0" y="0" width="300" height="300"', '#e9f7e1'], ['ellipse cx="103" cy="108" rx="55" ry="45"', '#9b5cf0'], ['ellipse cx="197" cy="108" rx="55" ry="45"', '#9b5cf0'],
+    ['ellipse cx="113" cy="192" rx="40" ry="34"', '#ff7eb6'], ['ellipse cx="187" cy="192" rx="40" ry="34"', '#ff7eb6'], ['circle cx="95" cy="104" r="15"', '#ffd23f'], ['circle cx="205" cy="104" r="15"', '#ffd23f'],
+    ['circle cx="113" cy="192" r="12"', '#8fd3ff'], ['circle cx="187" cy="192" r="12"', '#8fd3ff'], ['ellipse cx="150" cy="150" rx="12" ry="70"', '#5b3a29']],
+    deco: '<path d="M145,84 Q130,50 115,42 M155,84 Q170,50 185,42" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>'},
+  {id:'carro', n:'el carro', parts: [
+    ['rect x="0" y="0" width="300" height="210"', '#cfeeff'], ['rect x="0" y="210" width="300" height="90"', '#8a8f98'], ['rect x="20" y="255" width="60" height="9"', '#ffffff'], ['rect x="130" y="255" width="60" height="9"', '#ffffff'],
+    ['path d="M85,136 L110,95 L190,95 L215,136 Z"', '#ff6b57'], ['path d="M40,192 L40,152 Q45,136 70,136 L232,136 Q260,136 265,160 L265,192 Z"', '#e53935'],
+    ['polygon points="99,132 116,102 146,102 146,132"', '#bfe6ff'], ['polygon points="155,132 155,102 185,102 203,132"', '#bfe6ff'],
+    ['circle cx="90" cy="195" r="25"', '#333333'], ['circle cx="210" cy="195" r="25"', '#333333'], ['circle cx="90" cy="195" r="10"', '#cccccc'], ['circle cx="210" cy="195" r="10"', '#cccccc'], ['circle cx="255" cy="166" r="7"', '#ffd23f']]},
+  {id:'cohete', n:'el cohete', parts: [
+    ['rect x="0" y="0" width="300" height="300"', '#1d2b64'], ['circle cx="250" cy="60" r="26"', '#ffd23f'], ['circle cx="45" cy="55" r="6"', '#ffffff'], ['circle cx="70" cy="140" r="5"', '#ffffff'], ['circle cx="250" cy="200" r="6"', '#ffffff'],
+    ['polygon points="130,224 170,224 150,288"', '#ff9f1c'], ['polygon points="120,168 88,232 120,222"', '#e53935'], ['polygon points="180,168 212,232 180,222"', '#e53935'],
+    ['path d="M120,226 L120,120 Q150,40 180,120 L180,226 Z"', '#e9eef5'], ['path d="M126,102 Q150,42 174,102 Z"', '#e53935'], ['circle cx="150" cy="140" r="18"', '#8fd3ff']]}
+];
+const PAINT = ['#e53935','#ff9f1c','#ffd23f','#7ccf5b','#2e9d3f','#8fd3ff','#1e66e5','#9b5cf0','#ff7eb6','#8d5524','#333333','#ffffff'];
+const picSvg = (p, mode, fills) => p.parts.map(([el, def], i) => {
+  const tag = el.split(' ')[0];
+  const fill = mode === 'paint' ? ((fills && fills[i]) || '#ffffff') : def;
+  return `<${el} fill="${fill}" stroke="#222" stroke-width="3" stroke-linejoin="round"${mode === 'paint' ? ` data-r="${i}"` : ''}/>`;
+}).join('') + (p.deco || '');
+const picThumb = p => `<svg viewBox="0 0 300 300" aria-hidden="true">${picSvg(p, 'show')}</svg>`;
+
+let ART = null;
+function openArt(game){
+  hush(); G = null; PZ = null; ART = {game};
+  const titles = {rompe:'Rompecabezas', pintar:'Pintar', dibujar:'Dibujar'};
+  $('artT').textContent = titles[game];
+  $('artPics').classList.toggle('hidden', game === 'dibujar');
+  $('artPics').innerHTML = PICS.map(p => `<button class="picchip" data-pic="${p.id}" aria-label="${esc(cap(p.n))}">${picThumb(p)}</button>`).join('');
+  show('art');
+  if (game === 'dibujar') return openDraw();
+  const last = (S.artPic && S.artPic[game]) || PICS[0].id;
+  game === 'rompe' ? openJig(last) : openPaint(last);
+  snap();
+}
+$('artPics').addEventListener('click', e => {
+  const b = e.target.closest('[data-pic]'); if (!b || !ART) return;
+  S.artPic = S.artPic || {}; S.artPic[ART.game] = b.dataset.pic; save();
+  const p = PICS.find(x => x.id === b.dataset.pic); speak(cap(p.n));
+  ART.game === 'rompe' ? openJig(p.id) : openPaint(p.id);
+});
+function markPic(id){ $('artPics').querySelectorAll('[data-pic]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pic === id)); }
+$('artBack').addEventListener('click', () => { ART = null; hush(); openSection('arte'); });
+
+/* rompecabezas de dibujos */
+function openJig(id){
+  const p = PICS.find(x => x.id === id); markPic(id);
+  const lv = kLevel('arte'), [cols, rows] = lv === 'fácil' ? [2, 2] : lv === 'medio' ? [3, 2] : [3, 3];
+  const w = 300 / cols, h = 300 / rows, n = cols * rows;
+  const pieceSvg = k => { const x = (k % cols) * w, y = Math.floor(k / cols) * h; return `<svg viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="none">${picSvg(p, 'show')}</svg>`; };
+  ART.paint = null; ART.jig = {p, n, cols, rows, done: 0, sel: null, pieceSvg};
+  const order = shuffle([...Array(n).keys()]);
+  $('artBox').innerHTML = `<p class="arthint">Toca una pieza y luego su lugar, o arrástrala.</p>
+    <div class="jig" style="grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)"><svg class="ghost" viewBox="0 0 300 300" aria-hidden="true">${picSvg(p, 'show')}</svg>${[...Array(n).keys()].map(k => `<button class="slot" data-slot="${k}" aria-label="Lugar ${k + 1}"></button>`).join('')}</div>
+    <div class="tray">${order.map(k => `<button class="pz" data-pz="${k}" style="aspect-ratio:${w}/${h}" aria-label="Pieza">${pieceSvg(k)}</button>`).join('')}</div>`;
+  speak('Arma ' + p.n + '.');
+}
+function jigTry(k, slot){
+  const J = ART && ART.jig; if (!J) return;
+  const s = $('artBox').querySelector(`[data-slot="${slot}"]`), pc = $('artBox').querySelector(`[data-pz="${k}"]`);
+  if (!s || !pc || s.classList.contains('full')) return;
+  if (+k === +slot) {
+    s.innerHTML = J.pieceSvg(+k); s.classList.add('full'); pc.remove(); J.sel = null; J.done++;
+    tone([[600 + J.done * 40, .1]]);
+    if (J.done === J.n) {
+      $('artBox').querySelector('.jig').classList.add('whole'); happy(); confetti(); save();
+      speak('¡Muy bien! Armaste ' + J.p.n + '.');
+      $('artBox').insertAdjacentHTML('beforeend', `<div class="acts"><button class="cta" id="jigNext">Otro rompecabezas</button></div>`);
+    }
+  } else { oops(); pc.classList.remove('sel'); J.sel = null; speak('Ahí no va. Prueba en otro lugar.'); }
+}
+let drag = null;
+$('artBox').addEventListener('pointerdown', e => {
+  const pc = e.target.closest('[data-pz]'); if (!pc || !ART || !ART.jig) return;
+  drag = {k: pc.dataset.pz, x: e.clientX, y: e.clientY, moved: false, el: pc};
+  try { pc.setPointerCapture(e.pointerId); } catch(err){}
+});
+$('artBox').addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 10) return;
+  if (!drag.moved) { drag.moved = true; drag.el.classList.add('dragging'); }
+  drag.el.style.transform = `translate(${dx}px,${dy}px) scale(1.08)`;
+});
+function endDrag(e){
+  if (!drag) return;
+  const d = drag; drag = null;
+  d.el.classList.remove('dragging'); d.el.style.transform = '';
+  if (!d.moved) {
+    const J = ART.jig; $('artBox').querySelectorAll('.pz.sel').forEach(x => x.classList.remove('sel'));
+    J.sel = d.k; d.el.classList.add('sel'); tone([[520, .06]]); return;
+  }
+  d.el.style.visibility = 'hidden';
+  const under = document.elementFromPoint(e.clientX, e.clientY);
+  d.el.style.visibility = '';
+  const s = under && under.closest && under.closest('[data-slot]');
+  if (s) jigTry(d.k, s.dataset.slot);
+}
+$('artBox').addEventListener('pointerup', endDrag);
+$('artBox').addEventListener('pointercancel', () => { if (drag) { drag.el.classList.remove('dragging'); drag.el.style.transform = ''; drag = null; } });
+$('artBox').addEventListener('click', e => {
+  if (e.target.closest('#jigNext')) { const i = PICS.findIndex(p => p.id === ART.jig.p.id); const nx = PICS[(i + 1) % PICS.length]; S.artPic = S.artPic || {}; S.artPic.rompe = nx.id; save(); return openJig(nx.id); }
+  const s = e.target.closest('[data-slot]');
+  if (s && ART && ART.jig && ART.jig.sel !== null) jigTry(ART.jig.sel, s.dataset.slot);
+  if (ART && ART.paint) paintClick(e);
+});
+
+/* pintar */
+function openPaint(id){
+  const p = PICS.find(x => x.id === id); markPic(id);
+  S.paint = S.paint || {}; const fills = S.paint[id] || [];
+  ART.paint = {p, color: (ART.paint && ART.paint.color) || PAINT[0], undo: []};
+  $('artBox').innerHTML = `<p class="arthint">Elige un color y toca una parte del dibujo.</p>
+    <div class="canvasbox"><svg class="paint" id="paintSvg" viewBox="0 0 300 300">${picSvg(p, 'paint', fills)}</svg></div>
+    <div class="palette" id="palette">${PAINT.map(c => `<button class="pc" data-pc="${c}" style="background:${c}" aria-pressed="${c === ART.paint.color}" aria-label="Color"></button>`).join('')}</div>
+    <div class="acts"><button class="cta alt" id="pUndo">Deshacer</button><button class="cta alt" id="pClear">Borrar todo</button><button class="cta ok" id="pDone">¡Terminé!</button></div>`;
+  ART.jig = null;
+  speak('Vamos a pintar ' + p.n + '.');
+}
+function paintClick(e){
+  const P = ART.paint;
+  const c = e.target.closest('[data-pc]');
+  if (c) { P.color = c.dataset.pc; $('palette').querySelectorAll('.pc').forEach(x => x.setAttribute('aria-pressed', x === c)); const nm = COLORS.find(x => x.hex.toLowerCase() === P.color) ; tone([[700,.05]]); return; }
+  const r = e.target.closest('[data-r]');
+  const fills = S.paint[P.p.id] = S.paint[P.p.id] || [];
+  if (r) { P.undo.push([+r.dataset.r, fills[+r.dataset.r] || '#ffffff']); fills[+r.dataset.r] = P.color; r.setAttribute('fill', P.color); tone([[500 + Math.random() * 300, .06]]); save(); return; }
+  if (e.target.closest('#pUndo')) { const u = P.undo.pop(); if (!u) return; fills[u[0]] = u[1]; $('paintSvg').querySelector(`[data-r="${u[0]}"]`).setAttribute('fill', u[1]); save(); return; }
+  if (e.target.closest('#pClear')) { S.paint[P.p.id] = []; save(); return openPaint(P.p.id); }
+  if (e.target.closest('#pDone')) { happy(); confetti(); speak('¡Qué bonito! Pintaste ' + P.p.n + '.'); }
+}
+
+/* dibujar libre */
+function openDraw(){
+  ART.jig = null; ART.paint = null;
+  ART.draw = {color: '#1e66e5', size: 12, hist: []};
+  $('artBox').innerHTML = `<div class="canvasbox"><canvas id="cv" aria-label="Hoja para dibujar"></canvas></div>
+    <div class="palette" id="dPal">${PAINT.map(c => `<button class="pc" data-dc="${c}" style="background:${c}" aria-pressed="${c === '#1e66e5'}" aria-label="Color"></button>`).join('')}</div>
+    <div class="chips" id="dSize">${[[6,'Fino'],[12,'Mediano'],[26,'Grueso']].map(([s, l]) => `<button class="chip" data-ds="${s}" aria-pressed="${s === 12}"><span class="dot2" style="width:${s}px;height:${s}px"></span>${l}</button>`).join('')}<button class="chip" data-erase aria-pressed="false">Borrador</button></div>
+    <div class="acts"><button class="cta alt" id="dUndo">Deshacer</button><button class="cta alt" id="dClear">Hoja nueva</button><button class="cta ok" id="dSave">Guardar</button></div>
+    <h2>Mis dibujos</h2><div class="gallery" id="gal"></div>`;
+  const cv = $('cv'), ctx = cv.getContext && cv.getContext('2d');
+  const fit = () => {
+    const w = cv.parentElement.clientWidth || 340, h = Math.round(Math.min(w * 1.1, window.innerHeight * 0.6)), r = window.devicePixelRatio || 1;
+    cv.width = w * r; cv.height = h * r; cv.style.height = h + 'px';
+    if (!ctx) return;
+    ctx.setTransform(r, 0, 0, r, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  };
+  fit();
+  let last = null;
+  const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  cv.addEventListener('pointerdown', e => {
+    if (!ctx) return; e.preventDefault();
+    try { ART.draw.hist.push(ctx.getImageData(0, 0, cv.width, cv.height)); if (ART.draw.hist.length > 15) ART.draw.hist.shift(); } catch(err){}
+    try { cv.setPointerCapture(e.pointerId); } catch(err){}
+    last = pt(e); ctx.fillStyle = ART.draw.erase ? '#fff' : ART.draw.color; ctx.beginPath(); ctx.arc(last[0], last[1], ART.draw.size / 2, 0, Math.PI * 2); ctx.fill();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!last || !ctx) return; const p = pt(e);
+    ctx.strokeStyle = ART.draw.erase ? '#fff' : ART.draw.color; ctx.lineWidth = ART.draw.erase ? ART.draw.size * 2 : ART.draw.size;
+    ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p;
+  });
+  const up = () => { last = null; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', up);
+  ART.draw.ctx = ctx; ART.draw.cv = cv;
+  renderGallery();
+  speak('Dibuja lo que quieras.');
+}
+function renderGallery(){
+  const list = S.draws || [];
+  $('gal').innerHTML = list.length ? list.map((d, i) => `<button class="gimg" data-g="${i}" aria-label="Dibujo ${i + 1}"><img src="${d}" alt=""></button>`).join('') : '<p class="note">Aquí aparecen los dibujos que guardes. Se guardan solo en este celular.</p>';
+}
+$('artBox').addEventListener('click', e => {
+  const D = ART && ART.draw; if (!D || !$('cv')) return;
+  const c = e.target.closest('[data-dc]');
+  if (c) { D.color = c.dataset.dc; D.erase = false; $('dPal').querySelectorAll('.pc').forEach(x => x.setAttribute('aria-pressed', x === c)); $('dSize').querySelector('[data-erase]').setAttribute('aria-pressed', 'false'); return tone([[700,.05]]); }
+  const s = e.target.closest('[data-ds]');
+  if (s) { D.size = +s.dataset.ds; $('dSize').querySelectorAll('[data-ds]').forEach(x => x.setAttribute('aria-pressed', x === s)); return; }
+  if (e.target.closest('[data-erase]')) { D.erase = !D.erase; e.target.closest('[data-erase]').setAttribute('aria-pressed', D.erase); return; }
+  const ctx = D.ctx, cv = D.cv; if (!ctx) return;
+  if (e.target.closest('#dUndo')) { const im = D.hist.pop(); if (im) ctx.putImageData(im, 0, 0); return; }
+  if (e.target.closest('#dClear')) { try { D.hist.push(ctx.getImageData(0, 0, cv.width, cv.height)); } catch(err){} ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore(); return; }
+  if (e.target.closest('#dSave')) {
+    const sm = document.createElement('canvas'), w = 360, h = Math.round(w * cv.height / cv.width);
+    sm.width = w; sm.height = h; sm.getContext('2d').drawImage(cv, 0, 0, w, h);
+    S.draws = [sm.toDataURL('image/jpeg', 0.6), ...(S.draws || [])].slice(0, 6);
+    try { save(); } catch(err){ S.draws = S.draws.slice(0, 2); try { save(); } catch(err2){} }
+    renderGallery(); happy(); speak('¡Guardé tu dibujo!'); return;
+  }
+  const g = e.target.closest('[data-g]');
+  if (g) { const im = new Image(); im.onload = () => { const r = window.devicePixelRatio || 1; ctx.drawImage(im, 0, 0, cv.width / r, cv.height / r); }; im.src = S.draws[+g.dataset.g]; }
+});
 
 
 /* si la página se recarga, vuelve a donde estaba */
