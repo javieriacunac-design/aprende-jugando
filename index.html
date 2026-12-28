@@ -527,6 +527,12 @@ footer{display:none}
 }
 .mode.test .dot{color:var(--plum)!important}
 .acts .cta{min-width:0;padding-left:12px;padding-right:12px;font-size:clamp(16px,4.2vw,20px)}
+.ink{display:inline-block;width:1em;height:1em;vertical-align:-.12em;overflow:visible}
+img.ink.cut{object-fit:contain;transform:scale(1.15)}
+.grp .ink{width:.92em;height:.92em;margin:0 .03em}
+.item .ink{width:1em;height:1em}
+.ktile .emo .ink,.kbig .emo .ink{filter:drop-shadow(0 3px 0 rgba(59,47,92,.12))}
+.ktile .emo .ink,.kbig .emo .ink,.word .pic .emo .ink{width:1.2em;height:1.2em}
 
 </style>
 </head>
@@ -2707,6 +2713,98 @@ $('stRead').addEventListener('click', () => { if (!ST) return; const my = ++ST.r
 /* créditos */
 $('toCredits') && $('toCredits').addEventListener('click', () => { show('credits'); });
 $('credBack') && $('credBack').addEventListener('click', () => { show('cfg'); });
+
+/* ===== dibujos a tinta en lugar de emojis ===== */
+const INK = '#3b2f5c';
+const sv = (body, vb) => `<svg class="ink" viewBox="${vb || '0 0 64 64'}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${body}</svg>`;
+const hl = (x, y, rx, ry, r) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${r || -30} ${x} ${y})" fill="#fff" stroke="none" opacity=".75"/>`;
+const leaf = (x, y, r, c) => `<path d="M${x} ${y}c6-8 14-8 16-6-2 6-9 10-16 6z" fill="${c || '#7bb33f'}" transform="rotate(${r || 0} ${x} ${y})"/>`;
+const ICON = {
+ '🍎': sv(`<path d="M32 18c-4-4-14-5-18 3-5 10 1 27 10 30 4 1 6-1 8-1s4 2 8 1c9-3 15-20 10-30-4-8-14-7-18-3z" fill="#e8463a"/><path d="M32 18c0-5 2-9 5-11"/>${leaf(33, 14, -20)}${hl(21, 26, 3, 6)}`),
+ '🍌': sv(`<path d="M12 22c2 18 16 30 34 28 6-1 9-4 8-6-14 4-30-6-34-24z" fill="#f6c93b"/><path d="M12 22l-2-7 6 1z" fill="#9a6a46"/><path d="M20 26c4 10 12 17 24 19" stroke-width="2"/>`),
+ '🍇': sv(`${[[26,26],[38,26],[20,36],[32,36],[44,36],[26,46],[38,46],[32,55]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#8b6cc9"/>`).join('')}<path d="M32 19v-8"/>${leaf(32, 14, -10)}${hl(23, 24, 1.6, 3)}`),
+ '🍓': sv(`<path d="M32 56C18 48 12 34 16 24c4-6 12-6 16-4 4-2 12-2 16 4 4 10-2 24-16 32z" fill="#e8463a"/><path d="M20 20c4 2 8 1 12-3 4 4 8 5 12 3-2-4-7-5-12-4-5-1-10 0-12 4z" fill="#7bb33f"/>${[[24,30],[34,28],[40,36],[28,40],[34,47],[22,36]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1.2" ry="2" fill="#f6c93b" stroke="none"/>`).join('')}`),
+ '🍉': sv(`<path d="M6 26c4 20 48 20 52 0z" fill="#e8463a"/><path d="M4 26c2 26 54 26 56 0" stroke="#2e9d58" stroke-width="5"/>${[[18,32],[28,36],[38,36],[46,31],[32,29]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1.6" ry="2.6" fill="${INK}" stroke="none"/>`).join('')}`),
+ '🍍': sv(`<ellipse cx="32" cy="40" rx="14" ry="18" fill="#f6b93b"/><path d="M22 30l20 20M20 42l14 14M26 24l18 18M42 30L22 50M44 42L30 56M38 24L20 42" stroke-width="1.8"/><path d="M32 22c-2-6-8-10-12-10 4 2 6 6 7 10M32 22c2-6 8-10 12-10-4 2-6 6-7 10M32 22c0-6 0-10 0-14" fill="#7bb33f"/>`),
+ '🍊': sv(`<circle cx="32" cy="36" r="20" fill="#f39a2b"/><path d="M32 16v-4"/>${leaf(32, 14, -15)}${[[24,30],[38,28],[30,42],[42,40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1" fill="${INK}" stroke="none" opacity=".4"/>`).join('')}${hl(24, 28, 3, 5)}`),
+ '🍐': sv(`<path d="M32 14c-6 0-7 8-8 14-1 5-10 9-10 18 0 8 8 12 18 12s18-4 18-12c0-9-9-13-10-18-1-6-2-14-8-14z" fill="#b5d65a"/><path d="M32 14c0-3 1-6 3-8"/>${hl(25, 40, 3, 6)}`),
+ '🍒': sv(`<path d="M22 44c4-14 10-24 22-34M42 44c-2-12 0-24 2-34" /><circle cx="20" cy="46" r="10" fill="#d9344a"/><circle cx="42" cy="46" r="10" fill="#d9344a"/>${leaf(44, 10, 20)}${hl(16, 43, 2, 3.5)}${hl(38, 43, 2, 3.5)}`),
+ '🥭': sv(`<path d="M14 40c-2-14 10-26 24-26 10 0 14 8 12 18-2 14-14 22-26 20-6-1-9-6-10-12z" fill="#f6b93b"/><path d="M38 14c4-2 8-2 10 0" />${leaf(40, 14, -30)}<path d="M18 44c4 4 10 6 16 4" stroke="#ef7a5d" stroke-width="4" opacity=".5"/>`),
+ '🥕': sv(`<path d="M44 16c4 4 4 8 0 12L18 54c-2 2-6-2-4-4L36 20c4-4 4-4 8-4z" fill="#f39a2b"/><path d="M44 18c2-6 6-10 10-10M46 20c4-2 10-2 12 0M42 16c0-6 0-10-2-12" stroke="#2e9d58" stroke-width="4"/><path d="M26 38l4 3M32 30l4 3M22 46l3 2" stroke-width="2"/>`),
+ '🥦': sv(`<path d="M28 34l-4 22h16l-4-22z" fill="#a8d17a"/><circle cx="22" cy="28" r="10" fill="#2e9d58"/><circle cx="42" cy="28" r="10" fill="#2e9d58"/><circle cx="32" cy="20" r="11" fill="#3fae64"/><circle cx="32" cy="32" r="8" fill="#2e9d58"/>`),
+ '🌽': sv(`<path d="M32 8c8 0 12 14 12 26s-4 22-12 22-12-10-12-22S24 8 32 8z" fill="#f6c93b"/><path d="M24 20h16M22 30h20M22 40h20M26 50h12M28 12v40M36 12v40" stroke-width="1.6"/><path d="M20 30c-6 10-4 22 12 28 16-6 18-18 12-28-2 10-6 18-12 22-6-4-10-12-12-22z" fill="#7bb33f"/>`),
+ '🥔': sv(`<path d="M14 36c0-12 10-20 22-20 10 0 16 8 16 16 0 12-10 18-22 18-10 0-16-6-16-14z" fill="#c99a5b"/>${[[26,30],[38,26],[42,38],[28,42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="${INK}" stroke="none" opacity=".6"/>`).join('')}${hl(22, 30, 3, 5)}`),
+ '🥒': sv(`<path d="M14 46c-4-4 0-10 6-14l20-16c6-4 12-2 12 2 2 4-2 8-6 12L26 48c-4 4-8 2-12-2z" fill="#5fa84a"/>${[[24,40],[32,32],[40,26],[30,42],[38,34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#d8efb0" stroke="none"/>`).join('')}`),
+ '🧅': sv(`<path d="M32 14c-6 8-20 14-20 28 0 10 10 14 20 14s20-4 20-14c0-14-14-20-20-28z" fill="#d89bd1"/><path d="M32 18c-4 10-10 18-10 26 0 8 4 12 10 12M32 18c4 10 10 18 10 26 0 8-4 12-10 12" stroke-width="2"/><path d="M32 14V6" stroke="#7bb33f" stroke-width="3"/>`),
+ '🥬': sv(`<path d="M32 56c-12 0-20-8-20-20 0-8 4-12 8-14 0-8 6-12 12-12s12 4 12 12c4 2 8 6 8 14 0 12-8 20-20 20z" fill="#8cc63f"/><path d="M32 56V22M32 34l-8-6M32 44l9-7M32 30l7-5" stroke-width="2"/>`),
+ '👕': sv(`<path d="M22 12l-12 8 6 10 6-3v27h20V27l6 3 6-10-12-8c-2 4-6 6-10 6s-8-2-10-6z" fill="#58a8e0"/><path d="M26 34h12" stroke="#fff" stroke-width="3"/>`),
+ '👖': sv(`<path d="M18 10h28l2 46h-12l-4-30-4 30H16z" fill="#2f6fd6"/><path d="M18 18h28M32 18v6M22 18c0 4 2 6 5 6M42 18c0 4-2 6-5 6" stroke-width="2"/>`),
+ '👗': sv(`<path d="M26 8l-2 10c-2 6-10 26-12 36h40c-2-10-10-30-12-36L38 8l-6 6z" fill="#d65a82"/><path d="M24 22h16" stroke="#fff" stroke-width="3"/>${[[24,40],[34,36],[40,46],[28,48]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#fff" stroke="none"/>`).join('')}`),
+ '👟': sv(`<path d="M8 44c0-8 2-18 6-20 6 2 10 6 16 6l6 6c8 2 18 4 20 10v4H8z" fill="#ef7a5d"/><path d="M8 48h48" stroke-width="5"/><path d="M20 30l4 4M24 28l4 4" stroke-width="2"/>`),
+ '🧢': sv(`<path d="M10 40c0-14 8-24 22-24s20 10 20 24z" fill="#ef7a5d"/><path d="M10 40c10-2 26-2 44 0 4 1 6 3 4 4-16 2-34 2-50 0z" fill="#3b2f5c" opacity=".85"/><circle cx="32" cy="16" r="2.4" fill="#f6c93b"/>`),
+ '🧦': sv(`<path d="M22 8h16v26l10 8c4 4 2 12-4 12-4 0-6-2-10-6l-10-8c-2-2-2-4-2-6z" fill="#f6c93b"/><path d="M22 14h16M22 20h16" stroke="#d65a82" stroke-width="3"/>`),
+ '🧥': sv(`<path d="M22 10l-10 6-4 34h12v6h24v-6h12l-4-34-10-6c-2 6-6 10-10 10s-8-4-10-10z" fill="#9a6a46"/><path d="M32 20v36" stroke-width="2"/>${[30,38,46].map(y => `<circle cx="35" cy="${y}" r="1.6" fill="${INK}" stroke="none"/>`).join('')}`),
+ '⚽': sv(`<circle cx="32" cy="32" r="22" fill="#fff"/><path d="M32 22l9 6-3 10H26l-3-10z" fill="${INK}"/><path d="M32 22V10M41 28l11-4M38 38l6 10M26 38l-6 10M23 28l-11-4" stroke-width="2.4"/>`),
+ '🪁': sv(`<path d="M32 6l18 20-18 22-18-22z" fill="#f6c93b"/><path d="M32 6v42M14 26h36" stroke-width="2"/><path d="M32 6l18 20H32z" fill="#ef7a5d"/><path d="M14 26h18v22z" fill="#58a8e0"/><path d="M32 48c-4 4 2 6-2 10M30 52l-4 1M31 57l4 1" stroke-width="2"/>`),
+ '🧩': sv(`<path d="M12 16h14c-2-6 2-9 6-9s8 3 6 9h12v12c6-2 9 2 9 6s-3 8-9 6v14H38c2-6-2-9-6-9s-8 3-6 9H12V40c6 2 9-2 9-6s-3-8-9-6z" fill="#7bb33f"/>`),
+ '🪀': sv(`<circle cx="32" cy="38" r="18" fill="#ef7a5d"/><circle cx="32" cy="38" r="7" fill="#f6c93b"/><path d="M32 31V6" stroke-width="2"/><path d="M18 26c6 4 22 4 28 0" stroke-width="2"/>`),
+ '🎈': sv(`<path d="M32 46c-10 0-16-10-16-20 0-9 7-16 16-16s16 7 16 16c0 10-6 20-16 20z" fill="#ef7a5d"/><path d="M29 46h6l-3 4z" fill="#ef7a5d"/><path d="M32 50c-4 4 4 6 0 10" stroke-width="2"/>${hl(24, 22, 3, 6)}`),
+ '🪅': sv(`<path d="M32 10l6 14 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#d65a82"/><path d="M20 30l24 0M24 40l16 0" stroke="#f6c93b" stroke-width="3"/><path d="M32 10V4" stroke-width="2"/>`),
+ '🧸': sv(`<circle cx="18" cy="16" r="7" fill="#c98b55"/><circle cx="46" cy="16" r="7" fill="#c98b55"/><circle cx="32" cy="30" r="18" fill="#c98b55"/><ellipse cx="32" cy="36" rx="8" ry="6" fill="#f2d0a9"/><circle cx="25" cy="26" r="2.2" fill="${INK}" stroke="none"/><circle cx="39" cy="26" r="2.2" fill="${INK}" stroke="none"/><path d="M30 34h4l-2 2z" fill="${INK}"/><path d="M22 48c-6 4-6 10 0 10h20c6 0 6-6 0-10" fill="#c98b55"/>`),
+ '✈️': sv(`<path d="M8 36l8-2 34-12c6-2 10 2 6 6L40 38l-26 6z" fill="#fff"/><path d="M28 30l-10-14h6l16 10M30 40l-4 12h6l8-16" fill="#58a8e0"/><path d="M8 36l-2-10h4l6 8" fill="#58a8e0"/>${[30,36,42].map(x => `<circle cx="${x}" cy="30" r="1.6" fill="${INK}" stroke="none"/>`).join('')}`),
+ '🚢': sv(`<path d="M8 38h48l-8 14H16z" fill="#ef7a5d"/><path d="M16 38V26h30v12" fill="#fff"/><path d="M26 26V14h10v12" fill="#f6c93b"/><path d="M4 56c6-3 10 3 16 0s10 3 16 0 10 3 16 0 6 2 8 0" stroke="#58a8e0"/>${[22,30,38].map(x => `<circle cx="${x}" cy="32" r="2" fill="#58a8e0" stroke="none"/>`).join('')}`),
+ '🚲': sv(`<circle cx="16" cy="42" r="11"/><circle cx="48" cy="42" r="11"/><path d="M16 42l10-16h18l4 16M26 26l8 16h14M34 42L26 26M22 20h8M42 18l2 8h4" stroke="#ef7a5d" stroke-width="3.5"/>`),
+ '🚂': sv(`<path d="M10 44V24h22v20z" fill="#2a9d8f"/><path d="M32 30h20v14H32z" fill="#f6c93b"/><path d="M14 24V14h10v10" fill="#ef7a5d"/><path d="M38 30V18h10v12" fill="#2a9d8f"/><circle cx="18" cy="48" r="5" fill="#ef7a5d"/><circle cx="34" cy="48" r="5" fill="#ef7a5d"/><circle cx="46" cy="48" r="4" fill="#ef7a5d"/><path d="M19 10c2-4 8-4 10-2" stroke-width="2"/><rect x="41" y="21" width="5" height="5" fill="#fff"/>`),
+ '🏍️': sv(`<circle cx="16" cy="44" r="9"/><circle cx="48" cy="44" r="9"/><path d="M16 44l8-14h16l8 14M24 30h-6M40 30l6-8h6" stroke-width="3"/><path d="M26 30h14l-4 10H28z" fill="#ef7a5d"/>`),
+ '🚁': sv(`<path d="M14 34c0-8 8-14 18-14h8c6 0 10 6 10 12s-4 10-10 10H22c-4 0-8-4-8-8z" fill="#f6c93b"/><path d="M8 14h48M32 14v6M50 32h10l2-6M22 48h24M26 42l-2 6M42 42l2 6" stroke-width="3"/><path d="M34 24h8c3 0 5 3 5 6h-13z" fill="#7fd0f0"/>`),
+ '🚀': sv(`<path d="M32 6c10 8 12 22 8 36H24c-4-14-2-28 8-36z" fill="#fff"/><path d="M24 42l-8 8 4-14zM40 42l8 8-4-14z" fill="#ef7a5d"/><circle cx="32" cy="24" r="5" fill="#58a8e0"/><path d="M26 46c2 8 4 10 6 12 2-2 4-4 6-12z" fill="#f6b93b"/>`),
+ '⭐': sv(`<path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 24l17-2z" fill="#f6c93b"/>${hl(26, 22, 2, 4)}`),
+ '🌸': sv(`${[0, 72, 144, 216, 288].map(a => `<ellipse cx="32" cy="18" rx="9" ry="12" fill="#f48fb1" transform="rotate(${a} 32 32)"/>`).join('')}<circle cx="32" cy="32" r="6" fill="#f6c93b"/>`),
+ '🌻': sv(`${[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(a => `<ellipse cx="32" cy="12" rx="5" ry="9" fill="#f6c93b" transform="rotate(${a} 32 30)"/>`).join('')}<circle cx="32" cy="30" r="11" fill="#9a6a46"/><path d="M32 41v19" stroke="#2e9d58"/>`),
+ '🍀': sv(`${[0, 90, 180, 270].map(a => `<path d="M32 30c-10-4-14-14-8-18 4-2 8 2 8 6 0-4 4-8 8-6 6 4 2 14-8 18z" fill="#5fa84a" transform="rotate(${a} 32 30)"/>`).join('')}<path d="M32 30c4 10 8 18 14 24" stroke="#2e9d58"/>`),
+ '🎃': sv(`<ellipse cx="22" cy="38" rx="12" ry="16" fill="#f39a2b"/><ellipse cx="42" cy="38" rx="12" ry="16" fill="#f39a2b"/><ellipse cx="32" cy="38" rx="11" ry="17" fill="#f6a23a"/><path d="M32 21c0-6 2-10 6-12" stroke="#2e9d58" stroke-width="4"/>`),
+ '🍆': sv(`<path d="M42 18c8 6 8 18 0 26-10 10-26 14-30 8-4-6 4-14 10-20 6-6 10-18 20-14z" fill="#8b6cc9"/><path d="M40 18c2-4 4-8 8-10M36 16c4 0 8 0 12 4" stroke="#2e9d58" stroke-width="4"/>${hl(24, 42, 2, 5, 40)}`),
+ '💙': sv(`<path d="M32 54S8 40 8 24c0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 16-24 30-24 30z" fill="#2f6fd6"/>${hl(18, 22, 3, 5)}`),
+ '🥛': sv(`<path d="M18 12h28l-4 44H22z" fill="#fff"/><path d="M19 24h26" stroke-width="2"/><path d="M20 24h24l-3 31H23z" fill="#fff"/>${hl(26, 36, 1.6, 7, 0)}`),
+ '🍫': sv(`<rect x="14" y="10" width="36" height="44" rx="4" fill="#7a4a2a"/><path d="M14 24h36M14 38h36M26 10v44M38 10v44" stroke="#c98b55" stroke-width="2"/><path d="M14 40l36-6v20H14z" fill="#ef7a5d"/>`),
+ '🫐': sv(`${[[22,30],[40,26],[32,42],[18,46],[46,42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#4a5fc4"/><path d="M${x - 2} ${y - 7}l2 2 2-2" stroke-width="2"/>`).join('')}`),
+ '🐟': sv(`<path d="M10 32c8-12 26-14 38 0-12 14-30 12-38 0z" fill="#58a8e0"/><path d="M48 32l10-10v20z" fill="#2f6fd6"/><circle cx="20" cy="30" r="2.4" fill="${INK}" stroke="none"/><path d="M28 24c2 4 2 12 0 16" stroke-width="2"/>`),
+ '🦋': sv(`<path d="M32 30c-6-12-18-20-24-14-6 8 6 18 24 16zM32 30c6-12 18-20 24-14 6 8-6 18-24 16z" fill="#f39a2b"/><path d="M32 34c-6 4-14 16-8 18 4 2 8-6 8-12zM32 34c6 4 14 16 8 18-4 2-8-6-8-12z" fill="#f6c93b"/><path d="M32 22v26M32 22l-4-8M32 22l4-8" stroke-width="3"/>`),
+ '🐥': sv(`<circle cx="32" cy="38" r="18" fill="#f6c93b"/><circle cx="26" cy="34" r="2.4" fill="${INK}" stroke="none"/><circle cx="38" cy="34" r="2.4" fill="${INK}" stroke="none"/><path d="M28 40l4 4 4-4z" fill="#f39a2b"/><path d="M30 20c0-6 4-8 6-6" stroke-width="2.4"/><path d="M14 40c-4 2-4 8 2 8M50 40c4 2 4 8-2 8" fill="#f6c93b"/>`),
+ '🌳': sv(`<path d="M28 40v18h8V40" fill="#9a6a46"/><circle cx="32" cy="26" r="16" fill="#5fa84a"/><circle cx="20" cy="32" r="10" fill="#5fa84a"/><circle cx="44" cy="32" r="10" fill="#5fa84a"/>`),
+ '🌈': sv(`<path d="M6 50a26 26 0 0152 0" stroke="#e8463a" stroke-width="6"/><path d="M12 50a20 20 0 0140 0" stroke="#f6c93b" stroke-width="6"/><path d="M18 50a14 14 0 0128 0" stroke="#7bb33f" stroke-width="6"/><path d="M24 50a8 8 0 0116 0" stroke="#58a8e0" stroke-width="6"/>`),
+ '🌙': sv(`<path d="M40 8c-14 2-24 12-24 26s10 24 24 22c-8-4-14-12-14-22S32 12 40 8z" fill="#f6c93b"/>`),
+ '🍦': sv(`<path d="M20 30l12 28 12-28z" fill="#e6b276"/><path d="M22 34l18 4M24 42l14 2" stroke-width="1.8"/><circle cx="32" cy="22" r="12" fill="#f48fb1"/><path d="M20 28c4 4 20 4 24 0" fill="#f48fb1"/>`),
+ '🧁': sv(`<path d="M16 34h32l-4 22H20z" fill="#58a8e0"/><path d="M24 34v22M32 34v22M40 34v22" stroke-width="1.8"/><path d="M14 34c0-10 8-16 18-16s18 6 18 16z" fill="#f48fb1"/><circle cx="32" cy="14" r="4" fill="#e8463a"/>`),
+ '🍭': sv(`<path d="M32 40v20" stroke-width="4"/><circle cx="32" cy="24" r="16" fill="#f48fb1"/><path d="M32 24c0-4 6-4 6 0s-4 8-8 8-10-6-8-12 10-10 16-6" stroke="#fff" stroke-width="3"/>`),
+ '🐞': sv(`<path d="M12 38c0-12 10-20 20-20s20 8 20 20-10 18-20 18-20-6-20-18z" fill="#e8463a"/><path d="M32 18v38" stroke-width="2.4"/><path d="M22 18c2-6 18-6 20 0" fill="${INK}"/>${[[22,32],[42,32],[24,44],[40,44]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="${INK}" stroke="none"/>`).join('')}`),
+ // avatares: caritas a tinta
+ '🦊': sv(`<path d="M10 12l12 10h20l12-10-2 22c-2 12-10 20-20 20S14 46 12 34z" fill="#f39a2b"/><path d="M20 40c4 8 8 12 12 12s8-4 12-12c-6-2-8 0-12 0s-6-2-12 0z" fill="#fff"/><circle cx="24" cy="32" r="2.6" fill="${INK}" stroke="none"/><circle cx="40" cy="32" r="2.6" fill="${INK}" stroke="none"/><path d="M30 42h4l-2 3z" fill="${INK}"/>`),
+ '🐼': sv(`<circle cx="16" cy="16" r="8" fill="${INK}"/><circle cx="48" cy="16" r="8" fill="${INK}"/><circle cx="32" cy="34" r="22" fill="#fff"/><ellipse cx="23" cy="32" rx="6" ry="8" fill="${INK}" transform="rotate(20 23 32)"/><ellipse cx="41" cy="32" rx="6" ry="8" fill="${INK}" transform="rotate(-20 41 32)"/><circle cx="24" cy="31" r="1.8" fill="#fff" stroke="none"/><circle cx="40" cy="31" r="1.8" fill="#fff" stroke="none"/><path d="M29 42h6l-3 3z" fill="${INK}"/>`),
+ '🦁': sv(`${[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(a => `<circle cx="32" cy="12" r="8" fill="#e08a2b" transform="rotate(${a} 32 33)"/>`).join('')}<circle cx="32" cy="33" r="17" fill="#f6c93b"/><circle cx="26" cy="30" r="2.4" fill="${INK}" stroke="none"/><circle cx="38" cy="30" r="2.4" fill="${INK}" stroke="none"/><path d="M29 38h6l-3 3zM32 41c-2 3-5 3-6 1M32 41c2 3 5 3 6 1" fill="${INK}" stroke-width="2"/>`),
+ '🐰': sv(`<ellipse cx="24" cy="16" rx="6" ry="14" fill="#fff"/><ellipse cx="40" cy="16" rx="6" ry="14" fill="#fff"/><ellipse cx="24" cy="16" rx="2.6" ry="9" fill="#f48fb1" stroke="none"/><ellipse cx="40" cy="16" rx="2.6" ry="9" fill="#f48fb1" stroke="none"/><circle cx="32" cy="40" r="18" fill="#fff"/><circle cx="26" cy="38" r="2.4" fill="${INK}" stroke="none"/><circle cx="38" cy="38" r="2.4" fill="${INK}" stroke="none"/><path d="M30 44h4l-2 2z" fill="#f48fb1"/>`),
+ '🐯': sv(`<circle cx="16" cy="16" r="7" fill="#f39a2b"/><circle cx="48" cy="16" r="7" fill="#f39a2b"/><circle cx="32" cy="34" r="22" fill="#f39a2b"/><path d="M32 12v8M22 14l3 7M42 14l-3 7M10 32h8M46 32h8M12 42l7-2M52 42l-7-2" stroke-width="3"/><ellipse cx="32" cy="44" rx="10" ry="7" fill="#fff"/><circle cx="25" cy="31" r="2.4" fill="${INK}" stroke="none"/><circle cx="39" cy="31" r="2.4" fill="${INK}" stroke="none"/><path d="M29 40h6l-3 3z" fill="${INK}"/>`),
+ '🐨': sv(`<circle cx="14" cy="22" r="10" fill="#a9a7b8"/><circle cx="50" cy="22" r="10" fill="#a9a7b8"/><circle cx="32" cy="34" r="20" fill="#c3c1d0"/><ellipse cx="32" cy="38" rx="5" ry="7" fill="${INK}"/><circle cx="24" cy="30" r="2.4" fill="${INK}" stroke="none"/><circle cx="40" cy="30" r="2.4" fill="${INK}" stroke="none"/>`),
+ '🐧': sv(`<ellipse cx="32" cy="36" rx="18" ry="22" fill="${INK}"/><ellipse cx="32" cy="40" rx="12" ry="16" fill="#fff"/><circle cx="26" cy="28" r="2.2" fill="#fff" stroke="none"/><circle cx="38" cy="28" r="2.2" fill="#fff" stroke="none"/><path d="M28 34h8l-4 4z" fill="#f39a2b"/><path d="M22 58h8M34 58h8" stroke="#f39a2b" stroke-width="4"/>`),
+ '🐢': sv(`<path d="M12 40c0-12 10-20 20-20s20 8 20 20z" fill="#2a9d8f"/><path d="M22 28l6 6-6 6M42 28l-6 6 6 6M28 34h8" stroke="#f6c93b" stroke-width="2.4"/><circle cx="56" cy="36" r="6" fill="#8cc63f"/><circle cx="58" cy="34" r="1.4" fill="${INK}" stroke="none"/><path d="M16 40v6h6v-6M42 40v6h6v-6" fill="#8cc63f"/>`)
+};
+const CUT = {'🐸':'rana','🐵':'mono','🦄':'unicornio','🚗':'carro','🚌':'bus','🚒':'bomberos','🚜':'tractor','🦖':'tiranosaurio','🏰':'castillo'};
+const segm = window.Intl && Intl.Segmenter ? new Intl.Segmenter('es', {granularity: 'grapheme'}) : null;
+const graphemes = s => segm ? [...segm.segment(s)].map(x => x.segment) : Array.from(s);
+const artOf = e => { const k = e.replace(/\uFE0F/g, ''); const c = CUT[k] || CUT[e]; if (c && has(c) && AI[c].c) return `<img class="ink cut" src="${img(c, 'c')}" alt="">`; return ICON[e] || ICON[k] || ICON[k + '\uFE0F'] || null; };
+const EMOCLS = ['emo', 'item', 'face', 'grp'];
+function inkify(root){
+  const els = root.querySelectorAll ? root.querySelectorAll('.emo,.item,.face,.grp') : [];
+  for (const el of [root, ...els]) {
+    if (!el.classList || !EMOCLS.some(c => el.classList.contains(c)) || el.children.length) continue;
+    const t = el.textContent.trim(); if (!t) continue;
+    const gs = graphemes(t).filter(g => g.trim());
+    if (!gs.length || !gs.every(artOf)) continue;
+    el.setAttribute('aria-label', t); el.innerHTML = gs.map(artOf).join(''); el.dataset.ink = '1';
+  }
+}
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) inkify(n); else if (n.nodeType === 3 && n.parentElement) inkify(n.parentElement); }).observe(document.body, {childList: true, subtree: true, characterData: true});
+inkify(document.body);
 
 function snap(view){
   const h = window.claude && window.claude.hot; if (!h) return;
