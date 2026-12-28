@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aprende jugando">
+<meta name="theme-color" content="#2b8be6">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Aprende jugando</title>
+<meta name="claude:search" content="Juegos infantiles para aprender con voz en español: números (contar, sumar, restar), animales y sus sonidos, colores y mezclas, tipos de cosas, y banderas de los 195 países, con voz en español que pregunta dónde está cada bandera o de qué país es, adivinanzas con datos curiosos, práctica de nombres en inglés, duelo entre jugadores con nombre y un rompecabezas del mapa por continentes. Tiene cuatro niveles, un álbum con mapa que se colorea y fichas con capital, población, idiomas y área. Colores alegres, botones grandes y estrellas como premio; parecido a un quiz de geografía para niños.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky:light-dark(#2b8be6,#163a6b);--sky2:light-dark(#5fb0f5,#1e4e8c);
+--bg:light-dark(#eaf5ff,#0d1b30);--card:light-dark(#ffffff,#17294a);--ink:light-dark(#13253f,#eef5ff);
+--soft:light-dark(#4d6382,#a9bdd8);--sun:#ffc531;--coral:#ff6b57;--leaf:#2fbf71;--grape:#9b5cf0;--line:light-dark(#d4e3f3,#2a4470);
+--sea:light-dark(#cfe8ff,#10294d);--land:light-dark(#d9dfe7,#33496e);--gray:light-dark(#c3ccd8,#4a5f82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+header{background:linear-gradient(180deg,var(--sky),var(--sky2));color:#fff;padding:14px 16px 18px}
+.wrap{max-width:1000px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.05;margin:0;font-weight:700;flex:1}
+.stars{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-weight:600;font-size:20px}
+.stars svg{width:24px;height:24px}
+.icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);flex:none}
+.icon svg{width:26px;height:26px}
+main{padding:16px}
+.hidden{display:none!important}
+.hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.15);background:#fff}
+.lead{margin:8px 0 0;font-size:18px;opacity:.95}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:6px 0 22px}
+.mode{background:var(--card);border-radius:22px;padding:16px;text-align:left;box-shadow:0 5px 0 var(--line);display:flex;gap:14px;align-items:center;min-height:92px}
+.mode b{display:block;font-size:21px;line-height:1.15}
+.mode span{color:var(--soft);font-size:15px}
+.mode .dot{flex:none;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff}
+.mode .dot svg{width:32px;height:32px}
+.mode:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+h2{font-size:22px;margin:18px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:8px 16px;border-radius:999px;background:var(--card);border:3px solid var(--line);font-weight:600;font-size:17px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#3a2a00}
+.chip small{font-weight:500;opacity:.8}
+.note{color:var(--soft);font-size:14px;margin:12px 0 8px}
+.players{display:grid;gap:10px}
+.player{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:8px 10px 8px 16px;box-shadow:0 3px 0 var(--line);flex-wrap:wrap}
+.player b{flex:1;font-size:20px}
+.player select,.addp input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.player .x{width:44px;height:44px;border-radius:50%;background:var(--bg);font-size:22px;line-height:1}
+.addp{display:flex;gap:8px;flex-wrap:wrap}
+.addp input{flex:1;min-width:160px}
+.addp button{min-height:48px;padding:8px 18px;border-radius:999px;background:var(--leaf);color:#fff;font-weight:700}
+/* juego */
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{min-height:48px;padding:8px 16px;border-radius:999px;background:var(--card);font-weight:600;box-shadow:0 3px 0 var(--line)}
+.prog{flex:1;height:16px;background:var(--card);border-radius:999px;overflow:hidden;border:2px solid var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--leaf);border-radius:999px;transition:width .3s}
+.turn{background:var(--grape);color:#fff;border-radius:18px;padding:10px 16px;margin-bottom:12px;font-size:24px;font-weight:700;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.turn span{font-weight:500;font-size:18px}
+.ask{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:22px;padding:14px 16px;box-shadow:0 4px 0 var(--line);margin-bottom:16px}
+.ask p{margin:0;font-size:clamp(22px,5.5vw,32px);line-height:1.15;font-weight:600;flex:1}
+.say{flex:none;width:64px;height:64px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #c94634}
+.say svg{width:34px;height:34px}
+.say:active{transform:translateY(3px);box-shadow:0 1px 0 #c94634}
+.mic{background:var(--grape);box-shadow:0 4px 0 #6d36c0}
+.mic.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--card);border-radius:20px;padding:10px;box-shadow:0 5px 0 var(--line);transition:transform .15s,opacity .3s}
+.opt img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid rgba(0,0,0,.08);background:#fff}
+.opt.ok{background:var(--leaf);box-shadow:0 5px 0 #1f8a50;transform:scale(1.04)}
+.opt.no,.name.no{opacity:.35;animation:wig .45s}
+@keyframes wig{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.big{background:var(--card);border-radius:22px;padding:12px;box-shadow:0 5px 0 var(--line);margin-bottom:16px}
+.big img{display:block;width:100%;max-height:46vh;aspect-ratio:4/3;object-fit:contain;border-radius:12px;background:#fff}
+.names{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.name{min-height:76px;padding:10px 12px;border-radius:18px;background:var(--card);box-shadow:0 5px 0 var(--line);font-size:21px;font-weight:600;line-height:1.15;transition:opacity .3s;border:4px solid transparent}
+.name small{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:2px}
+.name.sel{border-color:var(--sun);background:light-dark(#fff4cf,#3a3216)}
+.name.ok{background:var(--leaf);color:#fff;box-shadow:0 5px 0 #1f8a50}
+.name.ok small{color:#fff}
+.hint{color:var(--soft);font-size:15px;margin:12px 2px 0}
+.heard{min-height:24px;color:var(--soft);font-size:16px;margin:10px 2px 0}
+.judge{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.judge button{flex:1}
+.eng{text-align:center}
+.eng .es{font-size:clamp(26px,6vw,36px);font-weight:700;margin:0}
+.eng .en{font-size:clamp(22px,5vw,30px);color:var(--grape);font-weight:600;margin:4px 0 0}
+.done{text-align:center;padding:24px 10px}
+.done h2{font-size:clamp(30px,8vw,46px);margin:6px 0}
+.done .row{display:flex;justify-content:center;gap:6px;margin:14px 0}
+.done .row svg{width:52px;height:52px}
+.score{display:grid;gap:8px;max-width:420px;margin:14px auto}
+.score div{display:flex;justify-content:space-between;background:var(--card);border-radius:14px;padding:10px 16px;font-size:20px;font-weight:600}
+.score .win{background:var(--sun);color:#3a2a00}
+.cta{min-height:56px;padding:12px 24px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;font-size:20px;box-shadow:0 5px 0 #c94634;margin:6px}
+.cta.alt{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.cta.ok{background:var(--leaf);box-shadow:0 5px 0 #1f8a50}
+/* mapas */
+.map{background:var(--sea);border-radius:20px;overflow:auto;margin-top:10px;position:relative;max-height:78vh;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.map svg{display:block;width:calc(var(--z,1)*100%);max-width:none;height:auto;touch-action:pan-x pan-y}
+.zoom{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:10px}
+.zoom span{flex:1;color:var(--soft);font-size:15px}
+.zoom button{width:52px;height:52px;border-radius:50%;background:var(--card);box-shadow:0 3px 0 var(--line);font-size:28px;font-weight:700;line-height:1}
+.map .bg path{fill:var(--land);stroke:var(--sea);stroke-width:1}
+.map .fg path,.map .dots circle{fill:var(--gray);stroke:var(--sea);stroke-width:1.2;cursor:pointer}
+.map .fg path.got,.map .dots circle.got{stroke:#fff}
+.map .flash{fill:var(--coral)!important}
+.count{font-size:18px;font-weight:600;margin:12px 0 0}
+.piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"q q s" "sh fl s";gap:10px 12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 var(--line);margin-top:12px;position:sticky;top:6px;z-index:5}
+.piece p{grid-area:q;margin:0;font-size:clamp(22px,6vw,30px);font-weight:700;line-height:1.15}
+.piece .shape{grid-area:sh;width:100%;height:clamp(90px,22vw,150px)}
+.piece img{grid-area:fl;width:100%;max-width:170px;justify-self:center;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid rgba(0,0,0,.1)}
+.piece .say{grid-area:s;align-self:start}
+.piece .cta{grid-area:sh / sh / fl / fl;justify-self:start}
+.album{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-top:14px}
+.card{background:var(--card);border-radius:16px;padding:8px;box-shadow:0 4px 0 var(--line);text-align:center;font-weight:600;font-size:15px;line-height:1.2}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid rgba(0,0,0,.08);margin-bottom:6px;background:#fff}
+.card.off img{filter:grayscale(1);opacity:.5}
+.find{width:100%;min-height:52px;font:inherit;font-size:18px;padding:10px 16px;border-radius:999px;border:3px solid var(--line);background:var(--card);color:var(--ink);margin-top:12px}
+dialog{border:0;border-radius:26px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,25,50,.55)}
+.sheet{padding:16px}
+.sheet img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.08)}
+.sheet h3{font-size:32px;line-height:1.05;margin:14px 0 4px}
+.sheet .cont{color:var(--soft);font-weight:600}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}
+.fact{background:var(--bg);border-radius:14px;padding:10px 12px}
+.fact span{display:block;color:var(--soft);font-size:14px}
+.fact b{font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.fact.w{grid-column:1/-1}
+.fact.fun{background:light-dark(#fff4cf,#3a3216)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts button{flex:1}
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin:4px 0 20px}
+.hubtile{border-radius:24px;padding:16px;min-height:150px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.hubtile .emo{font-size:52px;line-height:1;margin-bottom:auto}
+.hubtile b{font-size:26px;line-height:1.1}
+.hubtile span:last-child{font-size:15px;opacity:.92}
+.hubtile:active{transform:translateY(3px)}
+.emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1}
+.emo.sm{font-size:30px}
+.ktile{display:grid;place-items:center;min-height:clamp(120px,32vw,190px)}
+.ktile .emo{font-size:clamp(64px,18vw,110px)}
+.num{font-size:clamp(64px,18vw,110px);font-weight:700;line-height:1;color:var(--ink)}
+.opt.ok .num{color:#fff}
+.sw{display:block;width:78%;aspect-ratio:1;border-radius:50%;border:4px solid rgba(0,0,0,.15);margin:auto}
+.sum .sw{width:clamp(56px,16vw,90px);display:inline-block}
+.kbig{display:grid;place-items:center;padding:14px}
+.kbig .emo{font-size:clamp(110px,32vw,180px)}
+.items{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--card);border-radius:22px;padding:14px;box-shadow:0 4px 0 var(--line);margin-bottom:16px}
+.item{font-size:clamp(40px,11vw,64px);line-height:1;padding:6px;border-radius:16px;position:relative;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.item.on{background:light-dark(#fff4cf,#3a3216)}
+.item.on::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;background:var(--coral);color:#fff;font:700 15px/24px Fredoka,sans-serif;width:24px;height:24px;border-radius:50%;text-align:center}
+.item.gone{opacity:.25;filter:grayscale(1)}
+.sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;background:var(--card);border-radius:22px;padding:14px;box-shadow:0 4px 0 var(--line);margin-bottom:16px}
+.sum .grp{font-size:clamp(34px,9vw,54px);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;letter-spacing:2px;text-align:center}
+.sum b{font-size:clamp(34px,9vw,54px)}
+.kcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px}
+.kcard .emo{font-size:56px}
+.kcard.pop{transform:scale(1.08)}
+.section-h{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.section-h h2{margin:0;font-size:30px}
+.profiles{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.prof{flex:none;width:112px;min-height:128px;border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;border:4px solid transparent;scroll-snap-align:start;position:relative}
+.prof .emo{font-size:54px}
+.prof b{font-size:18px;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+.prof small{color:var(--soft);font-size:13px}
+.prof[aria-pressed=true]{border-color:var(--sun);background:light-dark(#fff4cf,#3a3216)}
+.prof.add{border:3px dashed var(--line);box-shadow:none;background:transparent;font-weight:700;color:var(--soft)}
+.prof .del{position:absolute;top:-6px;right:-6px;width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;font-size:18px}
+.newp{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 4px 0 var(--line);display:grid;gap:12px;margin-bottom:8px}
+.newp input{font:inherit;font-size:20px;min-height:54px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px}
+.avs .chip{font-size:30px;padding:4px 10px}
+#who{font-size:16px;font-weight:600;margin-right:4px}
+.grid .opt:nth-child(4n+1){border:4px solid #ff6b57}.grid .opt:nth-child(4n+2){border:4px solid #2b8be6}.grid .opt:nth-child(4n+3){border:4px solid #2fbf71}.grid .opt:nth-child(4n+4){border:4px solid #ffc531}
+.names .name:nth-child(4n+1){border-left:10px solid #ff6b57}.names .name:nth-child(4n+2){border-left:10px solid #2b8be6}.names .name:nth-child(4n+3){border-left:10px solid #2fbf71}.names .name:nth-child(4n+4){border-left:10px solid #ffc531}
+.opt:active,.name:active,.hubtile:active,.prof:active{transform:scale(.96)}
+.word{position:fixed;inset:0;display:grid;place-items:center;z-index:40;pointer-events:none;background:rgba(10,25,50,.25)}
+.word div{background:var(--card);border-radius:28px;padding:18px 22px;box-shadow:0 14px 40px rgba(0,0,0,.3);text-align:center;max-width:min(92vw,520px);animation:pop .35s ease-out}
+.word .pic{display:grid;place-items:center}
+.word .pic img{width:min(70vw,320px);aspect-ratio:4/3;object-fit:contain;border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.1)}
+.word .pic .emo{font-size:clamp(110px,30vw,170px)}
+.word .pic .num{font-size:clamp(110px,30vw,170px)}
+.word .pic .sw{width:clamp(120px,32vw,180px)}
+.word b{display:block;font-size:clamp(34px,10vw,58px);letter-spacing:.06em;line-height:1.05;margin-top:10px;text-transform:uppercase;overflow-wrap:anywhere}
+.word small{display:block;color:var(--soft);font-size:18px;margin-top:4px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+button.fact{text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;position:relative;padding-right:36px}
+button.fact::after{content:"";position:absolute;right:10px;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--coral);border-radius:50%;box-shadow:inset 0 0 0 5px light-dark(#fff,#17294a)}
+@media(prefers-reduced-motion:reduce){.word div{animation:none}}
+footer{color:var(--soft);font-size:13px;padding:6px 16px 30px;max-width:1000px;margin:0 auto}
+footer a{color:inherit}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}.opt,.name,.prog i,.mic.on{transition:none;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <button class="icon hidden" id="home" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>
+    <h1>Aprende jugando</h1>
+    <div class="stars" title="Estrellas ganadas"><span id="who"></span><svg viewBox="0 0 24 24"><path fill="#ffc531" stroke="#e5a400" stroke-width="1.2" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></svg><span id="total">0</span></div>
+  </div>
+  <div id="heroBox">
+    <p class="lead">Países, números, animales, colores y cosas, con voz y premios.</p>
+    <div class="hero" id="hero"></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section id="hub">
+    <h2>¿Quién juega?</h2>
+    <div class="profiles" id="profiles"></div>
+    <form class="newp hidden" id="newp">
+      <input id="pname" maxlength="18" placeholder="Nombre o apodo" aria-label="Nombre o apodo" autocomplete="off">
+      <div class="chips avs" id="avs"></div>
+      <div class="acts"><button class="cta ok" type="submit">Crear</button><button class="cta alt" type="button" id="newpX">Cancelar</button></div>
+      <p class="note">Solo se pide un nombre o apodo. El progreso de cada uno se guarda solo en este celular.</p>
+    </form>
+    <h2>¿Qué quieres aprender?</h2>
+    <div class="hubgrid" id="hubGrid"></div>
+    <h2>Voz</h2>
+    <div class="chips" id="voices"></div>
+    <h2>Tono de la voz</h2>
+    <div class="chips" id="pitches"></div>
+    <p class="note" id="voiceNote"></p>
+  </section>
+
+  <section id="sect" class="hidden">
+    <div class="section-h"><button class="back" id="toHub">Inicio</button><h2 id="sectT"></h2></div>
+    <h2>Nivel</h2>
+    <div class="chips" id="kLevels"></div>
+    <h2>Juegos</h2>
+    <div class="modes" id="kGames"></div>
+    <div class="album hidden" id="kKnow"></div>
+  </section>
+
+  <section id="start" class="hidden">
+    <div class="section-h"><button class="back" id="toHub2">Inicio</button><h2>Países</h2></div>
+    <div class="modes">
+      <button class="mode" data-mode="find"><span class="dot" style="background:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></span><div><b>¿Dónde está la bandera?</b><span>Escucha el país y toca su bandera</span></div></button>
+      <button class="mode" data-mode="name"><span class="dot" style="background:var(--sky)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><div><b>¿De qué país es?</b><span>Toca un nombre para oírlo, o dilo</span></div></button>
+      <button class="mode" data-mode="quiz"><span class="dot" style="background:var(--grape)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 115 2.2c-1.2.8-2 1.5-2 2.8"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></span><div><b>Adivinanzas</b><span>¿Dónde se inventó la pizza?</span></div></button>
+      <button class="mode" data-mode="puzzle"><span class="dot" style="background:var(--leaf)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 4h6v2a2 2 0 104 0V4h6v6h-2a2 2 0 100 4h2v6h-6v-2a2 2 0 10-4 0v2H4v-6h2a2 2 0 100-4H4z"/></svg></span><div><b>Rompecabezas del mapa</b><span>Pon cada país en su lugar</span></div></button>
+      <button class="mode" data-mode="english"><span class="dot" style="background:#e5508f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><div><b>En inglés</b><span>Oye el nombre y repítelo</span></div></button>
+      <button class="mode" data-mode="duel"><span class="dot" style="background:#f0902b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 01-10 0z"/><path d="M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 13v4M8 20h8"/></svg></span><div><b>Duelo</b><span>¿Quién acierta más países?</span></div></button>
+      <button class="mode" data-mode="album"><span class="dot" style="background:#1aa7a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></span><div><b>Álbum y mapa</b><span>Los países que ya rescataste</span></div></button>
+    </div>
+    <h2>Nivel</h2>
+    <div class="chips" id="levels"></div>
+    <h2>Continente</h2>
+    <div class="chips" id="conts"></div>
+    <h2>Juegan el duelo</h2>
+    <div class="chips" id="players"></div>
+    <p class="note">Toca a quién entra al duelo. Cada uno juega con su propio nivel, así papá juega difícil y ella juega fácil. Los perfiles se crean en el inicio.</p>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="bar"><button class="back" data-quit>Salir</button><div class="prog"><i id="progBar"></i></div></div>
+    <div class="turn hidden" id="turn"></div>
+    <div class="ask"><p id="q"></p><button class="say" id="again" aria-label="Repetir la pregunta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="say mic hidden" id="mic" aria-label="Decir la respuesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></div>
+    <div id="board"></div>
+    <p class="heard" id="heard"></p>
+  </section>
+
+  <section id="end" class="hidden">
+    <div class="done">
+      <h2 id="endT">¡Lo lograste!</h2>
+      <div class="row" id="endStars"></div>
+      <div class="score" id="endScore"></div>
+      <p id="endP"></p>
+      <button class="cta" id="more">Otra ronda</button>
+      <button class="cta alt" data-quit>Inicio</button>
+    </div>
+  </section>
+
+  <section id="puzzle" class="hidden">
+    <div class="bar"><button class="back" data-quit>Salir</button><div class="prog"><i id="pzBar"></i></div></div>
+    <div class="chips" id="pzZones"></div>
+    <div class="piece" id="piece"></div>
+    <div class="zoom"><span>Mueve el mapa con el dedo</span><button data-zoom="-1" data-for="pzMap" aria-label="Alejar">−</button><button data-zoom="1" data-for="pzMap" aria-label="Acercar">+</button></div>
+    <div class="map" id="pzMap"></div>
+    <p class="count" id="pzCount"></p>
+    <p class="note">Toca en el mapa el lugar donde va el país. Los países que ya armaste quedan de colores.</p>
+  </section>
+
+  <section id="album" class="hidden">
+    <div class="chips" id="aConts"></div>
+    <p class="count" id="aCount"></p>
+    <div class="zoom hidden" id="aZoom"><span>Toca un país para ver su ficha</span><button data-zoom="-1" data-for="aMap" aria-label="Alejar">−</button><button data-zoom="1" data-for="aMap" aria-label="Acercar">+</button></div>
+    <div class="map hidden" id="aMap"></div>
+    <input class="find" id="find" type="search" placeholder="Buscar un país" aria-label="Buscar un país" autocomplete="off">
+    <div class="album" id="albumGrid"></div>
+  </section>
+</main>
+
+<dialog id="sheet"><div class="sheet">
+  <img id="sImg" alt="">
+  <h3 id="sName"></h3>
+  <div class="cont" id="sCont"></div>
+  <div class="facts">
+    <button class="fact w" data-say="cap"><span>Capital</span><b id="sCap"></b></button>
+    <button class="fact" data-say="pop"><span>Población</span><b id="sPop"></b></button>
+    <button class="fact" data-say="area"><span>Área</span><b id="sArea"></b></button>
+    <button class="fact w" data-say="lang"><span>Idioma oficial o principal</span><b id="sLang"></b></button>
+    <button class="fact w" data-say="en"><span>En inglés</span><b id="sEn"></b></button>
+    <button class="fact w fun" data-say="fun"><span>Dato curioso</span><b id="sFun"></b></button>
+  </div>
+  <div class="acts"><button class="cta" id="sSay">Escuchar</button><button class="cta alt" id="sClose">Cerrar</button></div>
+</div></dialog>
+
+<footer>
+  Banderas: <a href="https://github.com/lipis/flag-icons">flag-icons</a> (licencia MIT). Mapas: Natural Earth por medio de <a href="https://github.com/topojson/world-atlas">world-atlas</a>. Población: Banco Mundial, estimaciones de 2024. Área: Banco Mundial (superficie total, 2022), y datos de <a href="https://github.com/mledoze/countries">mledoze/countries</a> donde el Banco Mundial da una cifra fuera de lo usual. Capitales, idiomas y nombres en inglés: mledoze/countries, revisados. Los datos curiosos están escritos para niños y simplificados. Incluye los 193 países de la ONU, Palestina y el Vaticano.
+</footer>
+
+<div class="conf" id="conf"></div>
+<div class="word hidden" id="word"><div><div class="pic" id="wPic"></div><b id="wTxt"></b><small id="wSub"></small></div></div>
+
+<script>
+{
+const DATA = [{"id":"af","n":"Afganistán","c":"Asia","l":3,"cap":"Kabul","p":42647492,"a":652860,"lg":["darí","pastún","turcomano"],"f":"Tiene montañas muy altas, las del Hindu Kush.","en":"Afghanistan","num":"004","ll":[33,65]},{"id":"al","n":"Albania","c":"Europa","l":3,"cap":"Tirana","p":2377128,"a":28750,"lg":["albanés"],"f":"En su bandera hay un águila negra de dos cabezas.","en":"Albania","num":"008","ll":[41,20]},{"id":"de","n":"Alemania","c":"Europa","l":1,"cap":"Berlín","p":83516593,"a":357600,"lg":["alemán"],"f":"Allí está el castillo de Neuschwanstein, que parece de cuento, y ha ganado 4 Mundiales de fútbol.","en":"Germany","num":"276","ll":[51,9]},{"id":"ad","n":"Andorra","c":"Europa","l":3,"cap":"Andorra la Vieja","p":81938,"a":468,"lg":["catalán"],"f":"Es un país muy pequeño en las montañas de los Pirineos, entre España y Francia.","en":"Andorra","num":"020","ll":[42.5,1.5]},{"id":"ao","n":"Angola","c":"África","l":3,"cap":"Luanda","p":37885849,"a":1246700,"lg":["portugués"],"f":"Allí están las cataratas de Kalandula, de las más grandes de África.","en":"Angola","num":"024","ll":[-12.5,18.5]},{"id":"ag","n":"Antigua y Barbuda","c":"América","l":3,"cap":"Saint John's","p":93772,"a":440,"lg":["inglés"],"f":"Dicen que tiene una playa para cada día del año: 365.","en":"Antigua and Barbuda","num":"028","ll":[17.05,-61.8]},{"id":"sa","n":"Arabia Saudita","c":"Asia","l":2,"cap":"Riad","p":35300280,"a":2149690,"lg":["árabe"],"f":"Gran parte del país es desierto, y no tiene ningún río que corra todo el año.","en":"Saudi Arabia","num":"682","ll":[25,45]},{"id":"dz","n":"Argelia","c":"África","l":3,"cap":"Argel","p":46814308,"a":2381740,"lg":["árabe"],"f":"Es el país más grande de África.","en":"Algeria","num":"012","ll":[28,3]},{"id":"ar","n":"Argentina","c":"América","l":1,"cap":"Buenos Aires","p":45696159,"a":2780400,"lg":["español","guaraní"],"f":"Ha ganado 3 Mundiales de fútbol, el último en 2022.","q":"¿Qué país ganó el Mundial de fútbol de 2022?","en":"Argentina","num":"032","ll":[-34,-64]},{"id":"am","n":"Armenia","c":"Asia","l":4,"cap":"Ereván","p":3033500,"a":29740,"lg":["armenio"],"f":"Fue el primer país en adoptar el cristianismo como religión oficial, en el año 301.","en":"Armenia","num":"051","ll":[40,45]},{"id":"au","n":"Australia","c":"Oceanía","l":1,"cap":"Canberra","p":27194286,"a":7741220,"lg":["inglés"],"f":"Allí viven los canguros y los koalas.","q":"¿Dónde viven los canguros y los koalas?","en":"Australia","num":"036","ll":[-27,133]},{"id":"at","n":"Austria","c":"Europa","l":3,"cap":"Viena","p":9177982,"a":83879,"lg":["alemán"],"f":"Allí nació el músico Wolfgang Amadeus Mozart.","en":"Austria","num":"040","ll":[47.33333333,13.33333333]},{"id":"az","n":"Azerbaiyán","c":"Asia","l":4,"cap":"Bakú","p":10202830,"a":86600,"lg":["azerbaiyano","ruso"],"f":"La llaman la tierra del fuego, porque hay llamas que salen del suelo.","en":"Azerbaijan","num":"031","ll":[40.5,47.5]},{"id":"bs","n":"Bahamas","c":"América","l":3,"cap":"Nassau","p":401283,"a":13880,"lg":["inglés"],"f":"Tiene cientos de islas, y en una de sus playas nadan cerditos.","en":"Bahamas","num":"044","ll":[24.25,-76]},{"id":"bd","n":"Bangladesh","c":"Asia","l":3,"cap":"Daca","p":173562364,"a":147570,"lg":["bengalí"],"f":"Allí vive el tigre de Bengala, en un gran bosque de manglares.","en":"Bangladesh","num":"050","ll":[24,90]},{"id":"bb","n":"Barbados","c":"América","l":3,"cap":"Bridgetown","p":282467,"a":430,"lg":["inglés"],"f":"Allí nació la cantante Rihanna.","en":"Barbados","num":"052","ll":[13.16666666,-59.53333333]},{"id":"bh","n":"Baréin","c":"Asia","l":4,"cap":"Manama","p":1588670,"a":790,"lg":["árabe"],"f":"Es un país hecho de islas en el golfo Pérsico.","en":"Bahrain","num":"048","ll":[26,50.55]},{"id":"bz","n":"Belice","c":"América","l":3,"cap":"Belmopan","p":417072,"a":22970,"lg":["español","criollo beliceño","inglés"],"f":"En su mar está el Gran Agujero Azul, un hoyo gigante bajo el agua.","en":"Belize","num":"084","ll":[17.25,-88.75]},{"id":"bj","n":"Benín","c":"África","l":4,"cap":"Porto Novo","p":14462724,"a":114760,"lg":["francés"],"f":"Allí estaba el antiguo reino de Dahomey.","en":"Benin","num":"204","ll":[9.5,2.25]},{"id":"by","n":"Bielorrusia","c":"Europa","l":3,"cap":"Minsk","p":9132629,"a":207629,"lg":["bielorruso","ruso"],"f":"Tiene muchos bosques y lagos, y allí viven bisontes.","en":"Belarus","num":"112","ll":[53,28]},{"id":"bo","n":"Bolivia","c":"América","l":2,"cap":"Sucre (el Gobierno está en La Paz)","p":12413315,"a":1098580,"lg":["español","aimara","guaraní","quechua"],"f":"Allí está el salar de Uyuni, el desierto de sal más grande del mundo.","q":"¿Dónde está el desierto de sal más grande del mundo?","en":"Bolivia","num":"068","ll":[-17,-65]},{"id":"ba","n":"Bosnia y Herzegovina","c":"Europa","l":3,"cap":"Sarajevo","p":3164253,"a":51210,"lg":["bosnio","croata","serbio"],"f":"En la ciudad de Mostar hay un puente de piedra antiguo muy famoso.","en":"Bosnia and Herzegovina","num":"070","ll":[44,18]},{"id":"bw","n":"Botsuana","c":"África","l":4,"cap":"Gaborone","p":2521139,"a":581730,"lg":["inglés","setsuana"],"f":"Es el país con más elefantes del mundo.","en":"Botswana","num":"072","ll":[-22,24]},{"id":"br","n":"Brasil","c":"América","l":1,"cap":"Brasilia","p":211998573,"a":8510420,"lg":["portugués"],"f":"Ha ganado 5 Mundiales de fútbol, más que ningún otro país, y tiene gran parte de la selva amazónica.","q":"¿Qué país ha ganado 5 Mundiales de fútbol?","en":"Brazil","num":"076","ll":[-10,-55]},{"id":"bn","n":"Brunei","c":"Asia","l":4,"cap":"Bandar Seri Begawan","p":462721,"a":5770,"lg":["malayo"],"f":"Su sultán vive en uno de los palacios más grandes del mundo.","en":"Brunei","num":"096","ll":[4.5,114.66666666]},{"id":"bg","n":"Bulgaria","c":"Europa","l":3,"cap":"Sofía","p":6441421,"a":111000,"lg":["búlgaro"],"f":"Cultiva muchísimas rosas para hacer perfume.","en":"Bulgaria","num":"100","ll":[43,25]},{"id":"bf","n":"Burkina Faso","c":"África","l":3,"cap":"Uagadugú","p":23548781,"a":274200,"lg":["francés"],"f":"Su nombre significa la tierra de las personas honestas.","en":"Burkina Faso","num":"854","ll":[13,-2]},{"id":"bi","n":"Burundi","c":"África","l":4,"cap":"Gitega","p":14047786,"a":27830,"lg":["francés","kirundi"],"f":"Está junto al lago Tanganica, uno de los más profundos del mundo.","en":"Burundi","num":"108","ll":[-3.5,30]},{"id":"bt","n":"Bután","c":"Asia","l":4,"cap":"Timbu","p":791524,"a":38390,"lg":["dzongkha"],"f":"Es un país en las montañas que mide la felicidad de su gente.","en":"Bhutan","num":"064","ll":[27.5,90.5]},{"id":"be","n":"Bélgica","c":"Europa","l":2,"cap":"Bruselas","p":11858610,"a":30689,"lg":["neerlandés","francés","alemán"],"f":"Es famosa por sus chocolates y sus waffles.","en":"Belgium","num":"056","ll":[50.83333333,4]},{"id":"cv","n":"Cabo Verde","c":"África","l":4,"cap":"Praia","p":524877,"a":4030,"lg":["portugués"],"f":"Son 10 islas volcánicas en el océano Atlántico.","en":"Cape Verde","num":"132","ll":[16,-24]},{"id":"kh","n":"Camboya","c":"Asia","l":3,"cap":"Nom Pen","p":17638801,"a":181035,"lg":["jemer"],"f":"Allí está Angkor Wat, el templo más grande del mundo, que aparece en su bandera.","q":"¿Qué país tiene un templo en su bandera?","en":"Cambodia","num":"116","ll":[13,105]},{"id":"cm","n":"Camerún","c":"África","l":3,"cap":"Yaundé","p":29123744,"a":475442,"lg":["inglés","francés"],"f":"Lo llaman África en miniatura, porque tiene playas, selvas, montañas y desierto.","en":"Cameroon","num":"120","ll":[6,12]},{"id":"ca","n":"Canadá","c":"América","l":1,"cap":"Ottawa","p":41262329,"a":9984670,"lg":["inglés","francés"],"f":"La hoja roja de su bandera es de un árbol llamado arce.","q":"¿Qué país tiene una hoja roja en su bandera?","en":"Canada","num":"124","ll":[60,-95]},{"id":"qa","n":"Catar","c":"Asia","l":4,"cap":"Doha","p":2857822,"a":11490,"lg":["árabe"],"f":"Allí se jugó el Mundial de fútbol de 2022.","en":"Qatar","num":"634","ll":[25.5,51.25]},{"id":"td","n":"Chad","c":"África","l":3,"cap":"Yamena","p":20299123,"a":1284000,"lg":["árabe","francés"],"f":"Tiene el lago Chad, que se ha vuelto mucho más pequeño con los años.","en":"Chad","num":"148","ll":[15,19]},{"id":"cz","n":"Chequia","c":"Europa","l":3,"cap":"Praga","p":10905028,"a":78871,"lg":["checo","eslovaco"],"f":"Allí está el castillo de Praga, uno de los más grandes del mundo.","en":"Czech Republic","num":"203","ll":[49.75,15.5]},{"id":"cl","n":"Chile","c":"América","l":1,"cap":"Santiago","p":19764771,"a":757245,"lg":["español"],"f":"Es un país muy largo y angosto, y en la isla de Pascua están las estatuas moái.","q":"¿Dónde están las estatuas moái de la isla de Pascua?","en":"Chile","num":"152","ll":[-30,-71]},{"id":"cn","n":"China","c":"Asia","l":1,"cap":"Pekín","p":1408975000,"a":9562910,"lg":["chino"],"f":"Allí está la Gran Muralla, y es la casa del oso panda.","q":"¿Dónde está la Gran Muralla?","en":"China","num":"156","ll":[35,105]},{"id":"cy","n":"Chipre","c":"Europa","l":3,"cap":"Nicosia","p":1358282,"a":9250,"lg":["griego","turco"],"f":"Según los mitos griegos, allí nació la diosa Afrodita.","en":"Cyprus","num":"196","ll":[35,33]},{"id":"co","n":"Colombia","c":"América","l":1,"cap":"Bogotá","p":52886363,"a":1140619,"lg":["español"],"f":"Es el país con más tipos de aves del mundo.","q":"¿Qué país tiene más tipos de aves en el mundo?","en":"Colombia","num":"170","ll":[4,-72]},{"id":"km","n":"Comoras","c":"África","l":4,"cap":"Moroni","p":866628,"a":1861,"lg":["árabe","francés","comorense"],"f":"Son islas que cultivan mucha vainilla y flores para hacer perfume.","en":"Comoros","num":"174","ll":[-12.16666666,44.25]},{"id":"kp","n":"Corea del Norte","c":"Asia","l":3,"cap":"Pionyang","p":26498823,"a":120540,"lg":["coreano"],"f":"Está en la península de Corea, al norte de Corea del Sur.","en":"North Korea","num":"408","ll":[40,127]},{"id":"kr","n":"Corea del Sur","c":"Asia","l":2,"cap":"Seúl","p":51751065,"a":100440,"lg":["coreano"],"f":"De allí viene el taekwondo.","en":"South Korea","num":"410","ll":[37,127.5]},{"id":"cr","n":"Costa Rica","c":"América","l":2,"cap":"San José","p":5129910,"a":51100,"lg":["español"],"f":"Tiene volcanes, selvas y muchos perezosos.","en":"Costa Rica","num":"188","ll":[10,-84]},{"id":"ci","n":"Costa de Marfil","c":"África","l":3,"cap":"Yamusukro","p":31934230,"a":322460,"lg":["francés"],"f":"Es el país que más cacao produce en el mundo, y con el cacao se hace el chocolate.","en":"Ivory Coast","num":"384","ll":[8,-5]},{"id":"hr","n":"Croacia","c":"Europa","l":3,"cap":"Zagreb","p":3866200,"a":56594,"lg":["croata"],"f":"De allí viene el perro dálmata, el de las manchas negras.","en":"Croatia","num":"191","ll":[45.16666666,15.5]},{"id":"cu","n":"Cuba","c":"América","l":2,"cap":"La Habana","p":10979783,"a":109880,"lg":["español"],"f":"Allí vive el colibrí abeja, el pájaro más pequeño del mundo.","en":"Cuba","num":"192","ll":[21.5,-80]},{"id":"dk","n":"Dinamarca","c":"Europa","l":3,"cap":"Copenhague","p":5976992,"a":42920,"lg":["danés"],"f":"Allí se inventaron los bloques de juguete LEGO.","q":"¿Dónde se inventaron los bloques LEGO?","en":"Denmark","num":"208","ll":[56,10]},{"id":"dm","n":"Dominica","c":"América","l":3,"cap":"Roseau","p":66205,"a":750,"lg":["inglés"],"f":"Tiene un lago cuya agua hierve, llamado Boiling Lake.","en":"Dominica","num":"212","ll":[15.41666666,-61.33333333]},{"id":"ec","n":"Ecuador","c":"América","l":2,"cap":"Quito","p":18135478,"a":256370,"lg":["español"],"f":"Por allí pasa la línea del ecuador, y en sus islas Galápagos viven tortugas gigantes.","q":"¿Dónde viven las tortugas gigantes de Galápagos?","en":"Ecuador","num":"218","ll":[-2,-77.5]},{"id":"eg","n":"Egipto","c":"África","l":2,"cap":"El Cairo","p":116538258,"a":1001450,"lg":["árabe"],"f":"Allí están las pirámides de Guiza y la Esfinge.","q":"¿Dónde están las pirámides de Guiza y la Esfinge?","en":"Egypt","num":"818","ll":[27,30]},{"id":"sv","n":"El Salvador","c":"América","l":3,"cap":"San Salvador","p":6338193,"a":21040,"lg":["español"],"f":"Es el país más pequeño de América Central y tiene muchos volcanes.","en":"El Salvador","num":"222","ll":[13.83333333,-88.91666666]},{"id":"ae","n":"Emiratos Árabes Unidos","c":"Asia","l":4,"cap":"Abu Dabi","p":10986400,"a":83600,"lg":["árabe"],"f":"Allí está el Burj Khalifa, el edificio más alto del mundo.","q":"¿Dónde está el edificio más alto del mundo?","en":"United Arab Emirates","num":"784","ll":[24,54]},{"id":"er","n":"Eritrea","c":"África","l":4,"cap":"Asmara","p":3535603,"a":121630,"lg":["árabe","inglés","tigriña"],"f":"Su capital, Asmara, tiene muchos edificios antiguos de estilo italiano.","en":"Eritrea","num":"232","ll":[15,39]},{"id":"sk","n":"Eslovaquia","c":"Europa","l":3,"cap":"Bratislava","p":5422069,"a":49030,"lg":["eslovaco"],"f":"Tiene muchísimos castillos antiguos.","en":"Slovakia","num":"703","ll":[48.66666666,19.5]},{"id":"si","n":"Eslovenia","c":"Europa","l":3,"cap":"Liubliana","p":2127400,"a":20480,"lg":["esloveno"],"f":"Tiene el lago Bled, con una iglesia en una islita en el medio.","en":"Slovenia","num":"705","ll":[46.11666666,14.81666666]},{"id":"es","n":"España","c":"Europa","l":1,"cap":"Madrid","p":48848840,"a":505978,"lg":["español"],"f":"Allí se baila flamenco, y en Barcelona está la Sagrada Familia, una iglesia que se construye desde 1882.","q":"¿En qué país se baila flamenco?","en":"Spain","num":"724","ll":[40,-4]},{"id":"us","n":"Estados Unidos","c":"América","l":1,"cap":"Washington D. C.","p":340003797,"a":9831510,"lg":["inglés"],"f":"En Nueva York está la Estatua de la Libertad.","q":"¿Dónde está la Estatua de la Libertad?","en":"United States","num":"840","ll":[38,-97]},{"id":"ee","n":"Estonia","c":"Europa","l":3,"cap":"Tallinn","p":1372341,"a":45340,"lg":["estonio"],"f":"Allí se creó Skype, el programa para hacer videollamadas.","en":"Estonia","num":"233","ll":[59,26]},{"id":"sz","n":"Esuatini","c":"África","l":4,"cap":"Mbabane y Lobamba","p":1242822,"a":17364,"lg":["inglés","suazi"],"f":"Es uno de los pocos países del mundo donde todavía gobierna un rey.","en":"Eswatini","num":"748","ll":[-26.5,31.5]},{"id":"et","n":"Etiopía","c":"África","l":3,"cap":"Adís Abeba","p":132059767,"a":1129819,"lg":["amárico"],"f":"Según la leyenda, allí se descubrió el café.","q":"¿Dónde se descubrió el café, según la leyenda?","en":"Ethiopia","num":"231","ll":[8,38]},{"id":"ph","n":"Filipinas","c":"Asia","l":2,"cap":"Manila","p":115843670,"a":300000,"lg":["inglés","filipino"],"f":"Tiene más de 7.000 islas.","en":"Philippines","num":"608","ll":[13,122]},{"id":"fi","n":"Finlandia","c":"Europa","l":3,"cap":"Helsinki","p":5619911,"a":338470,"lg":["finés","sueco"],"f":"Tiene miles de lagos, y dicen que Papá Noel vive en su región de Laponia.","en":"Finland","num":"246","ll":[64,26]},{"id":"fj","n":"Fiyi","c":"Oceanía","l":4,"cap":"Suva","p":928784,"a":18270,"lg":["inglés","fiyiano","hindi de Fiyi"],"f":"Tiene más de 300 islas en el océano Pacífico.","en":"Fiji","num":"242","ll":[-18,175]},{"id":"fr","n":"Francia","c":"Europa","l":1,"cap":"París","p":68551653,"a":551695,"lg":["francés"],"f":"En París está la torre Eiffel.","q":"¿Dónde está la torre Eiffel?","en":"France","num":"250","ll":[46,2]},{"id":"ga","n":"Gabón","c":"África","l":4,"cap":"Libreville","p":2538952,"a":267670,"lg":["francés"],"f":"Gran parte del país es selva, donde viven gorilas y elefantes del bosque.","en":"Gabon","num":"266","ll":[-1,11.75]},{"id":"gm","n":"Gambia","c":"África","l":4,"cap":"Banjul","p":2759988,"a":11295,"lg":["inglés"],"f":"Es el país más pequeño de África continental, y sigue el camino de un río.","en":"Gambia","num":"270","ll":[13.46666666,-16.56666666]},{"id":"ge","n":"Georgia","c":"Asia","l":4,"cap":"Tiflis","p":3812518,"a":69700,"lg":["georgiano"],"f":"Es uno de los lugares más antiguos del mundo donde se hace vino.","en":"Georgia","num":"268","ll":[42,43.5]},{"id":"gh","n":"Ghana","c":"África","l":3,"cap":"Accra","p":34427414,"a":238533,"lg":["inglés"],"f":"Allí está el lago Volta, uno de los lagos hechos por personas más grandes del mundo.","en":"Ghana","num":"288","ll":[8,-2]},{"id":"gd","n":"Granada","c":"América","l":3,"cap":"Saint George's","p":117207,"a":340,"lg":["inglés"],"f":"La llaman la isla de las especias, y en su bandera hay una nuez moscada.","en":"Grenada","num":"308","ll":[12.11666666,-61.66666666]},{"id":"gr","n":"Grecia","c":"Europa","l":2,"cap":"Atenas","p":10405134,"a":131960,"lg":["griego"],"f":"Allí empezaron los Juegos Olímpicos, hace casi 2.800 años.","q":"¿Dónde empezaron los Juegos Olímpicos?","en":"Greece","num":"300","ll":[39,22]},{"id":"gt","n":"Guatemala","c":"América","l":2,"cap":"Ciudad de Guatemala","p":18406359,"a":108889,"lg":["español"],"f":"Allí están las pirámides mayas de Tikal, y su ave es el quetzal.","en":"Guatemala","num":"320","ll":[15.5,-90.25]},{"id":"gn","n":"Guinea","c":"África","l":4,"cap":"Conakry","p":14754785,"a":245860,"lg":["francés"],"f":"Allí nace el río Níger, uno de los más largos de África.","en":"Guinea","num":"324","ll":[11,-10]},{"id":"gq","n":"Guinea Ecuatorial","c":"África","l":4,"cap":"Malabo","p":1892516,"a":28052,"lg":["español","francés","portugués"],"f":"Es el único país de África donde el español es idioma oficial.","en":"Equatorial Guinea","num":"226","ll":[2,10]},{"id":"gw","n":"Guinea-Bisáu","c":"África","l":4,"cap":"Bissau","p":2201352,"a":36125,"lg":["portugués","criollo de Guinea-Bisáu"],"f":"Tiene el archipiélago de las Bijagós, con muchas islas.","en":"Guinea-Bissau","num":"624","ll":[12,-15]},{"id":"gy","n":"Guyana","c":"América","l":3,"cap":"Georgetown","p":831087,"a":214970,"lg":["inglés"],"f":"Tiene la catarata Kaieteur, muy alta y con muchísima agua.","en":"Guyana","num":"328","ll":[5,-59]},{"id":"ht","n":"Haití","c":"América","l":3,"cap":"Puerto Príncipe","p":11772557,"a":27750,"lg":["francés","criollo haitiano"],"f":"Fue el primer país de América Latina en ser independiente, en 1804.","en":"Haiti","num":"332","ll":[19,-72.41666666]},{"id":"hn","n":"Honduras","c":"América","l":3,"cap":"Tegucigalpa","p":10825703,"a":112492,"lg":["español"],"f":"Allí están las ruinas mayas de Copán.","en":"Honduras","num":"340","ll":[15,-86.5]},{"id":"hu","n":"Hungría","c":"Europa","l":3,"cap":"Budapest","p":9562065,"a":93030,"lg":["húngaro"],"f":"Allí se inventó el cubo de Rubik.","q":"¿Dónde se inventó el cubo de Rubik?","en":"Hungary","num":"348","ll":[47,20]},{"id":"in","n":"India","c":"Asia","l":2,"cap":"Nueva Delhi","p":1450935791,"a":3287260,"lg":["hindi","inglés"],"f":"Allí está el Taj Mahal, un enorme monumento blanco.","q":"¿Dónde está el Taj Mahal?","en":"India","num":"356","ll":[20,77]},{"id":"id","n":"Indonesia","c":"Asia","l":2,"cap":"Yakarta","p":283487931,"a":1916907,"lg":["indonesio"],"f":"Allí vive el dragón de Komodo, el lagarto más grande del mundo.","q":"¿Dónde vive el dragón de Komodo?","en":"Indonesia","num":"360","ll":[-5,120]},{"id":"iq","n":"Irak","c":"Asia","l":3,"cap":"Bagdad","p":46042015,"a":435050,"lg":["árabe","arameo","kurdo"],"f":"Allí estaba la antigua Mesopotamia, donde se inventó una de las primeras formas de escritura.","en":"Iraq","num":"368","ll":[33,44]},{"id":"ie","n":"Irlanda","c":"Europa","l":2,"cap":"Dublín","p":5395790,"a":70280,"lg":["inglés","irlandés"],"f":"Su símbolo es el trébol, y allí se celebra el día de San Patricio.","en":"Ireland","num":"372","ll":[53,-8]},{"id":"ir","n":"Irán","c":"Asia","l":3,"cap":"Teherán","p":91567738,"a":1745150,"lg":["persa"],"f":"Es famoso por sus alfombras persas.","en":"Iran","num":"364","ll":[32,53]},{"id":"is","n":"Islandia","c":"Europa","l":3,"cap":"Reikiavik","p":386506,"a":103000,"lg":["islandés"],"f":"Tiene volcanes, glaciares y géiseres que lanzan agua caliente.","en":"Iceland","num":"352","ll":[65,-18]},{"id":"mh","n":"Islas Marshall","c":"Oceanía","l":4,"cap":"Majuro","p":37548,"a":180,"lg":["inglés","marshalés"],"f":"Son islas de coral en medio del océano Pacífico.","en":"Marshall Islands","num":"584","ll":[9,168]},{"id":"sb","n":"Islas Salomón","c":"Oceanía","l":4,"cap":"Honiara","p":819198,"a":28896,"lg":["inglés"],"f":"Son casi mil islas en el océano Pacífico.","en":"Solomon Islands","num":"090","ll":[-8,159]},{"id":"il","n":"Israel","c":"Asia","l":2,"cap":"Jerusalén (no todos los países la reconocen)","p":10002200,"a":22070,"lg":["árabe","hebreo"],"f":"Allí está el mar Muerto, tan salado que la gente flota sin esfuerzo.","en":"Israel","num":"376","ll":[31.47,35.13]},{"id":"it","n":"Italia","c":"Europa","l":1,"cap":"Roma","p":58952704,"a":302070,"lg":["italiano"],"f":"Allí se inventó la pizza, en la ciudad de Nápoles.","q":"¿Dónde se inventó la pizza?","en":"Italy","num":"380","ll":[42.83333333,12.83333333]},{"id":"jm","n":"Jamaica","c":"América","l":2,"cap":"Kingston","p":2839175,"a":10991,"lg":["inglés","patois jamaicano"],"f":"Allí nació Usain Bolt, el hombre más rápido del mundo.","q":"¿Dónde nació Usain Bolt, el hombre más rápido del mundo?","en":"Jamaica","num":"388","ll":[18.25,-77.5]},{"id":"jp","n":"Japón","c":"Asia","l":1,"cap":"Tokio","p":123975371,"a":377969,"lg":["japonés"],"f":"Allí está el monte Fuji, y su bandera es un sol rojo.","q":"¿Qué país tiene un círculo rojo sobre blanco en su bandera?","en":"Japan","num":"392","ll":[36,138]},{"id":"jo","n":"Jordania","c":"Asia","l":4,"cap":"Amán","p":11552876,"a":89318,"lg":["árabe"],"f":"Allí está Petra, una ciudad tallada en la roca.","q":"¿Dónde está Petra, la ciudad tallada en la roca?","en":"Jordan","num":"400","ll":[31,36]},{"id":"kz","n":"Kazajistán","c":"Asia","l":3,"cap":"Astana","p":20592571,"a":2724902,"lg":["kazajo","ruso"],"f":"Es el país sin mar más grande del mundo.","en":"Kazakhstan","num":"398","ll":[48,68]},{"id":"ke","n":"Kenia","c":"África","l":2,"cap":"Nairobi","p":56432944,"a":591969,"lg":["inglés","suajili"],"f":"Allí hay safaris para ver leones, jirafas y cebras.","en":"Kenya","num":"404","ll":[1,38]},{"id":"kg","n":"Kirguistán","c":"Asia","l":4,"cap":"Biskek","p":7221868,"a":199950,"lg":["kirguís","ruso"],"f":"Tiene montañas altas, y allí muchas familias viven en tiendas redondas llamadas yurtas.","en":"Kyrgyzstan","num":"417","ll":[41,75]},{"id":"ki","n":"Kiribati","c":"Oceanía","l":4,"cap":"Tarawa Sur","p":134518,"a":810,"lg":["inglés","gilbertés"],"f":"Es de los primeros países del mundo en recibir el Año Nuevo.","en":"Kiribati","num":"296","ll":[1.41666666,173]},{"id":"kw","n":"Kuwait","c":"Asia","l":4,"cap":"Ciudad de Kuwait","p":4897263,"a":17820,"lg":["árabe"],"f":"Es un país pequeño y con mucho desierto en el golfo Pérsico.","en":"Kuwait","num":"414","ll":[29.5,45.75]},{"id":"la","n":"Laos","c":"Asia","l":4,"cap":"Vientián","p":7769819,"a":236800,"lg":["lao"],"f":"El gran río Mekong lo atraviesa de norte a sur.","en":"Laos","num":"418","ll":[18,105]},{"id":"ls","n":"Lesotho","c":"África","l":4,"cap":"Maseru","p":2337423,"a":30360,"lg":["inglés","sotho meridional"],"f":"Está completamente rodeado por Sudáfrica, y todo su territorio está en lo alto de las montañas.","en":"Lesotho","num":"426","ll":[-29.5,28.5]},{"id":"lv","n":"Letonia","c":"Europa","l":3,"cap":"Riga","p":1866124,"a":64590,"lg":["letón"],"f":"Casi la mitad del país está cubierta de bosques.","en":"Latvia","num":"428","ll":[57,25]},{"id":"lr","n":"Liberia","c":"África","l":4,"cap":"Monrovia","p":5612817,"a":111370,"lg":["inglés"],"f":"Su bandera se parece a la de Estados Unidos, pero tiene una sola estrella.","en":"Liberia","num":"430","ll":[6.5,-9.5]},{"id":"ly","n":"Libia","c":"África","l":4,"cap":"Trípoli","p":7381023,"a":1759540,"lg":["árabe"],"f":"Gran parte de su territorio es el desierto del Sahara.","en":"Libya","num":"434","ll":[25,17]},{"id":"li","n":"Liechtenstein","c":"Europa","l":3,"cap":"Vaduz","p":40450,"a":160,"lg":["alemán"],"f":"Es uno de los países más pequeños del mundo, entre Suiza y Austria.","en":"Liechtenstein","num":"438","ll":[47.26666666,9.53333333]},{"id":"lt","n":"Lituania","c":"Europa","l":3,"cap":"Vilnius","p":2888278,"a":65286,"lg":["lituano"],"f":"Su deporte favorito es el baloncesto.","en":"Lithuania","num":"440","ll":[56,24]},{"id":"lu","n":"Luxemburgo","c":"Europa","l":3,"cap":"Luxemburgo","p":677012,"a":2590,"lg":["alemán","francés","luxemburgués"],"f":"Es uno de los países más pequeños de Europa.","en":"Luxembourg","num":"442","ll":[49.75,6.16666666]},{"id":"lb","n":"Líbano","c":"Asia","l":4,"cap":"Beirut","p":5805962,"a":10450,"lg":["árabe","francés"],"f":"En su bandera hay un árbol, el cedro.","en":"Lebanon","num":"422","ll":[33.83333333,35.83333333]},{"id":"mk","n":"Macedonia del Norte","c":"Europa","l":3,"cap":"Skopie","p":1824359,"a":25710,"lg":["macedonio"],"f":"Tiene el lago Ohrid, uno de los lagos más antiguos de Europa.","en":"North Macedonia","num":"807","ll":[41.83333333,22]},{"id":"mg","n":"Madagascar","c":"África","l":3,"cap":"Antananarivo","p":31964956,"a":587295,"lg":["francés","malgache"],"f":"Allí viven los lémures, que en la naturaleza no viven en ningún otro lugar.","q":"¿Dónde viven los lémures?","en":"Madagascar","num":"450","ll":[-20,47]},{"id":"my","n":"Malasia","c":"Asia","l":3,"cap":"Kuala Lumpur","p":35557673,"a":330241,"lg":["inglés","malayo"],"f":"Allí están las torres Petronas, dos rascacielos gemelos.","en":"Malaysia","num":"458","ll":[2.5,112.5]},{"id":"mw","n":"Malawi","c":"África","l":3,"cap":"Lilongüe","p":21655286,"a":118480,"lg":["inglés","nyanja"],"f":"En su lago viven cientos de tipos de peces de colores.","en":"Malawi","num":"454","ll":[-13.5,34]},{"id":"mv","n":"Maldivas","c":"Asia","l":4,"cap":"Malé","p":527799,"a":300,"lg":["divehi"],"f":"Es el país más bajo del mundo: casi todo está al nivel del mar.","en":"Maldives","num":"462","ll":[3.25,73]},{"id":"ml","n":"Mali","c":"África","l":3,"cap":"Bamako","p":24478595,"a":1240190,"lg":["francés"],"f":"Allí está la Gran Mezquita de Djenné, hecha de barro.","en":"Mali","num":"466","ll":[17,-4]},{"id":"mt","n":"Malta","c":"Europa","l":3,"cap":"La Valeta","p":568847,"a":315,"lg":["inglés","maltés"],"f":"Es un país de pocas islas pequeñas en el mar Mediterráneo.","en":"Malta","num":"470","ll":[35.83333333,14.58333333]},{"id":"ma","n":"Marruecos","c":"África","l":2,"cap":"Rabat","p":38081173,"a":446550,"lg":["árabe","amazig (bereber)"],"f":"Allí puedes ver el desierto del Sahara y las montañas del Atlas.","en":"Morocco","num":"504","ll":[32,-5]},{"id":"mu","n":"Mauricio","c":"África","l":4,"cap":"Port Louis","p":1245779,"a":2010,"lg":["inglés","francés","criollo mauriciano"],"f":"Allí vivía el dodo, un ave que ya no existe.","q":"¿Dónde vivía el dodo?","en":"Mauritius","num":"480","ll":[-20.28333333,57.55]},{"id":"mr","n":"Mauritania","c":"África","l":4,"cap":"Nuakchot","p":5169395,"a":1030700,"lg":["árabe"],"f":"Tiene el Ojo del Sahara, un gran círculo de roca que se ve desde el espacio.","en":"Mauritania","num":"478","ll":[20,-12]},{"id":"fm","n":"Micronesia","c":"Oceanía","l":4,"cap":"Palikir","p":113160,"a":700,"lg":["inglés"],"f":"Son más de 600 islas en el océano Pacífico.","en":"Micronesia","num":"583","ll":[6.91666666,158.25]},{"id":"md","n":"Moldavia","c":"Europa","l":3,"cap":"Chisináu","p":2402306,"a":33850,"lg":["rumano"],"f":"Tiene una de las bodegas de vino más grandes del mundo, con túneles bajo tierra.","en":"Moldova","num":"498","ll":[47,29]},{"id":"mn","n":"Mongolia","c":"Asia","l":4,"cap":"Ulan Bator","p":3524788,"a":1564120,"lg":["mongol"],"f":"Allí vivió Gengis Kan, y mucha gente monta a caballo en grandes praderas.","en":"Mongolia","num":"496","ll":[46,105]},{"id":"me","n":"Montenegro","c":"Europa","l":3,"cap":"Podgorica","p":623525,"a":13810,"lg":["montenegrino"],"f":"Su nombre significa montaña negra.","en":"Montenegro","num":"499","ll":[42.5,19.3]},{"id":"mz","n":"Mozambique","c":"África","l":3,"cap":"Maputo","p":34631766,"a":799380,"lg":["portugués"],"f":"Tiene una costa muy larga sobre el océano Índico.","en":"Mozambique","num":"508","ll":[-18.25,35]},{"id":"mm","n":"Myanmar","c":"Asia","l":3,"cap":"Naipyidó","p":54500091,"a":676590,"lg":["birmano"],"f":"Tiene miles de templos antiguos en la ciudad de Bagan.","en":"Myanmar","num":"104","ll":[22,98]},{"id":"mx","n":"México","c":"América","l":1,"cap":"Ciudad de México","p":130861007,"a":1959142,"lg":["español"],"f":"Tiene pirámides como Chichén Itzá, y en su bandera hay un águila comiéndose una serpiente.","q":"¿Qué país tiene un águila con una serpiente en su bandera?","en":"Mexico","num":"484","ll":[23,-102]},{"id":"mc","n":"Mónaco","c":"Europa","l":3,"cap":"Mónaco","p":38631,"a":2.02,"lg":["francés"],"f":"Es el segundo país más pequeño del mundo, y tiene una carrera de Fórmula 1 por sus calles.","q":"¿Qué país tiene una carrera de Fórmula 1 por sus calles?","en":"Monaco","num":"492","ll":[43.73333333,7.4]},{"id":"na","n":"Namibia","c":"África","l":4,"cap":"Windhoek","p":3030131,"a":824290,"lg":["inglés"],"f":"Allí está el desierto del Namib, con dunas de arena roja muy altas.","en":"Namibia","num":"516","ll":[-22,17]},{"id":"nr","n":"Nauru","c":"Oceanía","l":4,"cap":"Yaren","p":11947,"a":20,"lg":["inglés","nauruano"],"f":"Es el país isla más pequeño del mundo.","en":"Nauru","num":"520","ll":[-0.53333333,166.91666666]},{"id":"np","n":"Nepal","c":"Asia","l":3,"cap":"Katmandú","p":29651054,"a":147180,"lg":["nepalí"],"f":"Allí está el monte Everest, y es el único país con una bandera que no es rectangular.","q":"¿Qué país tiene una bandera que no es rectangular?","en":"Nepal","num":"524","ll":[28,84]},{"id":"ni","n":"Nicaragua","c":"América","l":3,"cap":"Managua","p":6916140,"a":130370,"lg":["español"],"f":"Tiene el lago más grande de América Central.","en":"Nicaragua","num":"558","ll":[13,-85]},{"id":"ng","n":"Nigeria","c":"África","l":2,"cap":"Abuja","p":232679478,"a":923770,"lg":["inglés"],"f":"Es el país con más habitantes de África.","q":"¿Cuál es el país con más habitantes de África?","en":"Nigeria","num":"566","ll":[10,8]},{"id":"no","n":"Noruega","c":"Europa","l":2,"cap":"Oslo","p":5572279,"a":323802,"lg":["noruego bokmal","sami"],"f":"Allí se ven auroras boreales y fiordos, que son entradas del mar entre montañas.","en":"Norway","num":"578","ll":[62,10]},{"id":"nz","n":"Nueva Zelanda","c":"Oceanía","l":2,"cap":"Wellington","p":5290000,"a":267710,"lg":["inglés","maorí","lengua de señas neozelandesa"],"f":"Allí vive el kiwi, un pájaro que no puede volar.","q":"¿Dónde vive el kiwi, un pájaro que no puede volar?","en":"New Zealand","num":"554","ll":[-41,174]},{"id":"ne","n":"Níger","c":"África","l":3,"cap":"Niamey","p":27032412,"a":1267000,"lg":["francés"],"f":"Gran parte del país es el desierto del Sahara.","en":"Niger","num":"562","ll":[16,8]},{"id":"om","n":"Omán","c":"Asia","l":4,"cap":"Mascate","p":5281538,"a":309500,"lg":["árabe"],"f":"Es famoso desde hace miles de años por el incienso, un perfume antiguo.","en":"Oman","num":"512","ll":[21,57]},{"id":"pk","n":"Pakistán","c":"Asia","l":3,"cap":"Islamabad","p":251269164,"a":796100,"lg":["inglés","urdu"],"f":"Allí está el K2, la segunda montaña más alta del mundo.","en":"Pakistan","num":"586","ll":[30,70]},{"id":"pw","n":"Palau","c":"Oceanía","l":4,"cap":"Ngerulmud","p":17695,"a":459,"lg":["inglés","palauano"],"f":"Tiene un lago lleno de medusas doradas.","en":"Palau","num":"585","ll":[7.5,134.5]},{"id":"ps","n":"Palestina","c":"Asia","l":4,"cap":"Ramala (sede administrativa)","p":5289152,"a":6025,"lg":["árabe"],"f":"Allí está la ciudad de Belén.","en":"Palestine","num":"275","ll":[31.9,35.2]},{"id":"pa","n":"Panamá","c":"América","l":2,"cap":"Ciudad de Panamá","p":4515577,"a":75320,"lg":["español"],"f":"Tiene el canal de Panamá, que une el océano Atlántico con el Pacífico.","q":"¿Qué país tiene un canal que une dos océanos?","en":"Panama","num":"591","ll":[9,-80]},{"id":"pg","n":"Papúa Nueva Guinea","c":"Oceanía","l":4,"cap":"Port Moresby","p":10576502,"a":462840,"lg":["inglés","hiri motu","tok pisin"],"f":"Allí se hablan más de 800 idiomas, más que en cualquier otro país.","en":"Papua New Guinea","num":"598","ll":[-6,147]},{"id":"py","n":"Paraguay","c":"América","l":2,"cap":"Asunción","p":6929153,"a":406752,"lg":["español","guaraní"],"f":"Su bandera tiene un dibujo distinto por delante y por detrás.","q":"¿Qué país tiene una bandera distinta por delante y por detrás?","en":"Paraguay","num":"600","ll":[-23,-58]},{"id":"nl","n":"Países Bajos","c":"Europa","l":2,"cap":"Ámsterdam","p":17993485,"a":41540,"lg":["neerlandés"],"f":"Es famoso por sus molinos de viento, sus tulipanes y sus bicicletas.","q":"¿Qué país es famoso por sus tulipanes y molinos de viento?","en":"Netherlands","num":"528","ll":[52.5,5.75]},{"id":"pe","n":"Perú","c":"América","l":1,"cap":"Lima","p":34217848,"a":1285220,"lg":["español","aimara","quechua"],"f":"Allí está Machu Picchu, la ciudad de los incas en las montañas.","q":"¿Dónde está Machu Picchu?","en":"Peru","num":"604","ll":[-10,-76]},{"id":"pl","n":"Polonia","c":"Europa","l":2,"cap":"Varsovia","p":36559233,"a":312720,"lg":["polaco"],"f":"Allí nació Marie Curie, una científica que ganó dos premios Nobel.","en":"Poland","num":"616","ll":[52,20]},{"id":"pt","n":"Portugal","c":"Europa","l":2,"cap":"Lisboa","p":10694681,"a":92230,"lg":["portugués"],"f":"De allí salieron grandes navegantes que exploraron los mares del mundo.","en":"Portugal","num":"620","ll":[39.5,-8]},{"id":"gb","n":"Reino Unido","c":"Europa","l":1,"cap":"Londres","p":69281000,"a":243610,"lg":["inglés"],"f":"En Londres está el Big Ben, un reloj gigante, y allí nació el fútbol moderno.","q":"¿Dónde está el Big Ben?","en":"United Kingdom","num":"826","ll":[54,-2]},{"id":"cf","n":"República Centroafricana","c":"África","l":4,"cap":"Bangui","p":5330690,"a":622980,"lg":["francés","sango"],"f":"Está en el centro de África, y por eso se llama así.","en":"Central African Republic","num":"140","ll":[7,21]},{"id":"cd","n":"República Democrática del Congo","c":"África","l":3,"cap":"Kinshasa","p":109276265,"a":2345410,"lg":["francés","kongo","lingala","chiluba","suajili"],"f":"Allí viven los bonobos y los okapis, que no viven en ningún otro país.","en":"Congo","num":"180","ll":[0,25]},{"id":"do","n":"República Dominicana","c":"América","l":2,"cap":"Santo Domingo","p":11427557,"a":48671,"lg":["español"],"f":"En su bandera hay una Biblia, y su deporte favorito es el béisbol.","en":"Dominican Republic","num":"214","ll":[19,-70.66666666]},{"id":"cg","n":"República del Congo","c":"África","l":4,"cap":"Brazzaville","p":6332961,"a":342000,"lg":["francés","kongo","lingala"],"f":"Por allí pasa el río Congo, uno de los ríos más grandes del mundo.","en":"Congo","num":"178","ll":[-1,15]},{"id":"rw","n":"Ruanda","c":"África","l":4,"cap":"Kigali","p":14256567,"a":26340,"lg":["inglés","francés","kinyarwanda"],"f":"Allí viven gorilas de montaña.","en":"Rwanda","num":"646","ll":[-2,30]},{"id":"ro","n":"Rumania","c":"Europa","l":3,"cap":"Bucarest","p":19051804,"a":238400,"lg":["rumano"],"f":"Allí está el castillo de Bran, conocido como el castillo de Drácula.","en":"Romania","num":"642","ll":[46,25]},{"id":"ru","n":"Rusia","c":"Europa","l":2,"cap":"Moscú","p":143669648,"a":17125190,"lg":["ruso"],"f":"Es el país más grande del mundo.","q":"¿Cuál es el país más grande del mundo?","en":"Russia","num":"643","ll":[60,100]},{"id":"ws","n":"Samoa","c":"Oceanía","l":4,"cap":"Apia","p":218019,"a":2840,"lg":["inglés","samoano"],"f":"Es de los primeros países del mundo en recibir el Año Nuevo.","en":"Samoa","num":"882","ll":[-13.58333333,-172.33333333]},{"id":"kn","n":"San Cristóbal y Nieves","c":"América","l":3,"cap":"Basseterre","p":46843,"a":261,"lg":["inglés"],"f":"Es el país más pequeño de América.","en":"Saint Kitts and Nevis","num":"659","ll":[17.33333333,-62.75]},{"id":"sm","n":"San Marino","c":"Europa","l":3,"cap":"San Marino","p":33977,"a":61,"lg":["italiano"],"f":"Es una de las repúblicas más antiguas del mundo.","en":"San Marino","num":"674","ll":[43.76666666,12.41666666]},{"id":"vc","n":"San Vicente y Granadinas","c":"América","l":3,"cap":"Kingstown","p":100616,"a":389,"lg":["inglés"],"f":"Tiene un volcán llamado La Soufrière.","en":"Saint Vincent and the Grenadines","num":"670","ll":[13.25,-61.2]},{"id":"lc","n":"Santa Lucía","c":"América","l":3,"cap":"Castries","p":179744,"a":616,"lg":["inglés"],"f":"Tiene dos montañas puntiagudas, los Pitons, que aparecen en su bandera.","en":"Saint Lucia","num":"662","ll":[13.88333333,-60.96666666]},{"id":"st","n":"Santo Tomé y Príncipe","c":"África","l":4,"cap":"Santo Tomé","p":235536,"a":960,"lg":["portugués"],"f":"Son dos islas cerca de la línea del ecuador que cultivan cacao.","en":"São Tomé and Príncipe","num":"678","ll":[1,7]},{"id":"sn","n":"Senegal","c":"África","l":3,"cap":"Dakar","p":18501984,"a":196710,"lg":["francés"],"f":"Tiene un lago de agua rosada, el lago Retba.","en":"Senegal","num":"686","ll":[14,-14]},{"id":"rs","n":"Serbia","c":"Europa","l":3,"cap":"Belgrado","p":6586476,"a":88490,"lg":["serbio"],"f":"Su capital, Belgrado, está donde se juntan dos ríos, el Danubio y el Sava.","en":"Serbia","num":"688","ll":[44,21]},{"id":"sc","n":"Seychelles","c":"África","l":4,"cap":"Victoria","p":121354,"a":457,"lg":["criollo seychelense","inglés","francés"],"f":"Allí crece el coco de mar, la semilla más grande del mundo.","en":"Seychelles","num":"690","ll":[-4.58333333,55.66666666]},{"id":"sl","n":"Sierra Leona","c":"África","l":4,"cap":"Freetown","p":8642022,"a":72300,"lg":["inglés"],"f":"Tiene playas largas y montañas junto al mar.","en":"Sierra Leone","num":"694","ll":[8.5,-11.5]},{"id":"sg","n":"Singapur","c":"Asia","l":4,"cap":"Singapur","p":6036860,"a":733,"lg":["inglés","malayo","tamil","chino"],"f":"Es una ciudad que también es un país.","en":"Singapore","num":"702","ll":[1.36666666,103.8]},{"id":"sy","n":"Siria","c":"Asia","l":3,"cap":"Damasco","p":24672760,"a":185180,"lg":["árabe"],"f":"Su capital, Damasco, es una de las ciudades habitadas más antiguas del mundo.","en":"Syria","num":"760","ll":[35,38]},{"id":"so","n":"Somalia","c":"África","l":3,"cap":"Mogadiscio","p":19009151,"a":637657,"lg":["árabe","somalí"],"f":"Tiene la costa más larga de África continental.","en":"Somalia","num":"706","ll":[10,49]},{"id":"lk","n":"Sri Lanka","c":"Asia","l":3,"cap":"Colombo","p":21916000,"a":65610,"lg":["cingalés","tamil"],"f":"Es uno de los países que más té produce en el mundo.","en":"Sri Lanka","num":"144","ll":[7,81]},{"id":"za","n":"Sudáfrica","c":"África","l":2,"cap":"Pretoria, Bloemfontein y Ciudad del Cabo (tiene tres)","p":64007187,"a":1219090,"lg":["zulú","xhosa","afrikáans","inglés","ndebele del sur","sotho del norte","sotho meridional","suazi","setsuana","tsonga","venda"],"f":"Tiene tres capitales, y en algunas de sus playas viven pingüinos.","en":"South Africa","num":"710","ll":[-29,24]},{"id":"sd","n":"Sudán","c":"África","l":3,"cap":"Jartum","p":50448963,"a":1878000,"lg":["árabe","inglés"],"f":"Tiene más pirámides que Egipto.","en":"Sudan","num":"729","ll":[15,30]},{"id":"ss","n":"Sudán del Sur","c":"África","l":4,"cap":"Juba","p":11943408,"a":646883,"lg":["inglés"],"f":"Es el país más nuevo del mundo: nació en 2011.","en":"South Sudan","num":"728","ll":[7,30]},{"id":"se","n":"Suecia","c":"Europa","l":2,"cap":"Estocolmo","p":10569709,"a":450295,"lg":["sueco"],"f":"Allí se entregan los premios Nobel.","en":"Sweden","num":"752","ll":[62,15]},{"id":"ch","n":"Suiza","c":"Europa","l":2,"cap":"Berna","p":9005582,"a":41291,"lg":["alemán","francés","italiano","romanche"],"f":"Es famosa por sus montañas, los Alpes, sus relojes y su chocolate.","q":"¿De qué país son los famosos relojes suizos?","en":"Switzerland","num":"756","ll":[47,8]},{"id":"sr","n":"Surinam","c":"América","l":3,"cap":"Paramaribo","p":634431,"a":163820,"lg":["neerlandés"],"f":"Casi todo su territorio es selva, y allí se habla neerlandés.","en":"Suriname","num":"740","ll":[4,-56]},{"id":"th","n":"Tailandia","c":"Asia","l":2,"cap":"Bangkok","p":71668011,"a":513115,"lg":["tailandés"],"f":"La llaman el país de las sonrisas, y allí viven muchos elefantes.","en":"Thailand","num":"764","ll":[15,100]},{"id":"tz","n":"Tanzania","c":"África","l":3,"cap":"Dodoma","p":68560157,"a":945500,"lg":["inglés","suajili"],"f":"Allí está el Kilimanjaro, la montaña más alta de África.","q":"¿Dónde está el Kilimanjaro?","en":"Tanzania","num":"834","ll":[-6,35]},{"id":"tj","n":"Tayikistán","c":"Asia","l":4,"cap":"Dusambé","p":10590927,"a":141379,"lg":["ruso","tayiko"],"f":"Más del 90 por ciento de su territorio son montañas.","en":"Tajikistan","num":"762","ll":[39,71]},{"id":"tl","n":"Timor Oriental","c":"Asia","l":4,"cap":"Dili","p":1400638,"a":14870,"lg":["portugués","tetun"],"f":"Es uno de los países más jóvenes de Asia: es independiente desde 2002.","en":"East Timor","num":"626","ll":[-8.83333333,125.91666666]},{"id":"tg","n":"Togo","c":"África","l":4,"cap":"Lomé","p":8406558,"a":56785,"lg":["francés"],"f":"Es un país largo y angosto en el oeste de África.","en":"Togo","num":"768","ll":[8,1.16666666]},{"id":"to","n":"Tonga","c":"Oceanía","l":4,"cap":"Nuku'alofa","p":104175,"a":750,"lg":["inglés","tongano"],"f":"A sus aguas llegan las ballenas jorobadas a tener sus bebés.","en":"Tonga","num":"776","ll":[-20,-175]},{"id":"tt","n":"Trinidad y Tobago","c":"América","l":3,"cap":"Puerto España","p":1368333,"a":5130,"lg":["inglés"],"f":"Allí se inventó el steelpan, un instrumento hecho con barriles de metal.","en":"Trinidad and Tobago","num":"780","ll":[11,-61]},{"id":"tm","n":"Turkmenistán","c":"Asia","l":4,"cap":"Asjabad","p":7494498,"a":491209,"lg":["ruso","turcomano"],"f":"Tiene un cráter de gas que arde desde hace más de 50 años, llamado la Puerta del Infierno.","en":"Turkmenistan","num":"795","ll":[40,60]},{"id":"tr","n":"Turquía","c":"Asia","l":2,"cap":"Ankara","p":85518661,"a":785350,"lg":["turco"],"f":"Su ciudad más grande, Estambul, está en dos continentes: Europa y Asia.","q":"¿Qué país tiene una ciudad en dos continentes?","en":"Türkiye","num":"792","ll":[39,35]},{"id":"tv","n":"Tuvalu","c":"Oceanía","l":4,"cap":"Funafuti","p":9646,"a":26,"lg":["inglés","tuvaluano"],"f":"Es uno de los países más pequeños del mundo, en el océano Pacífico.","en":"Tuvalu","num":"798","ll":[-8,178]},{"id":"tn","n":"Túnez","c":"África","l":4,"cap":"Túnez","p":12277109,"a":163610,"lg":["árabe"],"f":"Allí están las ruinas de la antigua ciudad de Cartago.","en":"Tunisia","num":"788","ll":[34,9]},{"id":"ua","n":"Ucrania","c":"Europa","l":2,"cap":"Kiev","p":37860221,"a":603550,"lg":["ucraniano"],"f":"Siembra muchísimos girasoles, y su bandera es azul y amarilla, como el cielo y el trigo.","en":"Ukraine","num":"804","ll":[49,32]},{"id":"ug","n":"Uganda","c":"África","l":3,"cap":"Kampala","p":50015092,"a":241550,"lg":["inglés","suajili"],"f":"Allí nace el río Nilo, en el lago Victoria.","en":"Uganda","num":"800","ll":[1,32]},{"id":"uy","n":"Uruguay","c":"América","l":2,"cap":"Montevideo","p":3386588,"a":176220,"lg":["español"],"f":"Ganó el primer Mundial de fútbol de la historia, en 1930.","q":"¿Qué país ganó el primer Mundial de fútbol?","en":"Uruguay","num":"858","ll":[-33,-56]},{"id":"uz","n":"Uzbekistán","c":"Asia","l":3,"cap":"Taskent","p":36361859,"a":448924,"lg":["ruso","uzbeko"],"f":"Allí está Samarcanda, una ciudad antigua de la Ruta de la Seda.","en":"Uzbekistan","num":"860","ll":[41,64]},{"id":"vu","n":"Vanuatu","c":"Oceanía","l":4,"cap":"Port Vila","p":327777,"a":12190,"lg":["bislama","inglés","francés"],"f":"Tiene un volcán, el Yasur, que echa lava casi todo el tiempo.","en":"Vanuatu","num":"548","ll":[-16,167]},{"id":"va","n":"Vaticano","c":"Europa","l":3,"cap":"Ciudad del Vaticano","p":null,"a":0.44,"lg":["italiano","latín"],"pt":"unas 800 personas (estimación de la Santa Sede)","f":"Es el país más pequeño del mundo, y allí vive el papa.","q":"¿Cuál es el país más pequeño del mundo?","en":"Vatican City","num":"336","ll":[41.9,12.45]},{"id":"ve","n":"Venezuela","c":"América","l":2,"cap":"Caracas","p":28405543,"a":912050,"lg":["español"],"f":"Allí está el Salto Ángel, la cascada más alta del mundo.","q":"¿Dónde está la cascada más alta del mundo?","en":"Venezuela","num":"862","ll":[8,-66]},{"id":"vn","n":"Vietnam","c":"Asia","l":2,"cap":"Hanói","p":100987686,"a":331340,"lg":["vietnamita"],"f":"Tiene la bahía de Ha Long, con miles de islas de roca.","en":"Vietnam","num":"704","ll":[16.16666666,107.83333333]},{"id":"ye","n":"Yemen","c":"Asia","l":3,"cap":"Saná","p":40583164,"a":527970,"lg":["árabe"],"f":"Tiene la isla de Socotra, con árboles que parecen sombrillas.","en":"Yemen","num":"887","ll":[15,48]},{"id":"dj","n":"Yibuti","c":"África","l":4,"cap":"Yibuti","p":1168722,"a":23200,"lg":["árabe","francés"],"f":"Tiene el lago Assal, uno de los lugares más bajos de África.","en":"Djibouti","num":"262","ll":[11.5,43]},{"id":"zm","n":"Zambia","c":"África","l":3,"cap":"Lusaka","p":21314956,"a":752610,"lg":["inglés"],"f":"Comparte con Zimbabue las cataratas Victoria.","en":"Zambia","num":"894","ll":[-15,30]},{"id":"zw","n":"Zimbabue","c":"África","l":3,"cap":"Harare","p":16634373,"a":390760,"lg":["inglés","shona","ndebele","barwe","kalanga","khoisan","ndau","nyanja","sotho meridional","tonga","setsuana","tsonga","venda","xhosa","lengua de señas de Zimbabue"],"f":"Comparte con Zambia las cataratas Victoria, una de las cascadas más grandes del mundo.","en":"Zimbabwe","num":"716","ll":[-20,30]}];
+const BY = Object.fromEntries(DATA.map(c => [c.id, c]));
+const $ = id => document.getElementById(id);
+const CONTS = ['Todos','América','Europa','Asia','África','Oceanía'];
+const ZONES = ['América','Europa','Asia','África','Oceanía'];
+const ZFILE = {'América':'america','Europa':'europa','Asia':'asia','África':'africa','Oceanía':'oceania'};
+const LEVELS = [
+  {n:1, t:'Nivel 1', s:'Los más conocidos'},
+  {n:2, t:'Nivel 2', s:'Muy conocidos'},
+  {n:3, t:'Nivel 3', s:'Un reto'},
+  {n:4, t:'Nivel 4', s:'Expertos'}
+];
+const VOICES = [
+  {id:'aguda', t:'Aguda', s:'más infantil'},
+  {id:'airy', t:'Suave'},
+  {id:'glassy', t:'Clara'},
+  {id:'normal', t:'Normal'}
+];
+const ROUND = 8, DUEL_TURNS = 5, NUM = 4;
+const PAL = ['#ff6b57','#ffc531','#2fbf71','#2b8be6','#9b5cf0','#f0902b','#e5508f','#1aa7a1'];
+const star = '<svg viewBox="0 0 24 24"><path fill="#ffc531" stroke="#e5a400" stroke-width="1.2" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>';
+
+/* guardado en este dispositivo */
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem('banderas-v1')) || {}; } catch(e){ return {}; } },
+  set(v){ try { localStorage.setItem('banderas-v1', JSON.stringify(v)); } catch(e){} }
+};
+const AVS = ['🦊','🐼','🦁','🐰','🐯','🐨','🦄','🐸','🐵','🐧','🐢','🦋'];
+const PROG_KEYS = ['level','stars','seen','got','puzzle','klevel'];
+const saved = store.get();
+let profiles = saved.profiles;
+if (!Array.isArray(profiles) || !profiles.length) {
+  const base = {level: saved.level || 1, stars: saved.stars || {}, seen: saved.seen || {}, got: saved.got || {}, puzzle: saved.puzzle || {}, klevel: saved.klevel || {}};
+  const old = (saved.players || []).length ? saved.players : [{name: 'Peque', level: base.level}];
+  profiles = old.map((p, i) => ({id: 'p' + i, name: String(p.name).slice(0, 18), av: AVS[i % AVS.length], duel: true, prog: i === 0 ? base : {level: p.level || 1}}));
+}
+const S = {cont: saved.cont || 'Todos', voice: saved.voice || 'device', vname: saved.vname || '', pitch: saved.pitch || 1.5, profiles, cur: saved.cur || profiles[0].id};
+function loadProg(p){ const g = p.prog || {}; S.level = g.level || 1; S.stars = g.stars || {}; S.seen = g.seen || {}; S.got = g.got || {}; S.puzzle = g.puzzle || {}; S.klevel = g.klevel || {};
+  for (const k of Object.keys(S.seen)) { const id = k.replace(/^[qpe]/, ''); if (BY[id]) S.got[id] = 1; } }
+const me = () => S.profiles.find(p => p.id === S.cur) || S.profiles[0];
+loadProg(me()); S.cur = me().id;
+function save(){
+  const p = me(); p.prog = Object.fromEntries(PROG_KEYS.map(k => [k, S[k]]));
+  store.set({cont: S.cont, voice: S.voice, vname: S.vname, pitch: S.pitch, profiles: S.profiles, cur: S.cur});
+}
+function switchProfile(id){ save(); S.cur = id; loadProg(me()); save(); }
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const flag = c => 'flags/' + c.id + '.svg';
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = n => n.toLocaleString('es-CO');
+const colorOf = id => PAL[[...id].reduce((a, ch) => a + ch.charCodeAt(0) * 7, 0) % PAL.length];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function popText(c){
+  if (c.pt) return c.pt;
+  if (!c.p) return 'sin dato';
+  if (c.p >= 1e9) return (c.p/1e9).toLocaleString('es-CO',{maximumFractionDigits:2}) + ' mil millones de personas';
+  if (c.p >= 1e6) return (c.p/1e6).toLocaleString('es-CO',{maximumFractionDigits:1}) + ' millones de personas';
+  return fmt(c.p) + ' personas';
+}
+const listText = a => a.length <= 1 ? (a[0] || '') : a.slice(0,-1).join(', ') + ' y ' + a[a.length-1];
+const langText = c => c.lg.length > 5 ? listText(c.lg.slice(0,4).concat(['otros ' + (c.lg.length-4)])) : listText(c.lg);
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+function lev(a, b){
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let p = Array.from({length:n+1}, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const q = [i]; for (let j = 1; j <= n; j++) q[j] = Math.min(p[j] + 1, q[j-1] + 1, p[j-1] + (a[i-1] === b[j-1] ? 0 : 1)); p = q; }
+  return p[n];
+}
+function sim(heard, target){
+  const h = norm(heard), t = norm(target); if (!h || !t) return 0;
+  if (h.includes(t)) return 1;
+  let best = 1 - lev(h, t) / Math.max(h.length, t.length);
+  for (const w of h.split(' ')) best = Math.max(best, 1 - lev(w, t) / Math.max(w.length, t.length));
+  return best;
+}
+
+/* voz: la del navegador (aguda) o una voz de Claude */
+let wsVoiceEs = null, wsVoiceEn = null, tts = null;
+const hasWS = 'speechSynthesis' in window;
+function pickVoices(){
+  if (!hasWS) return;
+  const vs = speechSynthesis.getVoices();
+  const find = (re, pref) => pref.map(p => vs.find(v => v.lang.replace('_','-') === p)).find(Boolean) || vs.find(v => re.test(v.lang)) || null;
+  wsVoiceEs = find(/^es/i, ['es-CO','es-MX','es-US','es-419','es-ES']);
+  wsVoiceEn = find(/^en/i, ['en-US','en-GB','en-AU']);
+}
+if (hasWS) { pickVoices(); speechSynthesis.onvoiceschanged = pickVoices; }
+if (window.claude && window.claude.use) window.claude.use('tts').then(t => { tts = t; renderVoices(); }).catch(() => {});
+function wsSay(text, en){
+  return new Promise(res => {
+    if (!hasWS) return setTimeout(res, 600 + text.length * 60);
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    setTimeout(fin, 2500 + text.length * 110);
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      const chosen = S.vname && speechSynthesis.getVoices().find(x => x.name === S.vname);
+      const v = en ? wsVoiceEn : (chosen || wsVoiceEs);
+      u.lang = v ? v.lang : (en ? 'en-US' : 'es-CO'); if (v) u.voice = v;
+      u.rate = en ? 0.8 : 0.92; u.pitch = en ? Math.min(S.pitch, 1.3) : S.pitch;
+      u.onend = fin; u.onerror = fin;
+      speechSynthesis.speak(u);
+    } catch(e){ fin(); }
+  });
+}
+let talkId = 0;
+// parts: texto o lista de [texto, esInglés]
+async function speak(parts){
+  if (typeof parts === 'string') parts = [[parts, false]];
+  const my = ++talkId;
+  if (tts && S.voice !== 'device') {
+    try {
+      await tts.speak(parts.map(([t, en]) => ({text: t, voice: S.voice, language: en ? 'en' : 'es', rate: en ? 0.8 : 0.92})));
+      return my === talkId;
+    } catch(e){ if (my !== talkId) return false; }
+  }
+  try { if (hasWS) speechSynthesis.cancel(); } catch(e){}
+  if (tts) try { tts.stop(); } catch(e){}
+  for (const [t, en] of parts) { if (my !== talkId) return false; await wsSay(t, en); }
+  return my === talkId;
+}
+function hush(){ talkId++; try { if (hasWS) speechSynthesis.cancel(); } catch(e){} if (tts) try { tts.stop(); } catch(e){} }
+
+/* micrófono */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let micOff = false;
+function listen(lang){
+  return new Promise((res, rej) => {
+    if (!SR || micOff) return rej('unavailable');
+    let r; try { r = new SR(); } catch(e){ return rej('unavailable'); }
+    r.lang = lang; r.interimResults = false; r.maxAlternatives = 5;
+    let out = [], ended = false;
+    const end = () => { if (!ended) { ended = true; res(out); } };
+    r.onresult = e => { for (const res0 of e.results) for (const alt of res0) out.push(alt.transcript); };
+    r.onerror = e => { ended = true; if (/not-allowed|service-not-allowed|audio-capture/.test(e.error)) { micOff = true; rej('denied'); } else res(out); };
+    r.onend = end;
+    setTimeout(() => { try { r.stop(); } catch(e){} }, 6000);
+    try { r.start(); } catch(e){ rej('unavailable'); }
+  });
+}
+const micMsg = 'El micrófono no funciona aquí. Abre el juego en Safari o Chrome para usarlo.';
+
+/* sonidos */
+let ac = null;
+function tone(seq){
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    let t = ac.currentTime;
+    for (const [f, d] of seq) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + 0.02); t += d * 0.8;
+    }
+  } catch(e){}
+}
+const happy = () => tone([[523,.16],[659,.16],[784,.16],[1047,.32]]);
+const oops = () => tone([[330,.18],[262,.26]]);
+const cheer = () => ['¡Muy bien!','¡Excelente!','¡Bravo!','¡Súper!'][Math.floor(Math.random()*4)];
+function confetti(){
+  const box = $('conf');
+  box.innerHTML = Array.from({length:40}, (_, i) => `<i style="left:${Math.random()*100}%;background:${PAL[i%PAL.length]};animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`).join('');
+  setTimeout(() => box.innerHTML = '', 2200);
+}
+
+/* ficha grande al acertar */
+let wordT = 0;
+function showWord(pic, txt, sub){
+  $('wPic').innerHTML = pic; $('wTxt').textContent = txt; $('wSub').textContent = sub || '';
+  $('word').classList.remove('hidden'); clearTimeout(wordT);
+}
+function hideWord(){ $('word').classList.add('hidden'); }
+const NUMW = ['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte'];
+
+/* inicio */
+const totalStars = () => Object.values(S.stars).reduce((a, b) => a + b, 0);
+function renderStart(){
+  $('total').textContent = totalStars(); $('who').textContent = me().av + ' ' + me().name;
+  $('levels').innerHTML = LEVELS.map(l => `<button class="chip" data-l="${l.n}" aria-pressed="${S.level===l.n}">${l.t} <small>${l.s}${S.stars[l.n] ? ' · ' + S.stars[l.n] + '★' : ''}</small></button>`).join('');
+  renderVoices();
+  $('conts').innerHTML = CONTS.map(c => `<button class="chip" data-c="${c}" aria-pressed="${S.cont===c}">${c}</button>`).join('');
+  $('players').innerHTML = S.profiles.map(p => `<button class="chip" data-du="${p.id}" aria-pressed="${!!p.duel}">${p.av} ${esc(p.name)} <small>nivel ${p.id === S.cur ? S.level : (p.prog && p.prog.level) || 1}</small></button>`).join('');
+}
+function renderVoices(){
+  if (S.voice !== 'device' && !tts) S.voice = 'device';
+  const es = hasWS ? speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)) : [];
+  es.sort((a, b) => (/(mejorada|premium|enhanced)/i.test(b.name || '') - /(mejorada|premium|enhanced)/i.test(a.name || '')) || (/(CO|MX|419|US)/.test(b.lang) - /(CO|MX|419|US)/.test(a.lang)));
+  const dev = es.filter(v => v.name).slice(0, 8).map(v => `<button class="chip" data-vn="${esc(v.name)}" aria-pressed="${S.voice==='device' && (S.vname===v.name || (!S.vname && wsVoiceEs && wsVoiceEs.name===v.name))}">${esc(v.name.replace(/\s*\(.*\)/, ''))} <small>${esc(v.lang)}${/(mejorada|premium|enhanced)/i.test(v.name) ? ' · mejorada' : ''}</small></button>`).join('');
+  const cl = tts ? VOICES.filter(v => v.id === 'airy' || v.id === 'glassy').map(v => `<button class="chip" data-v="${v.id}" aria-pressed="${S.voice===v.id}">${v.t} <small>voz de Claude</small></button>`).join('') : '';
+  $('voices').innerHTML = (dev || cl) ? dev + cl : '';
+  $('pitches').innerHTML = hasWS ? [[1.1,'Normal'],[1.5,'Aguda'],[1.85,'Muy aguda']].map(([p, l]) => `<button class="chip" data-p="${p}" aria-pressed="${S.voice==='device' && S.pitch===p}">${l}</button>`).join('') : '';
+  $('voiceNote').textContent = !(dev || cl) ? 'Este navegador no tiene voz. Ábrelo en Safari o Chrome para escuchar las preguntas.'
+    : 'En el iPhone puedes bajar voces más bonitas: Configuración, Accesibilidad, Contenido leído, Voces, Español. Elige una que diga Mejorada o Premium y luego escógela aquí.';
+}
+$('levels').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; S.level = +b.dataset.l; save(); renderStart(); snap(); });
+$('conts').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; S.cont = b.dataset.c; save(); renderStart(); snap(); if (S.cont !== 'Todos') speak(S.cont); });
+$('voices').addEventListener('click', e => {
+  const b = e.target.closest('[data-v],[data-vn]'); if (!b) return;
+  if (b.dataset.vn) { S.voice = 'device'; S.vname = b.dataset.vn; } else S.voice = b.dataset.v;
+  save(); renderVoices(); speak('¡Hola! Vamos a jugar y a aprender.');
+});
+$('pitches').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; S.voice = 'device'; S.pitch = +b.dataset.p; save(); renderVoices(); speak('¡Hola! ¿Así te gusta mi voz?'); });
+if (hasWS && 'onvoiceschanged' in speechSynthesis) speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => renderVoices());
+$('players').addEventListener('click', e => { const b = e.target.closest('[data-du]'); if (!b) return; const p = S.profiles.find(x => x.id === b.dataset.du); p.duel = !p.duel; save(); renderStart(); });
+function heroFlags(){ $('hero').innerHTML = shuffle(DATA.filter(c => c.l === 1)).slice(0, 3).map(c => `<img src="${flag(c)}" alt="Bandera de ${esc(c.n)}">`).join(''); }
+function show(id){
+  for (const s of ['hub','sect','start','game','end','album','puzzle']) $(s).classList.toggle('hidden', s !== id);
+  $('heroBox').classList.toggle('hidden', id !== 'hub');
+  $('home').classList.toggle('hidden', id === 'hub');
+  window.scrollTo(0, 0);
+}
+function goHome(){ hideWord(); const sec = G && G.mode === 'kids' ? G.sec : null; G = null; PZ = null; hush(); if (sec) return openSection(sec); renderStart(); show('start'); snap(); }
+function goHub(){ hideWord(); newpOpen = false; G = null; PZ = null; curSec = null; hush(); renderHub(); renderVoices(); show('hub'); snap(); }
+document.querySelectorAll('[data-quit]').forEach(b => b.addEventListener('click', goHome));
+$('home').addEventListener('click', goHub);
+$('toHub').addEventListener('click', goHub); $('toHub2').addEventListener('click', goHub);
+
+/* juegos */
+let G = null;
+const inCont = c => S.cont === 'Todos' || c.c === S.cont;
+function pool(level){
+  let p = DATA.filter(c => c.l === level && inCont(c));
+  if (p.length < NUM) p = DATA.filter(c => c.l <= level && inCont(c));
+  if (p.length < NUM) p = DATA.filter(inCont);
+  if (p.length < NUM) p = DATA.filter(c => c.l <= level);
+  return p;
+}
+const freshFirst = (list, pre) => shuffle(list).sort((a, b) => (S.seen[pre + a.id] || 0) - (S.seen[pre + b.id] || 0));
+function startGame(mode){
+  hush();
+  const duelists = S.profiles.filter(p => p.duel).slice(0, 4).map(p => ({name: p.name, level: p.id === S.cur ? S.level : (p.prog && p.prog.level) || 1}));
+  if (mode === 'duel' && duelists.length < 2) { show('start'); return speak('Para el duelo se necesitan dos jugadores. Crea otro perfil en el inicio y márcalo para el duelo.'); }
+  const turns = [];
+  if (mode === 'duel') {
+    const used = new Set();
+    for (let r = 0; r < DUEL_TURNS; r++) duelists.forEach((p, pi) => {
+      const pick = freshFirst(pool(p.level), '').find(c => !used.has(c.id)) || shuffle(pool(p.level))[0];
+      used.add(pick.id); turns.push({c: pick, pl: pi, pool: pool(p.level)});
+    });
+  } else if (mode === 'quiz') {
+    let qs = DATA.filter(c => c.q && inCont(c)); if (qs.length < 4) qs = DATA.filter(c => c.q);
+    let others = DATA.filter(c => c.l <= Math.max(S.level, 2) && inCont(c)); if (others.length < 6) others = DATA.filter(c => c.l <= 2);
+    for (const c of freshFirst(qs, 'q').slice(0, ROUND)) turns.push({c, pool: others});
+  } else {
+    const p = pool(S.level), pre = mode === 'english' ? 'e' : '';
+    for (const c of freshFirst(p, pre).slice(0, ROUND)) turns.push({c, pool: p});
+  }
+  G = {mode, players: duelists, turns: mode === 'duel' ? turns : shuffle(turns), i: 0, right: 0, pts: duelists.map(() => 0)};
+  show('game'); ask();
+}
+function ask(){
+  if (G.mode === 'kids') return kidsAsk();
+  const T = G.turns[G.i], c = T.c;
+  G.cur = c; G.misses = 0; G.locked = false; G.sel = null;
+  G.opts = shuffle([c, ...shuffle(T.pool.filter(x => x.id !== c.id)).slice(0, NUM - 1)]);
+  $('progBar').style.width = (G.i / G.turns.length * 100) + '%';
+  $('heard').textContent = '';
+  const duel = G.mode === 'duel';
+  $('turn').classList.toggle('hidden', !duel);
+  if (duel) { const p = G.players[T.pl]; $('turn').innerHTML = `Turno de ${esc(p.name)} <span>${G.players.map((q, i) => esc(q.name) + ': ' + G.pts[i]).join(' · ')}</span>`; }
+  $('mic').classList.toggle('hidden', !(SR && !micOff) || !['name','duel','english'].includes(G.mode));
+  let qtext;
+  if (G.mode === 'find' || G.mode === 'quiz') {
+    qtext = G.mode === 'quiz' ? c.q : '¿Dónde está la bandera de ' + c.n + '?';
+    $('board').innerHTML = '<div class="grid">' + G.opts.map(o => `<button class="opt" data-id="${o.id}" aria-label="Bandera"><img src="${flag(o)}" alt=""></button>`).join('') + '</div>';
+  } else if (G.mode === 'english') {
+    qtext = '¿Cómo se dice ' + c.n + ' en inglés?';
+    $('board').innerHTML = `<div class="big"><img src="${flag(c)}" alt="Bandera de ${esc(c.n)}"></div><div class="eng"><p class="es">${esc(c.n)}</p><p class="en">${esc(c.en)}</p></div>
+      <div class="judge"><button class="cta alt" id="enHear">Oír en inglés</button><button class="cta ok" id="enGood">¡Lo dijo bien!</button><button class="cta alt" id="enNext">Siguiente</button></div>
+      <p class="hint">${SR && !micOff ? 'Toca el micrófono morado y dilo en inglés. ' : ''}Si lo dice bien, toca ¡Lo dijo bien!</p>`;
+  } else {
+    qtext = duel ? G.players[T.pl].name + ', ¿de qué país es esta bandera?' : '¿De qué país es esta bandera?';
+    $('board').innerHTML = `<div class="big"><img src="${flag(c)}" alt="Bandera para adivinar"></div><div class="names">` + G.opts.map(o => `<button class="name" data-id="${o.id}">${esc(o.n)}<small>Toca para oír</small></button>`).join('') + `</div><p class="hint">Toca un nombre para oírlo. Tócalo otra vez para elegirlo${SR && !micOff ? ', o toca el micrófono y dilo' : ''}.</p>`;
+  }
+  $('q').textContent = qtext;
+  if (G.mode === 'english') speak([[c.n + '. En inglés se dice:', false], [c.en, true]]);
+  else speak(qtext);
+  snap();
+}
+function answer(id){
+  if (!G || G.locked) return;
+  const c = G.cur, pick = BY[id], b = $('board').querySelector(`[data-id="${id}"]`);
+  if (!b || b.classList.contains('no')) return;
+  if (pick.id === c.id) {
+    G.locked = true; b.classList.add('ok');
+    if (!G.misses) { G.right++; if (G.mode === 'duel') G.pts[G.turns[G.i].pl]++; }
+    const key = (G.mode === 'quiz' ? 'q' : '') + c.id;
+    S.seen[key] = (S.seen[key] || 0) + 1; S.got[c.id] = 1; save();
+    happy(); confetti();
+    showWord(`<img src="${flag(c)}" alt="">`, c.n, G.mode === 'english' ? c.en : c.c);
+    const g = G;
+    const line = G.mode === 'quiz' ? cheer() + ' Es ' + c.n + '. ' + c.f : G.mode === 'find' ? cheer() + ' Esa es la bandera de ' + c.n + '.' : cheer() + ' Es ' + c.n + '.';
+    speak(line).then(() => wait(700)).then(() => { hideWord(); if (G === g && G.locked) next(); });
+  } else {
+    G.misses++; b.classList.add('no'); b.classList.remove('sel'); oops();
+    speak(G.mode === 'find' || G.mode === 'quiz' ? 'Esa es la bandera de ' + pick.n + '. ¡Intenta otra vez!' : 'No es ' + pick.n + '. ¡Intenta otra vez!');
+    if (G.mode === 'duel') { G.locked = true; const g = G; wait(2600).then(() => { if (G !== g) return; b.classList.remove('no'); const ok = $('board').querySelector(`[data-id="${c.id}"]`); ok && ok.classList.add('ok'); return speak('Era ' + c.n + '.'); }).then(() => wait(600)).then(() => { if (G === g) next(); }); }
+  }
+}
+$('board').addEventListener('click', e => {
+  if (!G) return;
+  if (G.mode === 'kids') return kidsClick(e);
+  if (e.target.closest('#enHear')) return speak([[G.cur.en, true]]);
+  if (e.target.closest('#enGood')) return englishOk();
+  if (e.target.closest('#enNext')) { hush(); return next(); }
+  const b = e.target.closest('[data-id]'); if (!b || G.locked || b.classList.contains('no')) return;
+  if (b.classList.contains('name')) {
+    if (G.sel !== b.dataset.id) {
+      $('board').querySelectorAll('.name.sel').forEach(x => { x.classList.remove('sel'); x.querySelector('small').textContent = 'Toca para oír'; });
+      G.sel = b.dataset.id; b.classList.add('sel'); b.querySelector('small').textContent = 'Toca otra vez para elegir';
+      return speak(BY[b.dataset.id].n);
+    }
+  }
+  answer(b.dataset.id);
+});
+function englishOk(){
+  if (!G || G.locked) return;
+  const c = G.cur; G.locked = true; G.right++;
+  S.seen['e' + c.id] = (S.seen['e' + c.id] || 0) + 1; S.got[c.id] = 1; save();
+  happy(); confetti(); $('heard').textContent = '';
+  showWord(`<img src="${flag(c)}" alt="">`, c.en, c.n);
+  const g = G;
+  speak([[cheer() + ' ¡Muy bien dicho!', false], [c.en, true]]).then(() => wait(700)).then(() => { hideWord(); if (G === g) next(); });
+}
+$('mic').addEventListener('click', async () => {
+  if (!G || G.locked) return;
+  hush(); $('mic').classList.add('on'); $('heard').textContent = 'Te escucho…';
+  const en = G.mode === 'english';
+  let alts = [];
+  try { alts = await listen(en ? 'en-US' : 'es-CO'); }
+  catch(err){ $('mic').classList.remove('on'); $('mic').classList.add('hidden'); $('heard').textContent = micMsg; return; }
+  $('mic').classList.remove('on');
+  if (!G || G.locked) return;
+  if (!alts.length) { $('heard').textContent = 'No te escuché. Toca el micrófono otra vez.'; return speak('No te escuché. ¿Otra vez?'); }
+  $('heard').textContent = 'Escuché: ' + alts[0];
+  if (en) {
+    const s = Math.max(...alts.map(a => sim(a, G.cur.en)));
+    if (s >= 0.5) return englishOk();
+    oops(); return speak([['Casi. Escucha otra vez:', false], [G.cur.en, true]]);
+  }
+  let best = null, bs = 0;
+  for (const o of G.opts) for (const a of alts) { const s = sim(a, o.n); if (s > bs) { bs = s; best = o; } }
+  if (best && bs >= 0.55) answer(best.id);
+  else speak('No te entendí. ¿Me lo dices otra vez?');
+});
+function next(){
+  G.i++;
+  if (G.i < G.turns.length) return ask();
+  $('progBar').style.width = '100%';
+  const n = G.turns.length;
+  $('endScore').innerHTML = ''; $('endStars').innerHTML = '';
+  let title, line;
+  if (G.mode === 'duel') {
+    const max = Math.max(...G.pts), winners = G.players.filter((p, i) => G.pts[i] === max);
+    title = winners.length > 1 ? '¡Empate!' : '¡Ganó ' + winners[0].name + '!';
+    $('endScore').innerHTML = G.players.map((p, i) => `<div class="${G.pts[i] === max ? 'win' : ''}"><span>${esc(p.name)}</span><span>${G.pts[i]} de ${DUEL_TURNS}</span></div>`).join('');
+    $('endP').textContent = 'Cada acierto a la primera da un punto.';
+    line = title + ' ' + G.players.map((p, i) => p.name + ' acertó ' + G.pts[i]).join(', ') + '.';
+  } else {
+    const earned = G.right >= n ? 3 : G.right >= n * 0.6 ? 2 : 1;
+    const skey = G.mode === 'kids' ? 'k-' + G.sec + ':' + G.game : S.level;
+    S.stars[skey] = (S.stars[skey] || 0) + earned; save();
+    $('endStars').innerHTML = star.repeat(earned);
+    title = earned === 3 ? '¡Perfecto!' : earned === 2 ? '¡Muy bien!' : '¡Buen trabajo!';
+    $('endP').textContent = (G.mode === 'english' ? 'Dijiste bien ' + G.right + ' de ' + n + '.' : 'Acertaste ' + G.right + ' de ' + n + ' a la primera.') + ' Ganaste ' + earned + (earned === 1 ? ' estrella.' : ' estrellas.');
+    line = title + ' Ganaste ' + earned + (earned === 1 ? ' estrella.' : ' estrellas.');
+  }
+  $('endT').textContent = title; $('total').textContent = totalStars();
+  show('end'); happy(); confetti(); speak(line);
+  G.done = true; snap();
+}
+$('again').addEventListener('click', () => { if (!G) return; if (G.mode === 'english') speak([[G.cur.n + '. En inglés se dice:', false], [G.cur.en, true]]); else speak($('q').textContent); });
+$('more').addEventListener('click', () => G && G.mode === 'kids' ? startKids(G.sec, G.game) : startGame(G ? G.mode : 'find'));
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+  tone([[660,.08]]);
+  const m = b.dataset.mode;
+  if (m === 'album') return openAlbum();
+  if (m === 'puzzle') return openPuzzle(S.cont !== 'Todos' ? S.cont : 'América');
+  startGame(m);
+}));
+
+/* mapas */
+const maps = {};
+function loadMap(z){
+  if (!maps[z]) maps[z] = fetch('maps/' + ZFILE[z] + '.svg').then(r => r.ok ? r.text() : Promise.reject(r.status));
+  return maps[z];
+}
+function paint(box, filled){
+  box.querySelectorAll('[data-id]').forEach(el => {
+    const on = filled(el.dataset.id);
+    el.classList.toggle('got', on);
+    el.style.fill = on ? colorOf(el.dataset.id) : '';
+  });
+}
+
+const zoomOf = {};
+function setZoom(box, z){
+  z = Math.max(1, Math.min(4, z)); zoomOf[box.id] = z;
+  const sx = box.scrollLeft + box.clientWidth / 2, sy = box.scrollTop + box.clientHeight / 2;
+  const old = parseFloat(box.style.getPropertyValue('--z')) || 1;
+  box.style.setProperty('--z', z);
+  box.scrollLeft = sx * z / old - box.clientWidth / 2; box.scrollTop = sy * z / old - box.clientHeight / 2;
+}
+function fitZoom(box){
+  const svg = box.querySelector('svg'); if (!svg) return;
+  const vb = (svg.getAttribute('viewBox') || '0 0 1000 720').split(' ').map(Number), aspect = vb[3] / vb[2];
+  const w = box.clientWidth || 360, wantH = window.innerHeight * 0.74;
+  let z = wantH / (w * aspect); if (w < 700) z = Math.max(z, 1.8);
+  box.style.setProperty('--z', 1); setZoom(box, Math.min(z, 3.5));
+  box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; box.scrollTop = 0;
+}
+document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => { const box = $(b.dataset.for); setZoom(box, (zoomOf[box.id] || 1) * (+b.dataset.zoom > 0 ? 1.4 : 1 / 1.4)); }));
+
+/* rompecabezas */
+let PZ = null;
+function openPuzzle(z){
+  hush(); G = null; show('puzzle');
+  $('pzZones').innerHTML = ZONES.map(x => `<button class="chip" data-z="${x}" aria-pressed="${x===z}">${x}</button>`).join('');
+  $('pzMap').innerHTML = '<p class="note" style="padding:20px">Cargando el mapa…</p>'; $('piece').innerHTML = '';
+  const my = PZ = {z, locked: false};
+  loadMap(z).then(svg => {
+    if (PZ !== my) return;
+    $('pzMap').innerHTML = svg; fitZoom($('pzMap'));
+    const shapes = [...$('pzMap').querySelectorAll('.fg path')].map(p => p.dataset.id);
+    let wanted = shapes.filter(id => BY[id].l <= S.level);
+    if (wanted.length < 4) wanted = shapes.filter(id => BY[id].l <= Math.max(S.level, 2));
+    if (wanted.length < 4) wanted = shapes;
+    my.all = wanted;
+    my.done = new Set((S.puzzle[z] || []).filter(id => wanted.includes(id)));
+    paint($('pzMap'), id => my.done.has(id));
+    nextPiece();
+  }).catch(() => { $('pzMap').innerHTML = '<p class="note" style="padding:20px">No pude cargar el mapa. Revisa la conexión e inténtalo de nuevo.</p>'; });
+  snap();
+}
+function nextPiece(){
+  const P = PZ; P.locked = false;
+  const left = P.all.filter(id => !P.done.has(id)).sort((a, b) => BY[a].l - BY[b].l || Math.random() - .5);
+  $('pzBar').style.width = (P.done.size / P.all.length * 100) + '%';
+  $('pzCount').textContent = 'Llevas ' + P.done.size + ' de ' + P.all.length + ' países de ' + P.z + '.';
+  if (!left.length) {
+    $('piece').innerHTML = `<p>¡Armaste ${esc(P.z)}!</p><button class="cta" id="pzAgain">Armarlo otra vez</button>`;
+    happy(); confetti(); speak('¡Felicitaciones! Armaste todo el mapa de ' + P.z + '.');
+    return;
+  }
+  const c = BY[left[0]]; P.cur = c;
+  const src = $('pzMap').querySelector(`.fg path[data-id="${c.id}"]`);
+  let shape = '';
+  try { const bb = src.getBBox(); const pad = 4; shape = `<svg class="shape" viewBox="${bb.x - pad} ${bb.y - pad} ${bb.width + pad*2} ${bb.height + pad*2}"><path d="${src.getAttribute('d')}" fill="${colorOf(c.id)}" stroke="#fff" stroke-width="${Math.max(bb.width, bb.height) / 60}"/></svg>`; } catch(e){}
+  $('piece').innerHTML = shape + `<img src="${flag(c)}" alt=""><p>¿Dónde va ${esc(c.n)}?</p><button class="say" id="pzSay" aria-label="Repetir"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>`;
+  speak('¿Dónde va ' + c.n + '?');
+}
+$('pzZones').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) { speak(b.dataset.z); openPuzzle(b.dataset.z); } });
+$('piece').addEventListener('click', e => {
+  if (!PZ) return;
+  if (e.target.closest('#pzSay') && PZ.cur) speak('¿Dónde va ' + PZ.cur.n + '?');
+  if (e.target.closest('#pzAgain')) { S.puzzle[PZ.z] = []; save(); openPuzzle(PZ.z); }
+});
+$('pzMap').addEventListener('click', e => {
+  const el = e.target.closest('[data-id]'); const P = PZ;
+  if (!el || !P || P.locked || !P.cur) return;
+  const id = el.dataset.id, c = P.cur;
+  if (id === c.id) {
+    P.locked = true; P.done.add(id); S.puzzle[P.z] = [...P.done]; S.got[id] = 1; save();
+    paint($('pzMap'), x => P.done.has(x)); happy();
+    speak(cheer() + ' Ahí va ' + c.n + '.').then(() => wait(500)).then(() => { if (PZ === P) nextPiece(); });
+  } else {
+    oops(); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 900);
+    speak('Ese es ' + BY[id].n + '. Busca ' + c.n + '.');
+  }
+});
+
+/* álbum */
+let aCont = 'Todos';
+function openAlbum(){ hush(); G = null; show('album'); renderAlbum(); snap('album'); }
+function renderAlbum(){
+  $('aConts').innerHTML = CONTS.map(c => `<button class="chip" data-c="${c}" aria-pressed="${aCont===c}">${c}</button>`).join('');
+  const inZ = DATA.filter(c => aCont === 'Todos' || c.c === aCont);
+  const got = inZ.filter(c => S.got[c.id]).length;
+  $('aCount').textContent = 'Rescataste ' + got + ' de ' + inZ.length + ' países' + (aCont === 'Todos' ? '.' : ' de ' + aCont + '.') + (got ? '' : ' Juega para llenar el álbum.');
+  $('aMap').classList.toggle('hidden', aCont === 'Todos'); $('aZoom').classList.toggle('hidden', aCont === 'Todos');
+  if (aCont !== 'Todos') {
+    const z = aCont; $('aMap').innerHTML = '<p class="note" style="padding:20px">Cargando el mapa…</p>';
+    loadMap(z).then(svg => { if (aCont !== z) return; $('aMap').innerHTML = svg; $('aMap').style.setProperty('--z', 1); zoomOf.aMap = 1; paint($('aMap'), id => !!S.got[id]); }).catch(() => { $('aMap').innerHTML = '<p class="note" style="padding:20px">No pude cargar el mapa.</p>'; });
+  }
+  renderGrid();
+}
+function renderGrid(){
+  const inZ = DATA.filter(c => aCont === 'Todos' || c.c === aCont);
+  const q = norm($('find').value);
+  const list = inZ.filter(c => !q || norm(c.n).includes(q) || norm(c.en).includes(q)).sort((a, b) => a.l - b.l || a.n.localeCompare(b.n, 'es'));
+  $('albumGrid').innerHTML = list.map(c => `<button class="card${S.got[c.id] ? '' : ' off'}" data-id="${c.id}"><img src="${flag(c)}" alt="" loading="lazy">${esc(c.n)}</button>`).join('') || '<p>No encontré ese país.</p>';
+}
+$('aConts').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; aCont = b.dataset.c; renderAlbum(); });
+$('find').addEventListener('input', renderGrid);
+let open = null;
+function openSheet(id){
+  const c = BY[id]; if (!c) return; open = c;
+  $('sImg').src = flag(c); $('sImg').alt = 'Bandera de ' + c.n;
+  $('sName').textContent = c.n;
+  $('sCont').textContent = c.c + ' · nivel ' + c.l + (S.got[c.id] ? ' · rescatado' : '');
+  $('sCap').textContent = c.cap;
+  $('sPop').textContent = popText(c);
+  $('sArea').textContent = (c.a < 10 ? c.a.toLocaleString('es-CO') : fmt(c.a)) + ' km²';
+  $('sLang').textContent = langText(c);
+  $('sEn').textContent = c.en;
+  $('sFun').textContent = c.f;
+  const d = $('sheet'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  speak('Esta es la bandera de ' + c.n + '.');
+}
+$('albumGrid').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openSheet(b.dataset.id); });
+$('aMap').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openSheet(b.dataset.id); });
+$('sSay').addEventListener('click', () => {
+  const c = open; if (!c) return;
+  speak([[c.n + '. Está en ' + c.c + '. Su capital es ' + c.cap.replace(/\(.*\)/, '') + '. Allí hablan ' + langText(c) + '. En inglés se dice:', false], [c.en, true], [c.f, false]]);
+});
+document.querySelector('.facts').addEventListener('click', e => {
+  const b = e.target.closest('[data-say]'); const c = open; if (!b || !c) return;
+  const k = b.dataset.say;
+  if (k === 'cap') speak('La capital de ' + c.n + ' es ' + c.cap.replace(/\(.*\)/, '') + '.');
+  if (k === 'pop') speak('En ' + c.n + ' viven ' + popText(c) + '.');
+  if (k === 'area') speak(c.n + ' mide ' + (c.a < 10 ? c.a.toLocaleString('es-CO') : fmt(c.a)) + ' kilómetros cuadrados.');
+  if (k === 'lang') speak('En ' + c.n + ' hablan ' + langText(c) + '.');
+  if (k === 'en') speak([['En inglés, ' + c.n + ' se dice:', false], [c.en, true]]);
+  if (k === 'fun') speak(c.f);
+});
+$('sClose').addEventListener('click', () => { const d = $('sheet'); d.close ? d.close() : d.removeAttribute('open'); hush(); });
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sClose').click(); });
+
+/* ===== Apartados de aprendizaje: números, animales, colores y objetos ===== */
+// [emoji, nombre, artículo, sonido, come (carne/plantas/todo/''), vive (agua/tierra/''), vuela (si/no/'')]
+const ANIMALS = [
+  ['🐶','perro','el','guau guau','todo','tierra','no'],
+  ['🐱','gato','el','miau','carne','tierra','no'],
+  ['🐮','vaca','la','muuu','plantas','tierra','no'],
+  ['🐴','caballo','el','hiiii','plantas','tierra','no'],
+  ['🐷','cerdo','el','oinc oinc','todo','tierra','no'],
+  ['🐑','oveja','la','beee','plantas','tierra','no'],
+  ['🐓','gallo','el','quiquiriquí','todo','tierra',''],
+  ['🐤','pollito','el','pío pío','todo','tierra',''],
+  ['🦆','pato','el','cuac cuac','todo','','si'],
+  ['🐸','rana','la','croac croac','','','no'],
+  ['🦁','león','el','grrr','carne','tierra','no'],
+  ['🐯','tigre','el','','carne','tierra','no'],
+  ['🐺','lobo','el','auuuu','carne','tierra','no'],
+  ['🦉','búho','el','uu uu','carne','tierra','si'],
+  ['🐝','abeja','la','bzzz','plantas','tierra','si'],
+  ['🐵','mono','el','uh uh ah ah','todo','tierra','no'],
+  ['🐘','elefante','el','','plantas','tierra','no'],
+  ['🦒','jirafa','la','','plantas','tierra','no'],
+  ['🦓','cebra','la','','plantas','tierra','no'],
+  ['🐰','conejo','el','','plantas','tierra','no'],
+  ['🐫','camello','el','','plantas','tierra','no'],
+  ['🐨','koala','el','','plantas','tierra','no'],
+  ['🦛','hipopótamo','el','','plantas','','no'],
+  ['🐻','oso','el','','todo','tierra','no'],
+  ['🦈','tiburón','el','','carne','agua','no'],
+  ['🐊','cocodrilo','el','','carne','','no'],
+  ['🐟','pez','el','','','agua','no'],
+  ['🐳','ballena','la','','','agua','no'],
+  ['🐙','pulpo','el','','','agua','no'],
+  ['🐬','delfín','el','','','agua','no'],
+  ['🦅','águila','el','','carne','tierra','si'],
+  ['🦜','loro','el','','plantas','tierra','si'],
+  ['🦋','mariposa','la','','','tierra','si'],
+  ['🦇','murciélago','el','','','tierra','si'],
+  ['🐧','pingüino','el','','','','no'],
+  ['🐍','serpiente','la','','carne','tierra','no'],
+  ['🐢','tortuga','la','','','','no']
+].map(([e, n, a, s, d, w, f]) => ({id: 'a-' + n, e, n, a, s, d, w, f, c: 'animal'}));
+const AN_LEVEL = {fácil: ['perro','gato','vaca','caballo','cerdo','oveja','gallo','pollito','pato','rana','león','mono','elefante','pez','conejo','abeja']};
+
+const CATS = {
+  frutas: {one: 'una fruta', many: 'frutas', not: 'no es una fruta', items: [['🍎','manzana','la'],['🍌','banano','el'],['🍇','uvas','las'],['🍓','fresa','la'],['🍉','sandía','la'],['🍍','piña','la'],['🍊','naranja','la'],['🍐','pera','la'],['🍒','cerezas','las'],['🥭','mango','el']]},
+  verduras: {one: 'una verdura', many: 'verduras', not: 'no es una verdura', items: [['🥕','zanahoria','la'],['🥦','brócoli','el'],['🌽','mazorca','la'],['🥔','papa','la'],['🥒','pepino','el'],['🧅','cebolla','la'],['🥬','lechuga','la']]},
+  ropa: {one: 'ropa', many: 'ropa', not: 'no es ropa', items: [['👕','camiseta','la'],['👖','pantalón','el'],['👗','vestido','el'],['👟','zapato','el'],['🧢','gorra','la'],['🧦','medias','las'],['🧥','chaqueta','la']]},
+  juguetes: {one: 'un juguete', many: 'juguetes', not: 'no es un juguete', items: [['🧸','osito de peluche','el'],['⚽','balón','el'],['🪁','cometa','la'],['🧩','rompecabezas','el'],['🪀','yoyó','el'],['🎈','globo','el'],['🪅','piñata','la']]},
+  transportes: {one: 'un transporte', many: 'transportes', not: 'no es un transporte', items: [['🚗','carro','el'],['🚌','bus','el'],['✈️','avión','el'],['🚢','barco','el'],['🚲','bicicleta','la'],['🚂','tren','el'],['🏍️','moto','la'],['🚁','helicóptero','el'],['🚀','cohete','el']]}
+};
+const OBJECTS = Object.entries(CATS).flatMap(([cat, v]) => v.items.map(([e, n, a]) => ({id: 'o-' + n, e, n, a, c: cat})));
+
+const COLORS = [
+  {id:'rojo', n:'rojo', hex:'#e53935'}, {id:'azul', n:'azul', hex:'#1e66e5'}, {id:'amarillo', n:'amarillo', hex:'#ffd600'},
+  {id:'verde', n:'verde', hex:'#2e9d3f'}, {id:'naranja', n:'naranja', hex:'#fb8c00'}, {id:'morado', n:'morado', hex:'#8e44ad'},
+  {id:'rosado', n:'rosado', hex:'#ff7eb6'}, {id:'cafe', n:'café', hex:'#8d5524'}, {id:'negro', n:'negro', hex:'#212121'},
+  {id:'blanco', n:'blanco', hex:'#ffffff'}, {id:'gris', n:'gris', hex:'#9e9e9e'}
+];
+const CBY = Object.fromEntries(COLORS.map(c => [c.id, c]));
+// [emoji, nombre con artículo, color]
+const COLORED = [['🍎','la manzana','rojo'],['🍓','la fresa','rojo'],['🚒','el carro de bomberos','rojo'],['🍌','el banano','amarillo'],['🌻','el girasol','amarillo'],['🐥','el pollito','amarillo'],
+  ['🥦','el brócoli','verde'],['🐸','la rana','verde'],['🍀','el trébol','verde'],['🍊','la naranja','naranja'],['🥕','la zanahoria','naranja'],['🎃','la calabaza','naranja'],
+  ['🍇','las uvas','morado'],['🍆','la berenjena','morado'],['🐷','el cerdito','rosado'],['🌸','la flor','rosado'],['🐻','el oso','cafe'],['🍫','el chocolate','cafe'],
+  ['🫐','los arándanos','azul'],['💙','el corazón','azul'],['🥛','la leche','blanco'],['🐘','el elefante','gris']];
+const MIX = [['rojo','amarillo','naranja'],['azul','amarillo','verde'],['rojo','azul','morado'],['rojo','blanco','rosado'],['negro','blanco','gris']];
+const COUNTERS = ['🍎','🎈','⭐','🐟','🦋','🍓','🐥','🚗','⚽','🌸'];
+
+const SECTIONS = {
+  numeros: {t:'Números', s:'Contar, sumar y restar', color:'var(--sun)', ink:'#3a2a00', e:'🔢',
+    games: [['contar','Cuenta','Toca cada cosa y cuenta'],['numero','¿Dónde está el número?','Escucha y toca el número'],['sumar','Suma','Junta y cuenta'],['restar','Resta','¿Cuántos quedan?']],
+    levels: [['fácil','Hasta 5'],['medio','Hasta 10'],['difícil','Hasta 20']]},
+  animales: {t:'Animales', s:'Nombres, sonidos y qué comen', color:'var(--leaf)', e:'🦁',
+    games: [['donde','¿Dónde está?','Escucha y toca el animal'],['sonido','¿Quién hace este sonido?','Muuu, guau, miau'],['come','¿Qué come?','Carne o plantas'],['vive','¿Vuela o nada?','En el aire o en el agua'],['conoce','Conoce los animales','Toca uno para oírlo']],
+    levels: [['fácil','Los de la granja'],['difícil','Todos']]},
+  colores: {t:'Colores', s:'Nombres de colores y mezclas', color:'var(--coral)', e:'🎨',
+    games: [['donde','¿Dónde está el color?','Escucha y toca el color'],['dequé','¿De qué color es?','La manzana es…'],['mezcla','Mezcla colores','Azul y amarillo hacen…']],
+    levels: [['fácil','6 colores'],['difícil','11 colores']]},
+  objetos: {t:'Cosas', s:'Frutas, ropa, juguetes y más', color:'var(--grape)', e:'🧸',
+    games: [['donde','¿Dónde está?','Escucha y toca'],['cual','¿Cuál es una fruta?','Encuentra el tipo de cosa'],['nova','¿Cuál no va?','Una no es del grupo'],['conoce','Conoce las cosas','Toca una para oírla']],
+    levels: [['fácil','Fácil'],['difícil','Difícil']]}
+};
+const isPl = o => o.a === 'los' || o.a === 'las';
+const isA = (o, cat) => (isPl(o) ? 'son ' + CATS[cat].many : 'es ' + CATS[cat].one);
+const notA = (o, cat) => (isPl(o) ? 'no son ' + CATS[cat].many : CATS[cat].not);
+const kLevel = sec => (S.klevel && S.klevel[sec]) || SECTIONS[sec].levels[0][0];
+const art = (o) => o.a + ' ' + o.n;
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const pickN = (list, n, not = []) => shuffle(list.filter(x => !not.includes(x))).slice(0, n);
+const tile = (id, inner, label) => `<button class="opt ktile" data-k="${id}" aria-label="${esc(label)}">${inner}</button>`;
+const emo = e => `<span class="emo">${e}</span>`;
+function numOpts(ans, max){
+  const s = new Set([ans]);
+  let tries = 0;
+  while (s.size < 4 && tries++ < 50) { const v = ans + Math.floor(Math.random() * 7) - 3; if (v >= 0 && v <= Math.max(max, 4) + 2) s.add(v); }
+  for (let v = 0; s.size < 4; v++) s.add(v);
+  return shuffle([...s]);
+}
+const numMax = sec => ({fácil:5, medio:10, difícil:20})[kLevel(sec)];
+function animalPool(){ return kLevel('animales') === 'fácil' ? ANIMALS.filter(a => AN_LEVEL.fácil.includes(a.n)) : ANIMALS; }
+function colorPool(){ return kLevel('colores') === 'fácil' ? COLORS.filter(c => ['rojo','azul','amarillo','verde','naranja','morado'].includes(c.id)) : COLORS; }
+const swatch = c => `<span class="sw" style="background:${c.hex}"></span>`;
+
+// Cada generador devuelve {q, html, ok, labels, line, intro}
+const GEN = {
+  'numeros:contar'(){
+    const max = numMax('numeros'), n = 1 + Math.floor(Math.random() * max), e = COUNTERS[Math.floor(Math.random() * COUNTERS.length)];
+    const opts = numOpts(n, max);
+    return {q: '¿Cuántos hay? Toca cada uno para contar.', count: true,
+      html: `<div class="items">${Array.from({length: n}, (_, i) => `<button class="item" data-ct="${i}">${e}</button>`).join('')}</div><div class="grid nums">${opts.map(v => tile('n' + v, `<span class="num">${v}</span>`, String(v))).join('')}</div>`,
+      ok: 'n' + n, labels: Object.fromEntries(opts.map(v => ['n' + v, String(v)])), line: '¡Muy bien! Hay ' + n + '.'};
+  },
+  'numeros:numero'(){
+    const max = numMax('numeros'), n = Math.floor(Math.random() * (max + 1)), opts = numOpts(n, max);
+    return {q: '¿Dónde está el número ' + n + '?', html: `<div class="grid nums">${opts.map(v => tile('n' + v, `<span class="num">${v}</span>`, String(v))).join('')}</div>`,
+      ok: 'n' + n, labels: Object.fromEntries(opts.map(v => ['n' + v, 'el ' + v])), line: '¡Muy bien! Ese es el ' + n + '.'};
+  },
+  'numeros:sumar'(){
+    const max = numMax('numeros'), t = 2 + Math.floor(Math.random() * (max - 1)), a = 1 + Math.floor(Math.random() * (t - 1)), b = t - a;
+    const e = COUNTERS[Math.floor(Math.random() * COUNTERS.length)], opts = numOpts(t, max);
+    const row = k => `<span class="grp">${Array.from({length: k}, () => e).join('')}</span>`;
+    return {q: a + ' y ' + b + ', ¿cuántos son?', html: `<div class="sum">${row(a)}<b>+</b>${row(b)}<b>=</b><b>?</b></div><div class="grid nums">${opts.map(v => tile('n' + v, `<span class="num">${v}</span>`, String(v))).join('')}</div>`,
+      ok: 'n' + t, labels: Object.fromEntries(opts.map(v => ['n' + v, String(v)])), line: '¡Muy bien! ' + a + ' más ' + b + ' son ' + t + '.'};
+  },
+  'numeros:restar'(){
+    const max = numMax('numeros'), t = 2 + Math.floor(Math.random() * (max - 1)), k = 1 + Math.floor(Math.random() * (t - 1)), r = t - k;
+    const opts = numOpts(r, max);
+    return {q: 'Tienes ' + t + ' globos y se vuelan ' + k + '. ¿Cuántos quedan?', html: `<div class="items">${Array.from({length: t}, (_, i) => `<span class="item${i >= r ? ' gone' : ''}">🎈</span>`).join('')}</div><div class="grid nums">${opts.map(v => tile('n' + v, `<span class="num">${v}</span>`, String(v))).join('')}</div>`,
+      ok: 'n' + r, labels: Object.fromEntries(opts.map(v => ['n' + v, String(v)])), line: '¡Muy bien! ' + t + ' menos ' + k + ' son ' + r + '.'};
+  },
+  'animales:donde'(){
+    const opts = pickN(animalPool(), 4), a = opts[0];
+    return {q: '¿Dónde está ' + art(a) + '?', ...tiles(opts), ok: a.id, line: cheer() + ' Es ' + art(a) + (a.s ? ', y hace ' + a.s + '.' : '.')};
+  },
+  'animales:sonido'(){
+    const withS = animalPool().filter(a => a.s), a = pickN(withS, 1)[0], opts = shuffle([a, ...pickN(animalPool().filter(x => x.s !== a.s), 3, [a])]);
+    return {q: '¿Quién hace ' + a.s + '?', ...tiles(opts), ok: a.id, line: cheer() + ' ' + cap(art(a)) + ' hace ' + a.s + '.'};
+  },
+  'animales:come'(){
+    const meat = Math.random() < .5, okList = ANIMALS.filter(a => a.d === (meat ? 'carne' : 'plantas')), bad = ANIMALS.filter(a => a.d === (meat ? 'plantas' : 'carne'));
+    const a = pickN(okList, 1)[0], opts = shuffle([a, ...pickN(bad, 3)]);
+    return {q: meat ? '¿Cuál de estos animales come carne?' : '¿Cuál de estos animales come plantas?', ...tiles(opts), ok: a.id,
+      line: cheer() + ' ' + cap(art(a)) + (meat ? ' come carne.' : ' come plantas.'), wrong: o => cap(art(o)) + (o.d === 'carne' ? ' come carne.' : ' come plantas.') + ' ¡Intenta otra vez!'};
+  },
+  'animales:vive'(){
+    const fly = Math.random() < .5;
+    const okList = ANIMALS.filter(a => fly ? a.f === 'si' : a.w === 'agua');
+    const bad = ANIMALS.filter(a => fly ? a.f === 'no' && a.w !== 'agua' : a.w === 'tierra' && a.f !== 'si');
+    const a = pickN(okList, 1)[0], opts = shuffle([a, ...pickN(bad, 3)]);
+    return {q: fly ? '¿Cuál de estos animales vuela?' : '¿Cuál de estos animales vive en el agua?', ...tiles(opts), ok: a.id,
+      line: cheer() + ' ' + cap(art(a)) + (fly ? ' vuela.' : ' vive en el agua.'), wrong: o => cap(art(o)) + (fly ? ' no vuela.' : ' no vive en el agua.') + ' ¡Intenta otra vez!'};
+  },
+  'colores:donde'(){
+    const opts = pickN(colorPool(), 4), c = opts[0];
+    return {q: '¿Dónde está el color ' + c.n + '?', html: `<div class="grid">${opts.map(o => tile('c-' + o.id, swatch(o), o.n)).join('')}</div>`, ok: 'c-' + c.id,
+      labels: Object.fromEntries(opts.map(o => ['c-' + o.id, 'el ' + o.n])), line: cheer() + ' Ese es el ' + c.n + '.'};
+  },
+  'colores:dequé'(){
+    const pool = colorPool().map(c => c.id), items = COLORED.filter(x => pool.includes(x[2]));
+    const [e, n, col] = items[Math.floor(Math.random() * items.length)], opts = shuffle([CBY[col], ...pickN(colorPool(), 3, [CBY[col]])]);
+    const pl = /^(los|las) /.test(n);
+    return {q: '¿De qué color ' + (pl ? 'son ' : 'es ') + n + '?', html: `<div class="big kbig">${emo(e)}</div><div class="grid">${opts.map(o => tile('c-' + o.id, swatch(o), o.n)).join('')}</div>`,
+      ok: 'c-' + col, labels: Object.fromEntries(opts.map(o => ['c-' + o.id, 'el ' + o.n])), line: cheer() + ' ' + cap(n) + (pl ? ' son' : ' es') + ' de color ' + CBY[col].n + '.'};
+  },
+  'colores:mezcla'(){
+    const [a, b, r] = MIX[Math.floor(Math.random() * MIX.length)], opts = shuffle([CBY[r], ...pickN(COLORS, 3, [CBY[r], CBY[a], CBY[b]])]);
+    return {q: 'Si mezclas ' + CBY[a].n + ' y ' + CBY[b].n + ', ¿qué color sale?', html: `<div class="sum">${swatch(CBY[a])}<b>+</b>${swatch(CBY[b])}<b>=</b><b>?</b></div><div class="grid">${opts.map(o => tile('c-' + o.id, swatch(o), o.n)).join('')}</div>`,
+      ok: 'c-' + r, labels: Object.fromEntries(opts.map(o => ['c-' + o.id, 'el ' + o.n])), line: cheer() + ' ' + cap(CBY[a].n) + ' y ' + CBY[b].n + ' hacen ' + CBY[r].n + '.'};
+  },
+  'objetos:donde'(){
+    const opts = pickN(OBJECTS, 4), o = opts[0];
+    return {q: '¿Dónde está ' + art(o) + '?', ...tiles(opts), ok: o.id, line: cheer() + ' Es ' + art(o) + '.'};
+  },
+  'objetos:cual'(){
+    const cat = shuffle(Object.keys(CATS))[0], o = pickN(OBJECTS.filter(x => x.c === cat), 1)[0], opts = shuffle([o, ...pickN(OBJECTS.filter(x => x.c !== cat), 3)]);
+    return {q: '¿Cuál es ' + CATS[cat].one + '?', ...tiles(opts), ok: o.id, line: cheer() + ' ' + cap(art(o)) + ' ' + isA(o, cat) + '.', wrong: x => cap(art(x)) + ' ' + notA(x, cat) + '. ¡Intenta otra vez!'};
+  },
+  'objetos:nova'(){
+    const cat = shuffle(Object.keys(CATS))[0], same = pickN(OBJECTS.filter(x => x.c === cat), 3), o = pickN(OBJECTS.filter(x => x.c !== cat), 1)[0], opts = shuffle([o, ...same]);
+    return {q: '¿Cuál ' + CATS[cat].not + '?', ...tiles(opts), ok: o.id, line: cheer() + ' ' + cap(art(o)) + ' ' + notA(o, cat) + '.', wrong: x => cap(art(x)) + ' sí ' + isA(x, cat) + '. ¡Intenta otra vez!'};
+  }
+};
+function tiles(opts){
+  return {html: `<div class="grid">${opts.map(o => tile(o.id, emo(o.e), o.n)).join('')}</div>`, labels: Object.fromEntries(opts.map(o => [o.id, art(o)]))};
+}
+
+/* pantalla de cada apartado */
+let curSec = null;
+let newpOpen = false, editing = false, newAv = AVS[0];
+function renderProfiles(){
+  const p = me(); $('who').textContent = p.av + ' ' + p.name;
+  $('profiles').innerHTML = S.profiles.map(x => `<button class="prof" data-pf="${x.id}" aria-pressed="${x.id === S.cur}"><span class="emo">${x.av}</span><b>${esc(x.name)}</b><small>${x.id === S.cur ? 'jugando' : 'tocar para jugar'}</small>${editing && S.profiles.length > 1 ? `<span class="del" data-del="${x.id}" role="button" aria-label="Borrar a ${esc(x.name)}">×</span>` : ''}</button>`).join('')
+    + (S.profiles.length < 8 ? `<button class="prof add" id="addProf"><span class="emo">➕</span>Nuevo</button>` : '')
+    + (S.profiles.length > 1 ? `<button class="prof add" id="editProf">${editing ? 'Listo' : 'Borrar perfiles'}</button>` : '');
+  $('newp').classList.toggle('hidden', !newpOpen);
+  $('avs').innerHTML = AVS.map(a => `<button type="button" class="chip" data-av="${a}" aria-pressed="${a === newAv}">${a}</button>`).join('');
+}
+$('profiles').addEventListener('click', e => {
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    const p = S.profiles.find(x => x.id === del.dataset.del); if (!p) return;
+    if (del.dataset.sure) { S.profiles = S.profiles.filter(x => x.id !== p.id); if (S.cur === p.id) { S.cur = S.profiles[0].id; loadProg(me()); } save(); renderHub(); return speak('Borré el perfil de ' + p.name + '.'); }
+    del.dataset.sure = 1; del.textContent = '¿Sí?'; del.style.width = '52px'; return speak('¿Borro el perfil de ' + p.name + '? Toca otra vez para borrarlo.');
+  }
+  if (e.target.closest('#addProf')) { newpOpen = true; newAv = AVS[S.profiles.length % AVS.length]; renderProfiles(); $('pname').focus(); return speak('¿Cómo te llamas?'); }
+  if (e.target.closest('#editProf')) { editing = !editing; return renderProfiles(); }
+  const b = e.target.closest('[data-pf]'); if (!b || editing) return;
+  switchProfile(b.dataset.pf); renderHub(); speak('¡Hola, ' + me().name + '! Vamos a jugar.');
+});
+$('avs').addEventListener('click', e => { const b = e.target.closest('[data-av]'); if (!b) return; newAv = b.dataset.av; renderProfiles(); });
+$('newpX').addEventListener('click', () => { newpOpen = false; renderProfiles(); });
+$('newp').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('pname').value.trim().slice(0, 18); if (!n) return speak('Escribe un nombre o apodo.');
+  const p = {id: 'p' + Date.now().toString(36), name: n, av: newAv, duel: true, prog: {level: 1}};
+  save(); S.profiles.push(p); S.cur = p.id; loadProg(p); save();
+  $('pname').value = ''; newpOpen = false; renderHub(); speak('¡Hola, ' + n + '! Ya tienes tu perfil.');
+});
+function renderHub(){
+  renderProfiles();
+  $('hubGrid').innerHTML = [['paises','Países','Banderas, mapas e inglés','var(--sky)','#fff','🌎'], ...Object.entries(SECTIONS).map(([k, v]) => [k, v.t, v.s, v.color, v.ink || '#fff', v.e])]
+    .map(([k, t, s, bg, ink, e]) => `<button class="hubtile" data-sec="${k}" style="background:${bg};color:${ink}"><span class="emo">${e}</span><b>${t}</b><span>${s}</span></button>`).join('');
+  $('total').textContent = totalStars();
+}
+function openSection(sec){
+  hush(); G = null; PZ = null; curSec = sec;
+  if (sec === 'paises') { curSec = null; renderStart(); show('start'); snap(); return; }
+  const v = SECTIONS[sec];
+  $('sectT').textContent = v.t;
+  $('kLevels').innerHTML = v.levels.map(([id, s]) => `<button class="chip" data-kl="${id}" aria-pressed="${kLevel(sec) === id}">${cap(id)} <small>${s}</small></button>`).join('');
+  $('kGames').innerHTML = v.games.map(([id, t, s]) => `<button class="mode" data-kg="${id}"><span class="dot" style="background:${v.color};color:${v.ink || '#fff'}"><span class="emo sm">${v.e}</span></span><div><b>${t}</b><span>${s}${S.stars['k-' + sec + ':' + id] ? ' · ' + S.stars['k-' + sec + ':' + id] + '★' : ''}</span></div></button>`).join('');
+  $('kKnow').classList.add('hidden');
+  show('sect'); snap();
+}
+$('hubGrid').addEventListener('click', e => { const b = e.target.closest('[data-sec]'); if (!b) return; tone([[660,.08]]); speak(b.querySelector('b').textContent); openSection(b.dataset.sec); });
+$('kLevels').addEventListener('click', e => { const b = e.target.closest('[data-kl]'); if (!b) return; S.klevel = S.klevel || {}; S.klevel[curSec] = b.dataset.kl; save(); openSection(curSec); speak(cap(b.dataset.kl)); });
+$('kGames').addEventListener('click', e => {
+  const b = e.target.closest('[data-kg]'); if (!b) return; tone([[660,.08]]);
+  if (b.dataset.kg === 'conoce') return openKnow(curSec);
+  startKids(curSec, b.dataset.kg);
+});
+function openKnow(sec){
+  const list = sec === 'animales' ? animalPool() : OBJECTS;
+  $('kKnow').classList.remove('hidden');
+  $('kKnow').innerHTML = list.map(o => `<button class="card kcard" data-kn="${o.id}">${emo(o.e)}<span>${esc(cap(o.n))}</span></button>`).join('');
+  $('kKnow').scrollIntoView({behavior: 'smooth', block: 'start'});
+  speak(sec === 'animales' ? 'Toca un animal para oír su nombre.' : 'Toca una cosa para oír su nombre.');
+}
+$('kKnow').addEventListener('click', e => {
+  const b = e.target.closest('[data-kn]'); if (!b) return;
+  const o = [...ANIMALS, ...OBJECTS].find(x => x.id === b.dataset.kn);
+  let line = cap(art(o)) + '.';
+  if (o.c === 'animal') {
+    if (o.s) line += ' Hace ' + o.s + '.';
+    if (o.d) line += ' Come ' + (o.d === 'todo' ? 'de todo' : o.d) + '.';
+    if (o.f === 'si') line += ' Puede volar.'; else if (o.w === 'agua') line += ' Vive en el agua.';
+  } else line += ' ' + cap(isA(o, o.c)) + '.';
+  b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 400);
+  speak(line);
+});
+
+/* motor de los mini juegos */
+function startKids(sec, game){
+  hush();
+  G = {mode: 'kids', sec, game, gen: GEN[sec + ':' + game], turns: Array(ROUND).fill(0), i: 0, right: 0, pts: []};
+  show('game'); kidsAsk();
+}
+function kidsAsk(){
+  const q = G.gen(); G.k = q; G.misses = 0; G.locked = false; G.counted = 0;
+  $('progBar').style.width = (G.i / G.turns.length * 100) + '%';
+  $('heard').textContent = ''; $('turn').classList.add('hidden'); $('mic').classList.add('hidden');
+  $('q').textContent = q.q; $('board').innerHTML = q.html;
+  speak(q.q); snap();
+}
+function kidsClick(e){
+  const ct = e.target.closest('[data-ct]');
+  if (ct) { if (ct.classList.contains('on') || G.locked) return; G.counted++; ct.classList.add('on'); ct.dataset.n = G.counted; tone([[440 + G.counted * 30, .08]]); return speak(String(G.counted)); }
+  const b = e.target.closest('[data-k]'); if (!b || G.locked || b.classList.contains('no')) return;
+  const q = G.k, id = b.dataset.k;
+  if (id === q.ok) {
+    G.locked = true; b.classList.add('ok'); if (!G.misses) G.right++;
+    happy(); confetti();
+    const n = id.startsWith('n') ? +id.slice(1) : null;
+    showWord(b.innerHTML, n !== null ? String(n) : cap((q.labels[id] || '').replace(/^(el|la|los|las) /, '')), n !== null ? NUMW[n] || '' : '');
+    const g = G; speak(q.line).then(() => wait(700)).then(() => { hideWord(); if (G === g && G.locked) next(); });
+  } else {
+    G.misses++; b.classList.add('no'); oops();
+    const o = [...ANIMALS, ...OBJECTS].find(x => x.id === id);
+    speak(q.wrong && o ? q.wrong(o) : 'Ese es ' + (q.labels[id] || '') + '. ¡Intenta otra vez!');
+  }
+}
+
+
+/* si la página se recarga, vuelve a donde estaba */
+function snap(view){
+  const h = window.claude && window.claude.hot; if (!h) return;
+  h.snapshot(() => ({view: view || (PZ ? 'puzzle' : !$('album').classList.contains('hidden') ? 'album' : curSec ? 'sect' : !$('start').classList.contains('hidden') ? 'start' : 'hub'), sec: curSec, zone: PZ ? PZ.z : null, level: S.level, cont: S.cont}));
+}
+function start(d){
+  if (d && d.level) { S.level = d.level; S.cont = d.cont || S.cont; }
+  heroFlags(); renderStart(); renderHub();
+  if (d && d.view === 'album') openAlbum();
+  else if (d && d.view === 'puzzle' && d.zone) openPuzzle(d.zone);
+  else if (d && d.view === 'sect' && d.sec && SECTIONS[d.sec]) openSection(d.sec);
+  else if (d && d.view === 'start') show('start');
+  else show('hub');
+}
+window.claude && window.claude.hot && window.claude.hot.ready ? window.claude.hot.ready(start) : start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+}
+</script>
+</body>
+</html>
