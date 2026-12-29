@@ -607,6 +607,16 @@ img.ink.cut{object-fit:contain;transform:scale(1.15)}
 @media(prefers-reduced-motion:reduce){.avt.pop,.sndcard img{animation:none}}
 .meav .emo{font-size:52px;line-height:1}
 .prof .emo{display:block}
+.lumiw{position:relative;display:inline-block;flex:none;line-height:0;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+.hello .lumiw img{animation:none}
+.lumiw .lid{position:absolute;width:13.6%;height:9.8%;border-radius:50%;background:#f0b84a;box-shadow:inset 0 -2px 0 #c98a2a;transform:scaleY(0);transform-origin:50% 0;animation:blink 4.6s infinite;pointer-events:none}
+.lumiw .lid.l{left:19.2%;top:16.6%}.lumiw .lid.r{left:59.1%;top:16.6%;animation-delay:.04s}
+.lumiw.wink .lid{animation:blink1 .28s 1}
+.lumiw.paused,.lumiw.paused .lid,.lumi-walker.idle.paused{animation-play-state:paused}
+.cheer{will-change:transform}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+@keyframes blink1{0%,100%{transform:scaleY(0)}50%{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.lumiw,.lumiw .lid,.lumiw.wink .lid{animation:none!important}}
 
 </style>
 </head>
@@ -3077,6 +3087,22 @@ setTimeout(() => { if (!sndOk() && !(window.claude && window.claude.hot && windo
 /* carga y guardado con las lecciones */
 function loadProg(p){ loadProg0(p); S.done = (p.prog && p.prog.done) || null; S._snap = Object.assign({}, S.stars); }
 function save(){ trackDone(); save0(); }
+
+/* --- Lumi dibujada animada en el saludo: respira, parpadea y salta al tocarla --- */
+(function(){
+  const im = $('helloImg'); if (!im || im.parentElement.classList.contains('lumiw')) return;
+  const w = document.createElement('span'); w.className = 'lumiw';
+  im.parentElement.insertBefore(w, im); w.appendChild(im);
+  w.insertAdjacentHTML('beforeend', '<i class="lid l" aria-hidden="true"></i><i class="lid r" aria-hidden="true"></i>');
+  /* se detiene cuando no está en pantalla o la app está oculta */
+  const set = on => w.classList.toggle('paused', !on);
+  let vis = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; set(vis && !document.hidden); }).observe(w);
+  document.addEventListener('visibilitychange', () => set(vis && !document.hidden));
+  im.addEventListener('click', () => { w.classList.remove('wink'); void w.offsetWidth; w.classList.add('wink'); });
+  /* el salto mueve a Lumi con sus párpados */
+  const _hop = hop; hop = el => _hop(el === im ? w : el);
+})();
 
 /* ===== dibujos a tinta en lugar de emojis ===== */
 const INK = '#3b2f5c';
