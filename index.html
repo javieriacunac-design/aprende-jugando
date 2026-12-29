@@ -534,6 +534,80 @@ img.ink.cut{object-fit:contain;transform:scale(1.15)}
 .ktile .emo .ink,.kbig .emo .ink{filter:drop-shadow(0 3px 0 rgba(59,47,92,.12))}
 .ktile .emo .ink,.kbig .emo .ink,.word .pic .emo .ink{width:1.2em;height:1.2em}
 
+/* ===== v9: personaje, lecciones, edad y sonido ===== */
+.avt{--s:58px;position:relative;display:inline-grid;place-items:center;width:var(--s);height:var(--s);flex:none;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2.5px var(--plum),inset 0 -6px 0 rgba(59,47,92,.12);vertical-align:middle}
+.avt img{width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 2px 0 rgba(59,47,92,.25))}
+.avt .hat{position:absolute;left:50%;top:-30%;width:64%;transform:translateX(-50%) rotate(-6deg);pointer-events:none}
+.avt .hat svg{display:block;width:100%;height:auto}
+.avt.sm{--s:30px;box-shadow:0 0 0 2px var(--plum)}
+.avt.lg{--s:78px}
+.avt.xl{--s:128px}
+.prof .avt{--s:64px;margin-top:6px}
+.avt.pop{animation:avpop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes avpop{0%{transform:scale(.8)}100%{transform:none}}
+#who{display:inline-flex;align-items:center;gap:6px}
+
+.flab{font-family:var(--hand);font-weight:800;margin:12px 0 6px}
+.pjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));grid-auto-rows:86px;gap:10px;margin:6px 0 4px}
+.pjb{height:100%;min-height:0;border:0;border-radius:var(--r2);background:var(--card);box-shadow:var(--edge),0 4px 0 var(--plum);padding:4px;overflow:hidden}
+.pjb img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.pjb[aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 4px var(--plum),0 4px 0 var(--plum)}
+.newp .pjs{max-height:290px;overflow-y:auto;padding:6px 4px 10px}
+
+.lprog{display:block;height:12px;border-radius:99px;background:var(--paper2);box-shadow:inset 0 0 0 2px var(--plum);overflow:hidden;margin-top:8px}
+.lprog i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--sun));border-radius:99px;transition:width .6s}
+.lline{display:flex;flex-direction:column;gap:2px;margin:0 0 12px;font-weight:700;grid-column:1/-1}
+.lline .lprog{margin:0 0 4px}
+.station .lpb{display:block;width:70%;height:8px;margin:4px auto 0;border-radius:99px;background:color-mix(in srgb,var(--paper2) 80%,transparent);box-shadow:inset 0 0 0 1.5px var(--plum);overflow:hidden}
+.station .lpb i{display:block;height:100%;background:var(--leaf)}
+.station .lpn{display:block;font:700 12px/1.2 var(--body);color:var(--soft);margin-top:2px}
+.ldots{display:flex;gap:5px;margin-top:6px}
+.ldots i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--plum);background:transparent}
+.ldots i.on{background:var(--leaf)}
+.mode.later{opacity:.72}
+.bigl{grid-column:1/-1;color:var(--soft)}
+.donebadge{font:700 13px var(--body);background:var(--leaf);color:#fff;border-radius:99px;padding:2px 8px;vertical-align:middle}
+
+.hello{position:relative}
+.meav{margin-left:auto;align-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:4px;color:var(--ink);flex:none}
+.meav .mi{font:800 13px var(--hand)}
+.pins{display:flex;gap:3px}
+.pin{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;overflow:hidden;background:var(--card);box-shadow:0 0 0 2px var(--plum)}
+.pin img{width:100%;height:100%;object-fit:cover}
+.pin.gold{box-shadow:0 0 0 2px var(--plum),0 0 0 5px var(--sun)}
+.pin .emo{font-size:17px}
+.pin.big{width:58px;height:58px}
+.pin.big .emo{font-size:32px}
+.bdg .pin.big{margin:0 auto 4px}
+
+.agerow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;width:100%}
+.chip.sm{min-height:38px;padding:4px 12px}
+.colb i{display:inline-block;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 2px var(--plum);margin-right:6px;vertical-align:-3px}
+.hatb .hs{display:inline-block;width:34px;margin-right:6px;vertical-align:middle}
+.hatb .hs svg{width:100%;height:auto;display:block}
+
+.avhead{display:flex;align-items:center;gap:22px;padding:22px 10px 8px}
+.avhead b{display:block;font:800 26px var(--hand)}
+.avhead span{color:var(--soft)}
+.pinwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pw{text-align:center;padding:12px 8px;border-radius:var(--r1);background:var(--card);box-shadow:var(--edge),0 4px 0 var(--plum);opacity:.5;filter:grayscale(.85)}
+.pw.on{opacity:1;filter:none}
+.pw .pin{margin:0 auto 6px}
+.pw b{display:block;font:800 15px/1.15 var(--hand)}
+.pw small{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
+
+.sndck{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;background:rgba(30,22,48,.45)}
+.sndcard{width:min(440px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:var(--r1);box-shadow:var(--edge),0 8px 0 var(--plum),0 20px 60px rgba(0,0,0,.3);padding:18px 18px 22px;text-align:center}
+.sndcard img{width:120px;animation:breathe 3.2s ease-in-out infinite}
+.sndcard h2{margin:6px 0 4px}
+.sndcard .acts{justify-content:center}
+.tips{text-align:left;margin:12px 0 6px;padding-left:20px;line-height:1.35}
+.tips li{margin:6px 0}
+@media(max-width:520px){.meav .mi{display:none}.meav .avt.lg{--s:60px}.pins .pin{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.avt.pop,.sndcard img{animation:none}}
+.meav .emo{font-size:52px;line-height:1}
+.prof .emo{display:block}
+
 </style>
 </head>
 <body>
@@ -558,7 +632,7 @@ img.ink.cut{object-fit:contain;transform:scale(1.15)}
     <div class="profiles" id="profiles"></div>
     <form class="newp hidden" id="newp">
       <input id="pname" maxlength="18" placeholder="Nombre o apodo" aria-label="Nombre o apodo" autocomplete="off">
-      <div class="chips avs" id="avs"></div>
+      <p class="flab">Elige tu personaje</p><div class="pjs" id="avs"></div><p class="flab">¿Cuántos años tiene?</p><div class="chips" id="ages"></div>
       <div class="acts"><button class="cta ok" type="submit">Crear</button><button class="cta alt" type="button" id="newpX">Cancelar</button></div>
       <p class="note">Solo se pide un nombre o apodo. El progreso de cada uno se guarda solo en este celular.</p>
     </form>
@@ -733,6 +807,11 @@ THIS SOFTWARE.</pre></section>
 <section><h3>Privacidad</h3><p>Los nombres o apodos, el avance, los dibujos y el tiempo de juego se guardan solo en este aparato. La app no pide fotos, edades ni nombres completos, y no envía esa información a ningún lado.</p></section></div>
   </section>
 
+  <section id="avatar" class="hidden">
+    <div class="section-h"><button class="back" id="avBack">Inicio</button><h2>Mi personaje</h2></div>
+    <div id="avBox"></div>
+  </section>
+
   <section id="album" class="hidden">
     <div class="chips" id="aConts"></div>
     <p class="count" id="aCount"></p>
@@ -762,7 +841,7 @@ THIS SOFTWARE.</pre></section>
   Banderas: <a href="https://github.com/lipis/flag-icons">flag-icons</a> (licencia MIT). Mapas: Natural Earth por medio de <a href="https://github.com/topojson/world-atlas">world-atlas</a>. Población: Banco Mundial, estimaciones de 2024. Área: Banco Mundial (superficie total, 2022), y datos de <a href="https://github.com/mledoze/countries">mledoze/countries</a> donde el Banco Mundial da una cifra fuera de lo usual. Capitales, idiomas y nombres en inglés: mledoze/countries, revisados. Los datos curiosos están escritos para niños y simplificados. Incluye los 193 países de la ONU, Palestina y el Vaticano.
 </footer>
 
-<div class="conf" id="conf"></div><div class="wipe" id="wipe"></div><img class="cheer" id="cheer" alt="">
+<div class="conf" id="conf"></div><div class="wipe" id="wipe"></div><div class="sndck hidden" id="sndck" role="dialog" aria-label="Prueba de sonido"></div><img class="cheer" id="cheer" alt="">
 <div class="lock hidden" id="lock"><div><span class="emo">😴</span><h2>¡Hora de descansar!</h2><p id="lockWho"></p><p>Por hoy se acabó el tiempo de jugar. Mañana seguimos.</p><button class="cta alt" id="lockMore">Papá o mamá: 10 minutos más</button><button class="cta alt" id="lockCfg">Configuración</button></div></div>
 <dialog id="adult"><form class="sheet" id="adForm"><h3 style="font-size:24px" id="adQ"></h3><p class="note" id="adWhy"></p><input class="find" id="adIn" type="number" inputmode="numeric" aria-label="Respuesta" autocomplete="off"><p class="note" id="adMsg"></p><div class="acts"><button class="cta ok" type="submit">Entrar</button><button class="cta alt" type="button" id="adX">Cancelar</button></div></form></dialog>
 <div class="word hidden" id="word"><div><div class="pic" id="wPic"></div><b id="wTxt"></b><small id="wSub"></small></div></div>
@@ -797,7 +876,7 @@ const store = {
   set(v){ try { localStorage.setItem('banderas-v1', JSON.stringify(v)); } catch(e){} }
 };
 const AVS = ['🦊','🐼','🦁','🐰','🐯','🐨','🦄','🐸','🐵','🐧','🐢','🦋'];
-const PROG_KEYS = ['level','stars','seen','got','puzzle','klevel','paint','draws','artPic','stats','spent','stickers','badges','perfect','time','streak','tested','fill'];
+const PROG_KEYS = ['level','stars','seen','got','puzzle','klevel','paint','draws','artPic','stats','spent','stickers','badges','perfect','time','streak','tested','fill','done'];
 const saved = store.get();
 let profiles = saved.profiles;
 if (!Array.isArray(profiles) || !profiles.length) {
@@ -806,11 +885,11 @@ if (!Array.isArray(profiles) || !profiles.length) {
   profiles = old.map((p, i) => ({id: 'p' + i, name: String(p.name).slice(0, 18), av: AVS[i % AVS.length], duel: true, prog: i === 0 ? base : {level: p.level || 1}}));
 }
 const S = {music: saved.music == null ? 1 : saved.music, musicOff: !!saved.musicOff, autoLevel: saved.autoLevel !== false, limit: saved.limit || 0, cont: saved.cont || 'Todos', voice: saved.voice || 'device', vname: saved.vname || '', pitch: saved.pitch || 1.5, profiles, cur: saved.cur || profiles[0].id};
-function loadProg(p){ const g = p.prog || {}; S.level = g.level || 1; S.stars = g.stars || {}; S.seen = g.seen || {}; S.got = g.got || {}; S.puzzle = g.puzzle || {}; S.klevel = g.klevel || {}; S.paint = g.paint || {}; S.draws = g.draws || []; S.artPic = g.artPic || {}; S.stats = g.stats || {}; S.spent = g.spent || 0; S.stickers = g.stickers || []; S.badges = g.badges || {}; S.perfect = g.perfect || 0; S.time = g.time || null; S.streak = g.streak || {}; S.tested = g.tested || {}; S.fill = g.fill || {};
+function loadProg0(p){ const g = p.prog || {}; S.level = g.level || 1; S.stars = g.stars || {}; S.seen = g.seen || {}; S.got = g.got || {}; S.puzzle = g.puzzle || {}; S.klevel = g.klevel || {}; S.paint = g.paint || {}; S.draws = g.draws || []; S.artPic = g.artPic || {}; S.stats = g.stats || {}; S.spent = g.spent || 0; S.stickers = g.stickers || []; S.badges = g.badges || {}; S.perfect = g.perfect || 0; S.time = g.time || null; S.streak = g.streak || {}; S.tested = g.tested || {}; S.fill = g.fill || {};
   for (const k of Object.keys(S.seen)) { const id = k.replace(/^[qpe]/, ''); if (BY[id]) S.got[id] = 1; } }
 const me = () => S.profiles.find(p => p.id === S.cur) || S.profiles[0];
 loadProg(me()); S.cur = me().id;
-function save(){
+function save0(){
   const p = me(); p.prog = Object.fromEntries(PROG_KEYS.map(k => [k, S[k]]));
   store.set({music: S.music, musicOff: S.musicOff, autoLevel: S.autoLevel, limit: S.limit, cont: S.cont, voice: S.voice, vname: S.vname, pitch: S.pitch, profiles: S.profiles, cur: S.cur});
 }
@@ -976,7 +1055,7 @@ if (hasWS && 'onvoiceschanged' in speechSynthesis) speechSynthesis.addEventListe
 $('players').addEventListener('click', e => { const b = e.target.closest('[data-du]'); if (!b) return; const p = S.profiles.find(x => x.id === b.dataset.du); p.duel = !p.duel; save(); renderStart(); });
 function heroFlags(){ $('hero').innerHTML = shuffle(DATA.filter(c => c.l === 1)).slice(0, 3).map(c => `<img src="${flag(c)}" alt="Bandera de ${esc(c.n)}">`).join(''); }
 function show(id){
-  for (const s of ['hub','sect','start','game','end','album','puzzle','art','stats','prizes','cfg','free','cuentos','story','credits']) $(s).classList.toggle('hidden', s !== id);
+  for (const s of ['hub','sect','start','game','end','album','puzzle','art','stats','prizes','cfg','free','cuentos','story','credits','avatar']) $(s).classList.toggle('hidden', s !== id);
   $('heroBox').classList.toggle('hidden', id !== 'hub');
   $('home').classList.toggle('hidden', id === 'hub');
   window.scrollTo(0, 0);
@@ -1215,7 +1294,7 @@ function nextPiece(){
   $('pzCount').textContent = 'Llevas ' + P.done.size + ' de ' + P.all.length + ' países de ' + P.z + '.';
   if (!left.length) {
     $('piece').innerHTML = `<p>¡Armaste ${esc(P.z)}!</p><button class="cta" id="pzAgain">Armarlo otra vez</button>`;
-    happy(); confetti(); speak('¡Felicitaciones! Armaste todo el mapa de ' + P.z + '.');
+    markDone('paises', 'puzzle', P.z); save(); happy(); confetti(); speak('¡Felicitaciones! Armaste todo el mapa de ' + P.z + '.');
     return;
   }
   const c = BY[left[0]]; P.cur = c;
@@ -1518,7 +1597,7 @@ $('newpX').addEventListener('click', () => { newpOpen = false; renderProfiles();
 $('newp').addEventListener('submit', e => {
   e.preventDefault();
   const n = $('pname').value.trim().slice(0, 18); if (!n) return speak('Escribe un nombre o apodo.');
-  const p = {id: 'p' + Date.now().toString(36), name: n, av: newAv, duel: true, prog: {level: 1}};
+  const p = {id: 'p' + Date.now().toString(36), name: n, av: newAv, pj: newPj, pc: PCOLS[S.profiles.length % PCOLS.length][0], age: newAge || 0, duel: true, prog: {level: 1}}; applyAge(p, true);
   save(); S.profiles.push(p); S.cur = p.id; loadProg(p); save();
   $('pname').value = ''; newpOpen = false; renderHub(); speak('¡Hola, ' + n + '! Ya tienes tu perfil.');
 });
@@ -2311,7 +2390,7 @@ function parentSummary(p){
     ${untried.length ? `<div class="tip"><b>Todavía no ha probado: ${untried.join(', ')}</b><span>La prueba de nivel de cada área la ubica en pocos minutos.</span></div>` : ''}</div>`;
 }
 
-$('toStats').addEventListener('click', openStats);
+$('toStats').addEventListener('click', () => openStats());
 $('paisTest').addEventListener('click', () => startTest('paises'));
 $('toPrizes').addEventListener('click', openPrizes);
 document.querySelectorAll('[data-hub]').forEach(b => b.addEventListener('click', goHub));
@@ -2713,6 +2792,291 @@ $('stRead').addEventListener('click', () => { if (!ST) return; const my = ++ST.r
 /* créditos */
 $('toCredits') && $('toCredits').addEventListener('click', () => { show('credits'); });
 $('credBack') && $('credBack').addEventListener('click', () => { show('cfg'); });
+
+/* ===== v9: edad, avance por lecciones, personaje con insignias y prueba de sonido ===== */
+
+/* --- edad --- */
+const AGES = [2, 3, 4, 5, 6, 7, 8];
+const MINAGE = {'paises:quiz': 5, 'paises:english': 4, 'paises:puzzle': 4, 'numeros:sumar': 4, 'numeros:restar': 5, 'letras:empieza': 4, 'letras:trazar': 4, 'colores:mezcla': 4, 'musica:golpes': 4, 'musica:repite': 3, 'ingles:numero': 4};
+const ageOf = p => (p && p.age) || 0;
+const tooBig = (sec, g, p) => { const a = ageOf(p || me()); return !!a && (MINAGE[sec + ':' + g] || 0) > a; };
+function ageIdx(n, age, sec){
+  if (sec === 'letras') return age <= 4 ? 0 : age <= 6 ? 1 : 2;
+  if (n === 2) return age <= 4 ? 0 : 1;
+  if (n === 3) return age <= 3 ? 0 : age <= 5 ? 1 : 2;
+  if (n === 4) return age <= 3 ? 0 : age <= 5 ? 1 : age <= 7 ? 2 : 3;
+  return 0;
+}
+/* pone el nivel de inicio según la edad, solo en las áreas que todavía no ha jugado */
+function applyAge(p, fresh){
+  const age = p.age; if (!age) return;
+  if (p.id === S.cur) save();
+  const pr = p.prog = p.prog || {level: 1}; pr.klevel = pr.klevel || {};
+  const st = pr.stars || {}, tested = pr.tested || {};
+  for (const sec of Object.keys(SECTIONS)) {
+    const played = Object.keys(st).some(k => k.startsWith('k-' + sec + ':')) || tested[sec];
+    if (played && !fresh) continue;
+    const L = SECTIONS[sec].levels; pr.klevel[sec] = L[Math.min(L.length - 1, ageIdx(L.length, age, sec))][0];
+  }
+  if (fresh || !(Object.keys(st).some(k => /^\d+$/.test(k)) || tested.paises)) pr.level = age <= 5 ? 1 : age <= 7 ? 2 : 3;
+  if (p.id === S.cur) { loadProg(p); save(); }
+}
+
+/* --- lecciones: cada juego en cada nivel --- */
+const PMODES = [['find', '¿Dónde está la bandera?'], ['name', '¿De qué país es?'], ['quiz', 'Adivinanzas'], ['english', 'En inglés']];
+const LV_FREE = {'arte:pintar': 1, 'arte:dibujar': 1};
+const LSKIP = ['conoce', 'piano'];
+function gamesOf(sec){
+  if (sec === 'paises') return [...PMODES.map(([g, t]) => [g, t, ['1', '2', '3', '4']]), ['puzzle', 'Rompecabezas del mapa', ZONES.slice()]];
+  if (sec === 'cuentos') return STORIES.map(s => [s.id, s.title, ['']]);
+  const v = SECTIONS[sec]; if (!v) return [];
+  return v.games.filter(([g]) => !LSKIP.includes(g)).map(([g, t]) => [g, t, LV_FREE[sec + ':' + g] ? [''] : v.levels.map(l => l[0])]);
+}
+const stateOf = p => p.id === S.cur ? S : (p.prog || {});
+/* el avance de antes de contar lecciones cuenta para el primer nivel de cada juego */
+function legacyDone(st){
+  const d = {}, stars = st.stars || {};
+  for (const k of Object.keys(stars)) {
+    let m;
+    if ((m = k.match(/^k-cuentos:(.+)$/))) d['cuentos:' + m[1] + ':'] = 1;
+    else if ((m = k.match(/^k-([^:]+):(.+)$/)) && SECTIONS[m[1]]) d[m[1] + ':' + m[2] + ':' + (LV_FREE[m[1] + ':' + m[2]] ? '' : SECTIONS[m[1]].levels[0][0])] = 1;
+    else if (/^\d+$/.test(k)) d['paises:find:' + k] = 1;
+  }
+  return d;
+}
+function doneOf(st){ if (!st.done) st.done = legacyDone(st); return st.done; }
+function isDone(st, sec, g, lv){ return !!doneOf(st)[sec + ':' + g + ':' + lv]; }
+const lessonAreas = () => MAP_ORDER.filter(k => AREA[k] && (k === 'paises' || k === 'cuentos' || SECTIONS[k]));
+function progOf(sec, p){
+  p = p || me(); const st = stateOf(p); let d = 0, n = 0;
+  for (const [g, , lvs] of gamesOf(sec)) { if (tooBig(sec, g, p)) continue; for (const lv of lvs) { n++; if (isDone(st, sec, g, lv)) d++; } }
+  return [d, n];
+}
+function progAll(p){ let d = 0, n = 0; for (const s of lessonAreas()) { const [a, b] = progOf(s, p); d += a; n += b; } return [d, n]; }
+function markDone(sec, g, lv){ doneOf(S); const k = sec + ':' + g + ':' + lv; S.done[k] = (S.done[k] || 0) + 1; }
+var trackBusy = false;
+function trackDone(){
+  if (trackBusy) return; let any = false;
+  try {
+    if (!S._snap) { S._snap = Object.assign({}, S.stars); return; }
+    for (const [k, v] of Object.entries(S.stars || {})) {
+      if ((S._snap[k] || 0) >= v) continue;
+      let m;
+      if ((m = k.match(/^k-cuentos:(.+)$/))) { markDone('cuentos', m[1], ''); any = true; }
+      else if ((m = k.match(/^k-([^:]+):(.+)$/)) && SECTIONS[m[1]] && m[2] !== 'prueba') { markDone(m[1], m[2], LV_FREE[m[1] + ':' + m[2]] ? '' : kLevel(m[1])); any = true; }
+      else if (/^\d+$/.test(k) && G && PMODES.some(x => x[0] === G.mode)) { markDone('paises', G.mode, k); any = true; }
+    }
+    S._snap = Object.assign({}, S.stars);
+  } catch (e) {}
+  if (any) { trackBusy = true; try { checkBadges(); } catch (e) {} trackBusy = false; }
+}
+
+/* --- insignias de explorador por área --- */
+for (const sec of ['paises', 'numeros', 'letras', 'cuentos', 'ingles', 'animales', 'colores', 'objetos', 'arte', 'musica', 'mini']) {
+  BADGES.push(['exp-' + sec, '🧭', 'Explorador de ' + ((AREA[sec] || {}).t || sec), 'Haz la mitad de las lecciones de ' + ((AREA[sec] || {}).t || sec), () => { const [d, n] = progOf(sec); return n > 0 && d * 2 >= n; }, sec]);
+  BADGES.push(['mae-' + sec, '🏅', 'Gran explorador de ' + ((AREA[sec] || {}).t || sec), 'Haz todas las lecciones de ' + ((AREA[sec] || {}).t || sec), () => { const [d, n] = progOf(sec); return n > 0 && d >= n; }, sec]);
+}
+const badgePic = b => b[5] && AREA[b[5]] && has(AREA[b[5]].pic) ? img(AREA[b[5]].pic, 't') : '';
+function pinHTML(b, big){
+  const pic = badgePic(b), gold = b[0].startsWith('mae-');
+  return pic ? `<span class="pin${gold ? ' gold' : ''}${big ? ' big' : ''}" title="${esc(b[2])}"><img src="${pic}" alt=""></span>` : `<span class="pin emo-pin${big ? ' big' : ''}" title="${esc(b[2])}"><span class="emo">${b[1]}</span></span>`;
+}
+const myBadges = () => BADGES.filter(b => S.badges && S.badges[b[0]]).sort((a, b) => (b[0].startsWith('mae-') - a[0].startsWith('mae-')) || (b[0].startsWith('exp-') - a[0].startsWith('exp-')));
+
+/* --- personaje dibujado --- */
+const PJS = [['unicornio','🦄'],['dragon','🐉'],['dragon-azul','🐉'],['tiranosaurio','🦖'],['triceratops','🦕'],['dinosaurio','🦕'],['estegosaurio','🦕'],['pterodactilo','🦖'],['pegaso','🦄'],['hada','🧚'],['duende','🧝'],['princesa','👸'],['principe','🤴'],['reina','👸'],['caballero','🛡️'],['rana','🐸'],['mono','🐵'],['jaguar','🐆'],['perezoso','🦥'],['tucan','🦜'],['ballena','🐳'],['pulpo','🐙'],['tortuga-mar','🐢'],['caballito','🐠'],['cangrejo','🦀'],['vaca','🐮'],['cerdito','🐷'],['pollito','🐥'],['perro','🐶'],['gato','🐱'],['oso','🧸'],['robot','🤖'],['astronauta','🧑‍🚀'],['extraterrestre','👽']].filter(([id]) => has(id) && AI[id].c);
+const PCOLS = [['#f6b93b','Sol'],['#ef7a5d','Coral'],['#2a9d8f','Mar'],['#7bb33f','Hoja'],['#58a8e0','Cielo'],['#d65a82','Frambuesa'],['#8b6cc9','Uva'],['#f3e3c3','Crema']];
+const HATS = {
+  no: ['Sin sombrero', ''],
+  exp: ['Explorador', '<svg viewBox="0 0 64 34"><ellipse cx="32" cy="27" rx="30" ry="6" fill="#c9a26a" stroke="#3b2f5c" stroke-width="2.4"/><path d="M14 27c0-12 8-21 18-21s18 9 18 21" fill="#e2c08a" stroke="#3b2f5c" stroke-width="2.4"/><path d="M15 22c11 3 23 3 34 0" fill="none" stroke="#7a4f2a" stroke-width="4"/></svg>'],
+  cor: ['Corona', '<svg viewBox="0 0 64 34"><path d="M8 30l3-22 11 11 10-15 10 15 11-11 3 22z" fill="#f6b93b" stroke="#3b2f5c" stroke-width="2.4" stroke-linejoin="round"/><circle cx="32" cy="22" r="3.2" fill="#d65a82" stroke="#3b2f5c" stroke-width="1.6"/><circle cx="18" cy="24" r="2.4" fill="#58a8e0"/><circle cx="46" cy="24" r="2.4" fill="#58a8e0"/></svg>'],
+  mago: ['Mago', '<svg viewBox="0 0 64 40"><ellipse cx="32" cy="35" rx="27" ry="4.5" fill="#6b54a8" stroke="#3b2f5c" stroke-width="2.2"/><path d="M14 34L34 2l16 32z" fill="#8b6cc9" stroke="#3b2f5c" stroke-width="2.4" stroke-linejoin="round"/><path d="M30 14l1.5 3 3.3.4-2.5 2.2.7 3.2-3-1.7-3 1.7.7-3.2-2.5-2.2 3.3-.4z" fill="#f6b93b"/><circle cx="40" cy="26" r="1.8" fill="#f6b93b"/></svg>'],
+  mono: ['Moño', '<svg viewBox="0 0 64 30"><path d="M32 15C22 3 8 4 8 15s14 12 24 0zm0 0c10-12 24-11 24 0s-14 12-24 0z" fill="#ef7a5d" stroke="#3b2f5c" stroke-width="2.4" stroke-linejoin="round"/><circle cx="32" cy="15" r="5" fill="#d65a82" stroke="#3b2f5c" stroke-width="2.2"/></svg>'],
+  gorra: ['Gorra', '<svg viewBox="0 0 64 32"><path d="M12 26c0-13 9-22 20-22s20 9 20 22z" fill="#58a8e0" stroke="#3b2f5c" stroke-width="2.4"/><path d="M44 26h17c0 3-4 5-8 5H40z" fill="#2a7fbf" stroke="#3b2f5c" stroke-width="2.2" stroke-linejoin="round"/><circle cx="32" cy="5" r="3" fill="#f6b93b" stroke="#3b2f5c" stroke-width="1.6"/></svg>']
+};
+function avHTML(p, cls){
+  if (p && p.pj && has(p.pj)) {
+    const hat = HATS[p.ph] && HATS[p.ph][1];
+    return `<span class="avt ${cls || ''}" style="--ac:${p.pc || PCOLS[0][0]}"><img src="${img(p.pj, 'c')}" alt="">${hat ? `<span class="hat">${hat}</span>` : ''}</span>`;
+  }
+  return `<span class="emo ${cls || ''}">${p ? p.av : ''}</span>`;
+}
+const pjEmoji = id => (PJS.find(x => x[0] === id) || [])[1];
+
+/* --- perfiles: personaje y edad al crearlos --- */
+let newPj = null, newPc = PCOLS[0][0], newAge = 0;
+function setWho(){ const p = me(); if ($('who')) $('who').innerHTML = avHTML(p, 'sm') + ' ' + esc(p.name); }
+function renderProfiles(){
+  const p = me(); setWho();
+  $('profiles').innerHTML = S.profiles.map(x => `<button class="prof" data-pf="${x.id}" aria-pressed="${x.id === S.cur}">${avHTML(x)}<b>${esc(x.name)}</b><small>${(() => { const s = x.id === S.cur ? earned() : Object.values((x.prog && x.prog.stars) || {}).reduce((a, b) => a + b, 0); const r = rankOf(s); return r[1] + ' ' + r[2]; })()}</small>${editing && S.profiles.length > 1 ? `<span class="del" data-del="${x.id}" role="button" aria-label="Borrar a ${esc(x.name)}">×</span>` : ''}</button>`).join('')
+    + (S.profiles.length < 8 ? `<button class="prof add" id="addProf"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v9M7.5 12h9"/></svg>Nuevo</button>` : '')
+    + (S.profiles.length > 1 ? `<button class="prof add" id="editProf">${editing ? 'Listo' : 'Borrar perfiles'}</button>` : '');
+  $('newp').classList.toggle('hidden', !newpOpen);
+  if (newpOpen && !newPj && PJS.length) { newPj = PJS[S.profiles.length % PJS.length][0]; newAv = pjEmoji(newPj) || newAv; }
+  $('avs').innerHTML = PJS.length ? PJS.map(([id, e]) => `<button type="button" class="pjb" data-av="${e}" data-pj="${id}" aria-pressed="${id === newPj}" aria-label="${esc(AI[id].name)}"><img src="${img(id, 't')}" alt="" loading="lazy"></button>`).join('')
+    : AVS.map(a => `<button type="button" class="chip" data-av="${a}" aria-pressed="${a === newAv}">${a}</button>`).join('');
+  $('ages').innerHTML = AGES.map(a => `<button type="button" class="chip" data-age="${a}" aria-pressed="${a === newAge}">${a} años</button>`).join('');
+}
+$('avs').addEventListener('click', e => { const b = e.target.closest('[data-pj]'); if (!b) return; newPj = b.dataset.pj; speak(cap(AI[newPj].name)); }, true);
+$('ages').addEventListener('click', e => { const b = e.target.closest('[data-age]'); if (!b) return; newAge = +b.dataset.age; renderProfiles(); speak(newAge + ' años'); });
+$('profiles').addEventListener('click', e => { if (e.target.closest('#addProf')) { newPj = null; newAge = 0; } }, true);
+
+/* --- inicio: avance y personaje en el saludo, barra en cada isla --- */
+const _renderMap = renderMap;
+renderMap = function(){
+  _renderMap();
+  const p = me(), [d, n] = progAll(), pins = myBadges().slice(0, 4);
+  $('helloTxt').insertAdjacentHTML('beforeend', `<span class="lprog" aria-label="Lleva ${d} de ${n} lecciones"><i style="width:${n ? Math.round(d / n * 100) : 0}%"></i></span><small>Llevas ${d} de ${n} lecciones.${p.age ? '' : ' Un adulto puede poner tu edad en la tuerca.'}</small>`);
+  const hb = document.querySelector('#hub .hello');
+  if (hb && !$('meAv')) hb.insertAdjacentHTML('beforeend', `<button class="meav" id="meAv" aria-label="Mi personaje"></button>`);
+  if ($('meAv')) $('meAv').innerHTML = avHTML(p, 'lg') + (pins.length ? `<span class="pins">${pins.map(b => pinHTML(b)).join('')}</span>` : '') + '<span class="mi">Mi personaje</span>';
+  $('mapa').querySelectorAll('.station').forEach(s => {
+    const [a, b] = progOf(s.dataset.sec); if (!b) return;
+    s.insertAdjacentHTML('beforeend', `<span class="lpb" title="${a} de ${b} lecciones"><i style="width:${Math.round(a / b * 100)}%"></i></span><span class="lpn">${a} de ${b}</span>`);
+  });
+};
+document.addEventListener('click', e => { if (e.target.closest('#meAv')) { tone([[660, .08]]); openAvatar(); } });
+
+/* --- sección: lecciones hechas y juegos para más grandes al final --- */
+function levelDots(sec, g){
+  const lvs = (gamesOf(sec).find(x => x[0] === g) || [])[2]; if (!lvs) return '';
+  const st = stateOf(me());
+  return `<span class="ldots" aria-label="${lvs.filter(lv => isDone(st, sec, g, lv)).length} de ${lvs.length} hechas">${lvs.map(lv => `<i class="${isDone(st, sec, g, lv) ? 'on' : ''}"></i>`).join('')}</span>`;
+}
+function decorateModes(box, sec, attr){
+  if (!box) return;
+  const big = [];
+  box.querySelectorAll(`[${attr}]`).forEach(b => {
+    const g = b.getAttribute(attr); if (g === 'prueba') return;
+    const div = b.querySelector('div'); if (div && !b.querySelector('.ldots')) div.insertAdjacentHTML('beforeend', levelDots(sec, g));
+    if (tooBig(sec, g)) { b.classList.add('later'); big.push(b); }
+  });
+  if (big.length) { box.insertAdjacentHTML('beforeend', '<p class="flab bigl">Para cuando seas más grande</p>'); big.forEach(b => box.appendChild(b)); }
+}
+function lessonLine(sec){ const [d, n] = progOf(sec); return `<div class="lline"><span class="lprog"><i style="width:${n ? Math.round(d / n * 100) : 0}%"></i></span><span>Lecciones: <b>${d} de ${n}</b>. ${d >= n ? '¡Las hiciste todas!' : 'Te faltan ' + (n - d) + '.'}</span></div>`; }
+const _openSection = openSection;
+openSection = function(sec){
+  _openSection(sec);
+  if (!SECTIONS[sec]) return;
+  const box = $('kGames'); box.insertAdjacentHTML('afterbegin', lessonLine(sec)); decorateModes(box, sec, 'data-kg');
+};
+const _renderStart = renderStart;
+renderStart = function(){
+  _renderStart(); setWho();
+  const box = document.querySelector('[data-mode="find"]'); if (!box) return; const list = box.parentElement;
+  list.querySelectorAll('.lline').forEach(x => x.remove()); list.querySelectorAll('.ldots').forEach(x => x.remove()); list.querySelectorAll('.bigl').forEach(x => x.remove());
+  list.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('later'));
+  list.insertAdjacentHTML('afterbegin', lessonLine('paises'));
+  decorateModes(list, 'paises', 'data-mode');
+};
+const _openStories = openStories;
+openStories = function(){
+  _openStories();
+  document.querySelectorAll('#cuentos .lline').forEach(x => x.remove());
+  $('storyList').insertAdjacentHTML('beforebegin', lessonLine('cuentos'));
+  $('storyList').querySelectorAll('.scard').forEach((c, i) => { const s = STORIES[i]; if (s && isDone(S, 'cuentos', s.id, '')) c.querySelector('h3').insertAdjacentHTML('beforeend', ' <span class="donebadge">Leído</span>'); });
+};
+
+/* --- Mi avance y resumen de papás con las lecciones --- */
+function lessonTable(p){
+  const rows = lessonAreas().map(s => { const [d, n] = progOf(s, p); return `<div class="barrow"><span class="lbl">${esc((AREA[s] || {}).t || s)}</span><div class="track"><i style="width:${n ? Math.round(d / n * 100) : 0}%"></i></div><span class="val">${d}/${n}</span></div>`; }).join('');
+  const [d, n] = progAll(p);
+  return `<h2>Lecciones</h2><p class="note">Lleva <b>${d} de ${n}</b> lecciones hechas. Le faltan ${n - d}. Cada juego cuenta una vez en cada nivel.</p><div class="bars">${rows}</div>`;
+}
+const _openStats = openStats;
+openStats = function(){
+  _openStats();
+  const p = me(), w = $('statsBox').querySelector('.who2 .emo'); if (w) w.outerHTML = avHTML(p, 'lg');
+  const h = $('statsBox').querySelector('h2'); if (h) h.insertAdjacentHTML('beforebegin', lessonTable(p));
+};
+const _parentSummary = parentSummary;
+parentSummary = function(p){ const [d, n] = progAll(p); return _parentSummary(p) + `<p class="note">${esc(p.name)}${p.age ? ' (' + p.age + ' años)' : ''}: ${d} de ${n} lecciones hechas.</p>`; };
+const _renderCfg = renderCfg;
+renderCfg = function(){
+  _renderCfg();
+  $('cfgProfiles').querySelectorAll('.player').forEach((row, i) => {
+    const x = S.profiles[i]; if (!x) return;
+    row.insertAdjacentHTML('beforeend', `<div class="agerow"><span>Edad:</span>${AGES.map(a => `<button class="chip sm" data-setage="${a}" data-pid="${x.id}" aria-pressed="${x.age === a}">${a}</button>`).join('')}</div>`);
+  });
+  if (!$('sndCfg')) $('cfgProfiles').insertAdjacentHTML('afterend', '<h2>Sonido</h2><button class="cta alt" id="sndCfg">Probar el sonido</button><p class="note">En el iPhone el juego intenta sonar aunque el botón de silencio esté puesto. Si aun así no suena, la prueba dice qué revisar.</p>');
+};
+$('cfgProfiles').addEventListener('click', e => {
+  const b = e.target.closest('[data-setage]'); if (!b) return;
+  const p = S.profiles.find(x => x.id === b.dataset.pid); if (!p) return;
+  p.age = +b.dataset.setage; applyAge(p, false); save(); renderCfg();
+});
+document.addEventListener('click', e => { if (e.target.closest('#sndCfg')) openSound(true); });
+
+const _renderPrizes = renderPrizes;
+renderPrizes = function(){ _renderPrizes(); $('prizeBox').querySelectorAll('.bdg').forEach((el, i) => { const b = BADGES[i], e = el.querySelector('.emo'); if (b && e) e.outerHTML = pinHTML(b, true); }); };
+
+/* --- Mi personaje --- */
+function openAvatar(){
+  hush(); G = null; PZ = null; ART = null; curSec = null; show('avatar'); renderAvatar();
+  speak('Elige tu personaje, su color y su sombrero. Aquí también ves tus insignias.');
+}
+function renderAvatar(){
+  const p = me(), mine = myBadges(), [d, n] = progAll();
+  $('avBox').innerHTML = `<div class="avhead">${avHTML(p, 'xl')}<div><b>${esc(p.name)}</b><span>${rankOf(earned())[1]} ${rankOf(earned())[2]} · ${d} de ${n} lecciones</span></div></div>
+    <h2>Elige tu personaje</h2>
+    <div class="pjs">${PJS.map(([id]) => `<button class="pjb" data-setpj="${id}" aria-pressed="${p.pj === id}" aria-label="${esc(AI[id].name)}"><img src="${img(id, 't')}" alt="" loading="lazy"></button>`).join('')}</div>
+    <h2>Color</h2>
+    <div class="chips">${PCOLS.map(([c, t]) => `<button class="chip colb" data-setpc="${c}" aria-pressed="${(p.pc || PCOLS[0][0]) === c}"><i style="background:${c}"></i>${t}</button>`).join('')}</div>
+    <h2>Sombrero</h2>
+    <div class="chips hats">${Object.entries(HATS).map(([k, [t, svg]]) => `<button class="chip hatb" data-setph="${k}" aria-pressed="${(p.ph || 'no') === k}">${svg ? `<span class="hs">${svg}</span>` : ''}${t}</button>`).join('')}</div>
+    <h2>Mis insignias</h2>
+    <p class="note">Tienes ${mine.length} de ${BADGES.length}. Las de explorador se ganan haciendo las lecciones de cada lugar del mapa.</p>
+    <div class="pinwall">${BADGES.map(b => `<div class="pw${S.badges && S.badges[b[0]] ? ' on' : ''}">${pinHTML(b, true)}<b>${esc(b[2])}</b><small>${esc(b[3])}</small></div>`).join('')}</div>`;
+}
+$('avBox') && $('avBox').addEventListener('click', e => {
+  const p = me(); const b = e.target.closest('[data-setpj],[data-setpc],[data-setph]'); if (!b) return;
+  if (b.dataset.setpj) { p.pj = b.dataset.setpj; p.av = pjEmoji(p.pj) || p.av; speak(cap(AI[p.pj].name)); }
+  if (b.dataset.setpc) { p.pc = b.dataset.setpc; tone([[700, .06]]); }
+  if (b.dataset.setph) { p.ph = b.dataset.setph; speak(HATS[p.ph][0]); }
+  save(); renderAvatar(); setWho();
+  const a = $('avBox').querySelector('.avhead .avt'); if (a) { a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop'); }
+});
+$('avBack') && $('avBack').addEventListener('click', goHub);
+
+/* --- sonido: sonar con el iPhone en silencio y prueba al entrar --- */
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function wantPlayback(){ try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {} }
+let silentEl = null;
+function silentWav(){
+  const n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = (o, s) => [...s].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44);
+  let s = ''; b.forEach(x => s += String.fromCharCode(x)); return 'data:audio/wav;base64,' + btoa(s);
+}
+function unlockSound(){
+  wantPlayback();
+  try { const a = audio(); if (a && a.state === 'suspended') a.resume(); } catch (e) {}
+  /* iPhone sin Audio Session: un audio mudo hace que los sonidos del juego no sigan el botón de silencio */
+  if (isIOS && !navigator.audioSession && !silentEl) { try { silentEl = new Audio(silentWav()); silentEl.loop = true; silentEl.setAttribute('playsinline', ''); silentEl.play().catch(() => { silentEl = null; }); } catch (e) { silentEl = null; } }
+}
+wantPlayback();
+['pointerdown', 'touchend', 'keydown'].forEach(t => document.addEventListener(t, unlockSound, {capture: true, passive: true}));
+document.addEventListener('visibilitychange', () => { if (!silentEl) return; if (document.hidden) silentEl.pause(); else silentEl.play().catch(() => {}); });
+const sndOk = () => { try { return localStorage.getItem('aj-sonido') === 'ok'; } catch (e) { return false; } };
+function openSound(fromCfg){
+  const box = $('sndck'); if (!box) return; box.dataset.cfg = fromCfg ? 1 : '';
+  box.innerHTML = `<div class="sndcard"><img src="${lumiSrc('hola') || ''}" alt=""><h2>¿Escuchas a Lumi?</h2><p>Toca el botón y sube el volumen.</p>
+    <div class="acts"><button class="cta" id="sndPlay">Oír a Lumi</button></div><div class="acts hidden" id="sndAns"><button class="cta ok" id="sndYes">Sí, la escucho</button><button class="cta alt" id="sndNo">No escucho nada</button></div><div id="sndTips"></div></div>`;
+  box.classList.remove('hidden');
+}
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('#sndPlay')) { unlockSound(); tone([[523, .12], [659, .12], [784, .18]]); setTimeout(() => speak('¡Hola! Soy Lumi. ¿Me escuchas?'), 450); $('sndAns').classList.remove('hidden'); $('sndPlay').textContent = 'Oír otra vez'; }
+  else if (t.closest('#sndYes')) { try { localStorage.setItem('aj-sonido', 'ok'); } catch (e) {} $('sndck').classList.add('hidden'); happy(); speak('¡Qué bien! Vamos a jugar.'); }
+  else if (t.closest('#sndNo')) {
+    $('sndTips').innerHTML = `<ul class="tips">${isIOS ? '<li>Si tu iPhone tiene un botón pequeño al lado izquierdo y se ve una rayita naranja, muévelo para quitar el silencio. En los iPhone más nuevos, revisa el Centro de control.</li>' : ''}<li>Sube el volumen con los botones del lado del aparato, mientras suena el juego.</li><li>Revisa que no esté conectado a audífonos o a un parlante por Bluetooth.</li>${isIOS ? '' : '<li>En Android, revisa que el volumen de "Multimedia" no esté en cero.</li>'}<li>Si sigue sin sonar, cierra el juego y ábrelo otra vez.</li></ul><p class="note">Las preguntas también salen escritas en la pantalla, así que se puede jugar sin sonido.</p><div class="acts"><button class="cta alt" id="sndLater">Jugar así</button></div>`;
+  }
+  else if (t.closest('#sndLater')) { $('sndck').classList.add('hidden'); try { localStorage.setItem('aj-sonido', 'ok'); } catch (e) {} }
+});
+setTimeout(() => { if (!sndOk() && !(window.claude && window.claude.hot && window.claude.hot.data && window.claude.hot.data.view && window.claude.hot.data.view !== 'hub')) openSound(false); }, 600);
+
+/* carga y guardado con las lecciones */
+function loadProg(p){ loadProg0(p); S.done = (p.prog && p.prog.done) || null; S._snap = Object.assign({}, S.stars); }
+function save(){ trackDone(); save0(); }
 
 /* ===== dibujos a tinta en lugar de emojis ===== */
 const INK = '#3b2f5c';
