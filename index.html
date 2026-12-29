@@ -617,6 +617,38 @@ img.ink.cut{object-fit:contain;transform:scale(1.15)}
 @keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
 @keyframes blink1{0%,100%{transform:scaleY(0)}50%{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.lumiw,.lumiw .lid,.lumiw.wink .lid{animation:none!important}}
+/* guías */
+.guide{display:flex;align-items:flex-end;gap:8px;margin:4px 0 12px}
+.gfig{flex:none;background:none;border:0;padding:0;width:clamp(86px,22vw,124px);line-height:0}
+.gb{position:relative;display:block;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+.gb img{width:100%;height:auto;max-height:150px;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(59,47,92,.18))}
+.gb .lid{position:absolute;width:13.6%;height:9.8%;border-radius:50%;background:#f0b84a;box-shadow:inset 0 -2px 0 #c98a2a;transform:scaleY(0);transform-origin:50% 0;animation:blink 4.6s infinite}
+.gb .lid.l{left:19.2%;top:16.6%}.gb .lid.r{left:59.1%;top:16.6%}
+.guide.paused .gb,.guide.paused .lid{animation-play-state:paused}
+.gbub{margin:0 0 18px;font-size:clamp(16px,3.8vw,20px)}
+.gbub b{display:block}
+/* baile */
+.bldots{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.bldots i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--plum)}
+.bldots i.on{background:var(--leaf)}.bldots i.cur{background:var(--sun)}
+.blstage{position:relative;overflow:hidden;height:min(46vh,340px);border-radius:var(--r1);background:radial-gradient(110% 80% at 50% 30%,light-dark(#fff0d6,#332c4d),var(--paper2));box-shadow:var(--edge),0 4px 0 var(--plum);perspective:600px}
+.luci{position:absolute;left:0;right:0;bottom:4%;margin:0 auto;height:90%;max-width:100%;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 4px 0 rgba(59,47,92,.2))}
+.luci.plie.go{animation:plie 1.4s ease-in-out 2}
+.luci.punta.go{animation:punta 1.4s ease-in-out 2}
+.luci.giro.go{animation:giro 2.2s ease-in-out 1}
+.luci.rev.go{animation:rev 2s ease-in-out 1}
+.luci.corona.go,.luci.pos1.go{animation:sway 1.4s ease-in-out 2}
+@keyframes plie{50%{transform:scale(1.04,.9)}}
+@keyframes punta{50%{transform:translateY(-7%) scale(.98,1.04)}}
+@keyframes giro{to{transform:rotateY(360deg)}}
+@keyframes rev{40%,60%{transform:rotate(8deg) translateY(4%) scale(1,.94)}}
+@keyframes sway{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.bln{text-align:center;margin:12px 0 2px}
+.blt{text-align:center;max-width:46ch;margin:0 auto 8px;font-weight:700}
+.blbeat{display:flex;gap:10px;justify-content:center;margin:8px 0 12px}
+.blbeat i{width:26px;height:26px;border-radius:50%;background:var(--card);box-shadow:var(--edge)}
+.blbeat i.on{background:var(--berry)}
+@media(prefers-reduced-motion:reduce){.gb,.gb .lid,.luci.go{animation:none!important}}
 
 </style>
 </head>
@@ -820,6 +852,11 @@ THIS SOFTWARE.</pre></section>
   <section id="avatar" class="hidden">
     <div class="section-h"><button class="back" id="avBack">Inicio</button><h2>Mi personaje</h2></div>
     <div id="avBox"></div>
+  </section>
+
+  <section id="baile" class="hidden">
+    <div class="section-h"><button class="back" id="blBack">Música</button><h2>Baila con Luci</h2></div>
+    <div id="blBox"></div>
   </section>
 
   <section id="album" class="hidden">
@@ -1065,7 +1102,7 @@ if (hasWS && 'onvoiceschanged' in speechSynthesis) speechSynthesis.addEventListe
 $('players').addEventListener('click', e => { const b = e.target.closest('[data-du]'); if (!b) return; const p = S.profiles.find(x => x.id === b.dataset.du); p.duel = !p.duel; save(); renderStart(); });
 function heroFlags(){ $('hero').innerHTML = shuffle(DATA.filter(c => c.l === 1)).slice(0, 3).map(c => `<img src="${flag(c)}" alt="Bandera de ${esc(c.n)}">`).join(''); }
 function show(id){
-  for (const s of ['hub','sect','start','game','end','album','puzzle','art','stats','prizes','cfg','free','cuentos','story','credits','avatar']) $(s).classList.toggle('hidden', s !== id);
+  for (const s of ['hub','sect','start','game','end','album','puzzle','art','stats','prizes','cfg','free','cuentos','story','credits','avatar','baile']) $(s).classList.toggle('hidden', s !== id);
   $('heroBox').classList.toggle('hidden', id !== 'hub');
   $('home').classList.toggle('hidden', id === 'hub');
   window.scrollTo(0, 0);
@@ -2923,11 +2960,11 @@ function renderProfiles(){
     + (S.profiles.length > 1 ? `<button class="prof add" id="editProf">${editing ? 'Listo' : 'Borrar perfiles'}</button>` : '');
   $('newp').classList.toggle('hidden', !newpOpen);
   if (newpOpen && !newPj && PJS.length) { newPj = PJS[S.profiles.length % PJS.length][0]; newAv = pjEmoji(newPj) || newAv; }
-  $('avs').innerHTML = PJS.length ? PJS.map(([id, e]) => `<button type="button" class="pjb" data-av="${e}" data-pj="${id}" aria-pressed="${id === newPj}" aria-label="${esc(AI[id].name)}"><img src="${img(id, 't')}" alt="" loading="lazy"></button>`).join('')
+  $('avs').innerHTML = PJS.length ? PJS.map(([id, e]) => `<button type="button" class="pjb" data-av="${e}" data-pj="${id}" aria-pressed="${id === newPj}" aria-label="${esc(pjName(id))}"><img src="${img(id, 't')}" alt="" loading="lazy"></button>`).join('')
     : AVS.map(a => `<button type="button" class="chip" data-av="${a}" aria-pressed="${a === newAv}">${a}</button>`).join('');
   $('ages').innerHTML = AGES.map(a => `<button type="button" class="chip" data-age="${a}" aria-pressed="${a === newAge}">${a} años</button>`).join('');
 }
-$('avs').addEventListener('click', e => { const b = e.target.closest('[data-pj]'); if (!b) return; newPj = b.dataset.pj; speak(cap(AI[newPj].name)); }, true);
+$('avs').addEventListener('click', e => { const b = e.target.closest('[data-pj]'); if (!b) return; newPj = b.dataset.pj; speak(cap(pjName(newPj))); }, true);
 $('ages').addEventListener('click', e => { const b = e.target.closest('[data-age]'); if (!b) return; newAge = +b.dataset.age; renderProfiles(); speak(newAge + ' años'); });
 $('profiles').addEventListener('click', e => { if (e.target.closest('#addProf')) { newPj = null; newAge = 0; } }, true);
 
@@ -3029,7 +3066,7 @@ function renderAvatar(){
   const p = me(), mine = myBadges(), [d, n] = progAll();
   $('avBox').innerHTML = `<div class="avhead">${avHTML(p, 'xl')}<div><b>${esc(p.name)}</b><span>${rankOf(earned())[1]} ${rankOf(earned())[2]} · ${d} de ${n} lecciones</span></div></div>
     <h2>Elige tu personaje</h2>
-    <div class="pjs">${PJS.map(([id]) => `<button class="pjb" data-setpj="${id}" aria-pressed="${p.pj === id}" aria-label="${esc(AI[id].name)}"><img src="${img(id, 't')}" alt="" loading="lazy"></button>`).join('')}</div>
+    <div class="pjs">${PJS.map(([id]) => `<button class="pjb" data-setpj="${id}" aria-pressed="${p.pj === id}" aria-label="${esc(pjName(id))}"><img src="${img(id, 't')}" alt="" loading="lazy"></button>`).join('')}</div>
     <h2>Color</h2>
     <div class="chips">${PCOLS.map(([c, t]) => `<button class="chip colb" data-setpc="${c}" aria-pressed="${(p.pc || PCOLS[0][0]) === c}"><i style="background:${c}"></i>${t}</button>`).join('')}</div>
     <h2>Sombrero</h2>
@@ -3040,7 +3077,7 @@ function renderAvatar(){
 }
 $('avBox') && $('avBox').addEventListener('click', e => {
   const p = me(); const b = e.target.closest('[data-setpj],[data-setpc],[data-setph]'); if (!b) return;
-  if (b.dataset.setpj) { p.pj = b.dataset.setpj; p.av = pjEmoji(p.pj) || p.av; speak(cap(AI[p.pj].name)); }
+  if (b.dataset.setpj) { p.pj = b.dataset.setpj; p.av = pjEmoji(p.pj) || p.av; speak(cap(pjName(p.pj))); }
   if (b.dataset.setpc) { p.pc = b.dataset.setpc; tone([[700, .06]]); }
   if (b.dataset.setph) { p.ph = b.dataset.setph; speak(HATS[p.ph][0]); }
   save(); renderAvatar(); setWho();
@@ -3103,6 +3140,112 @@ function save(){ trackDone(); save0(); }
   /* el salto mueve a Lumi con sus párpados */
   const _hop = hop; hop = el => _hop(el === im ? w : el);
 })();
+
+/* --- un guía en cada lugar del mapa --- */
+const GUIDES = {
+  paises:   ['lumi-hola', 'Lumi', 'la ranita dorada', '¡Vamos a ver qué hay detrás de esa montaña!'],
+  numeros:  ['pulpo', 'Ochito', 'el pulpo', '¡Uno, dos, tres! Tengo ocho brazos para contar contigo.'],
+  letras:   ['dinosaurio', 'Tallo', 'el dino de cuello largo', 'Estiro el cuello y leo hasta las letras más altas.'],
+  ingles:   ['tucan', 'Tuqui', 'el tucán', '¡Hello! ¿Repites conmigo? Red es rojo.'],
+  cuentos:  ['perezoso', 'Musgo', 'el perezoso', 'Shhh… ponte cómodo, que ya empieza el cuento.'],
+  animales: ['pollito', 'Yema', 'el pollito', '¿Pío? ¿Quién hace muuu? ¡Vamos a averiguarlo!'],
+  colores:  ['unicornio', 'Nina', 'la unicornio', 'Si mezclamos azul y amarillo… ¡sale verde, como mi pasto!'],
+  objetos:  ['caballero', 'Tilo', 'el caballerito', 'Cada cosa en su cofre: las frutas aquí y los juguetes allá.'],
+  arte:     ['hada', 'Pétalo', 'el hada de las flores', 'Toca un color y pintamos juntos.'],
+  musica:   ['dragon', 'Brasita', 'la dragoncita', '¡Do, mi, sol! Cuando canto se me quita el hipo.'],
+  mini:     ['jaguar', 'Yagua', 'el jaguar bebé', '¿Me alcanzas? ¡Vamos a jugar!']
+};
+const GNAME = Object.fromEntries(Object.values(GUIDES).map(g => [g[0], g[1]]));
+const guideOf = sec => { const g = GUIDES[sec]; return g && has(g[0]) && AI[g[0]].c ? g : null; };
+const gSrc = id => id === 'lumi-hola' ? lumiSrc('hola') : img(id, 'c');
+function mountGuide(sec, box, before){
+  if (!box) return; let el = box.querySelector('.guide');
+  const g = guideOf(sec); if (!g) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.className = 'guide'; before ? box.insertBefore(el, before) : box.prepend(el); }
+  el.dataset.sec = sec;
+  el.innerHTML = `<button class="gfig" aria-label="Habla con ${esc(g[1])}"><span class="gb"><img src="${gSrc(g[0])}" alt="">${g[0] === 'lumi-hola' ? '<i class="lid l"></i><i class="lid r"></i>' : ''}</span></button><p class="bubble gbub"><b>¡Hola! Soy ${esc(g[1])}, ${esc(g[2])}.</b> ${esc(g[3])}</p>`;
+  if ('IntersectionObserver' in window && !el._io) { el._io = new IntersectionObserver(es => el.classList.toggle('paused', !es[0].isIntersecting)); el._io.observe(el); }
+}
+function guideHello(sec, screen){
+  const g = guideOf(sec); if (!g) return;
+  setTimeout(() => { const s = $(screen); if (s && !s.classList.contains('hidden') && !G && !ST) speak('¡Hola! Soy ' + g[1] + '. ' + g[3]); }, 900);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.guide .gfig'); if (!b) return;
+  const el = b.closest('.guide'), g = guideOf(el.dataset.sec); if (!g) return;
+  hop(b.querySelector('.gb')); tone([[700, .06], [880, .08]]); speak(g[3]);
+});
+const _openSection2 = openSection;
+openSection = function(sec){ _openSection2(sec); if (!SECTIONS[sec]) return; const s = $('sect'); mountGuide(sec, s, s.querySelector('#sectBanner') ? s.querySelector('#sectBanner').nextSibling : null); guideHello(sec, 'sect'); };
+const _renderStart2 = renderStart;
+renderStart = function(){ _renderStart2(); const s = $('start'); const h = s.querySelector('.section-h, h2'); mountGuide('paises', s, h ? h.nextSibling : null); };
+const _openStories2 = openStories;
+openStories = function(){ _openStories2(); const s = $('cuentos'); const h = s.querySelector('.section-h'); mountGuide('cuentos', s, h ? h.nextSibling : null); guideHello('cuentos', 'cuentos'); };
+/* al acertar celebra el guía del lugar; en Geografía y en el inicio, Lumi */
+cheerLumi = function(){
+  const c = $('cheer'); if (!c) return;
+  const sec = G ? (G.mode === 'kids' ? G.sec : 'paises') : ST ? 'cuentos' : curSec;
+  const g = guideOf(sec), src = g && g[0] !== 'lumi-hola' ? gSrc(g[0]) : lumiSrc('feliz'); if (!src) return;
+  c.src = src; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go');
+  clearTimeout(cheerT); cheerT = setTimeout(() => c.classList.remove('go'), 1700);
+};
+/* los guías también se pueden escoger como personaje del perfil */
+if (has('lumi-hola') && !PJS.some(x => x[0] === 'lumi-hola')) PJS.unshift(['lumi-hola', '🐸']);
+['luci-hola'].forEach(id => { if (has(id) && AI[id].c && !PJS.some(x => x[0] === id)) PJS.unshift([id, '🩰']); });
+PJS.sort((a, b) => (!!GNAME[b[0]] || b[0] === 'luci-hola') - (!!GNAME[a[0]] || a[0] === 'luci-hola'));
+const pjName = id => GNAME[id] || (id === 'luci-hola' ? 'Luci' : AI[id] ? AI[id].name : '');
+
+/* --- rincón de baile con Luci, en Música --- */
+const BAILE = [
+  ['Primera posición', 'Junta los talones y abre las puntitas, como una V. Los brazos, redonditos abajo.', 'pos1', 4],
+  ['Plié', 'Dobla las rodillas despacito, y vuelve a subir. Abajo, y arriba.', 'plie', 4],
+  ['Puntitas', 'Sube en puntitas, ¡muy alto!, y baja despacito.', 'punta', 4],
+  ['Brazos de corona', 'Sube los brazos redonditos sobre la cabeza, como una corona.', 'corona', 4],
+  ['Giro', 'Da una vuelta despacito, en puntitas.', 'giro', 4],
+  ['Reverencia', 'Haz una reverencia: dobla una rodilla y baja la cabeza. ¡Gracias, público!', 'rev', 4]
+];
+const baileOn = () => has('luci-hola') && AI['luci-hola'].c;
+if (baileOn() && SECTIONS.musica && !SECTIONS.musica.games.some(g => g[0] === 'baile')) SECTIONS.musica.games.push(['baile', 'Baila con Luci', 'Pasos de ballet para imitar']);
+LV_FREE['musica:baile'] = 1;
+let BL = null;
+function openBaile(){
+  hush(); G = null; PZ = null; ART = null; BL = {i: 0, run: 0}; show('baile'); renderBaile();
+}
+function renderBaile(){
+  const s = BAILE[BL.i], pose = s[2] === 'giro' && has('luci-feliz') ? 'luci-feliz' : 'luci-hola';
+  $('blBox').innerHTML = `<div class="bldots">${BAILE.map((x, i) => `<i class="${i < BL.i ? 'on' : i === BL.i ? 'cur' : ''}"></i>`).join('')}</div>
+    <div class="blstage"><img class="luci ${s[2]}" src="${img(pose, 'c')}" alt="Luci"></div>
+    <h2 class="bln">Paso ${BL.i + 1}: ${esc(s[0])}</h2><p class="blt">${esc(s[1])}</p>
+    <div class="blbeat" id="blBeat">${'<i></i>'.repeat(s[3])}</div>
+    <div class="acts"><button class="cta alt" id="blAgain">Otra vez</button><button class="cta" id="blNext">${BL.i < BAILE.length - 1 ? 'Siguiente paso' : 'Terminar'}</button></div>`;
+  playStep();
+}
+async function playStep(){
+  const my = ++BL.run, s = BAILE[BL.i];
+  await speak(s[0] + '. ' + s[1]); if (!BL || my !== BL.run) return;
+  const a = audio(), fig = $('blBox').querySelector('.luci'), dots = [...$('blBox').querySelectorAll('#blBeat i')];
+  if (fig && !reduced()) { fig.classList.remove('go'); void fig.offsetWidth; fig.classList.add('go'); }
+  for (let k = 0; k < s[3]; k++) {
+    if (!BL || my !== BL.run) return;
+    dots.forEach((d, j) => d.classList.toggle('on', j <= k));
+    if (a) note(k === 0 ? 523 : 392, a.currentTime + .01, .22, 'triangle', .22);
+    speak(NUMW[k + 1] || String(k + 1)); await wait(700);
+  }
+}
+$('blBox') && $('blBox').addEventListener('click', e => {
+  if (!BL) return;
+  if (e.target.closest('#blAgain')) { tone([[620, .06]]); return playStep(); }
+  if (e.target.closest('#blNext')) {
+    if (BL.i < BAILE.length - 1) { BL.i++; tone([[700, .06]]); return renderBaile(); }
+    BL.run++; S.stars['k-musica:baile'] = (S.stars['k-musica:baile'] || 0) + 2; save(); $('total').textContent = totalStars();
+    happy(); confetti(); speak('¡Bravo! Bailaste los seis pasos con Luci. Ganaste dos estrellas.').then(flushBadges);
+    $('blBox').querySelector('.acts').innerHTML = '<button class="cta" id="blRestart">Bailar otra vez</button><button class="cta alt" id="blOut">Volver a Música</button>';
+  }
+  if (e.target.closest('#blRestart')) { BL = {i: 0, run: 0}; renderBaile(); }
+  if (e.target.closest('#blOut')) { BL = null; hush(); openSection('musica'); }
+});
+$('blBack') && $('blBack').addEventListener('click', () => { BL = null; hush(); openSection('musica'); });
+$('kGames').addEventListener('click', e => { const b = e.target.closest('[data-kg="baile"]'); if (!b) return; e.stopPropagation(); tone([[660, .08]]); openBaile(); }, true);
 
 /* ===== dibujos a tinta en lugar de emojis ===== */
 const INK = '#3b2f5c';
